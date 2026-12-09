@@ -1,0 +1,6 @@
+WARNING(1): The global variable 'g' seems not to be used.
+WARNING(1): The global variable 'h' seems not to be used.
+ERROR(LINKER): A function named 'main()' must be defined.
+Number of warnings: 2
+Number of errors: 1
+------------------------------------

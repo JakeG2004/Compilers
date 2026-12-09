@@ -1,0 +1,35 @@
+main()
+{
+     int i;
+     int start, end, step;
+
+     i=314159265;
+     start=10;
+     end=30;
+     step=3;
+
+     output(start); output(end); output(step); outnl();
+     for i = start to end by step do {
+         output(i);
+     }
+     outnl();
+
+     output(start); output(end); output(step); outnl();
+     for i = start to end by step do {
+         i = i + 1;
+         output(i);
+     }
+     outnl();
+
+     output(start); output(end); output(step); outnl();
+     for i = start to end by step do {
+         start = 222;
+         end = 111;
+         step = 99;
+         output(i);
+     }
+     outnl();
+
+     output(i);
+     outnl();
+}

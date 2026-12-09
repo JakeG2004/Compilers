@@ -1,0 +1,37 @@
+WARNING(8): The parameter 'x' seems not to be used.
+WARNING(17): Variable 'a' may be uninitialized when used here.
+WARNING(18): Variable 'x' may be uninitialized when used here.
+ERROR(19): '=' requires operands of the same type but lhs is type int and rhs is type bool.
+ERROR(20): '=' requires operands of the same type but lhs is type bool and rhs is type int.
+ERROR(21): Symbol 'p' is not declared.
+ERROR(21): Symbol 'q' is not declared.
+ERROR(21): Symbol 'r' is not declared.
+ERROR(22): '+=' requires operands of type int but rhs is of type bool.
+ERROR(25): Too many parameters passed for function 'fred' declared on line 8.
+ERROR(25): '+' requires operands of type int but rhs is of type bool.
+ERROR(26): Symbol 'linda' is not declared.
+ERROR(27): Symbol 'linda' is not declared.
+ERROR(27): '+' requires operands of type int but rhs is of type bool.
+WARNING(31): Variable 'p' may be uninitialized when used here.
+WARNING(31): Variable 'q' may be uninitialized when used here.
+ERROR(31): The operation '+' does not work with arrays.
+ERROR(32): The operation '+' does not work with arrays.
+ERROR(32): '=' requires operands of the same type but lhs is type bool and rhs is type int.
+ERROR(33): 'and' requires operands of type bool but lhs is of type int.
+ERROR(33): 'and' requires operands of type bool but rhs is of type int.
+ERROR(33): The operation 'and' does not work with arrays.
+ERROR(33): '=' requires operands of the same type but lhs is type int and rhs is type bool.
+ERROR(34): The operation '+' does not work with arrays.
+ERROR(34): Symbol 'xylophone' is not declared.
+ERROR(37): '+' requires operands of type int but lhs is of type bool.
+ERROR(38): '+' requires operands of type int but rhs is of type bool.
+ERROR(39): '+' requires operands of type int but rhs is of type bool.
+ERROR(41): '+' requires operands of type int but rhs is of type void.
+ERROR(42): Too many parameters passed for function 'annie' declared on line 4.
+WARNING(12): Expecting to return type int but function 'main' has no return statement.
+WARNING(12): The parameter 'xraydeltaniner' seems not to be used.
+WARNING(6): The function 'wu' seems not to be used.
+ERROR(LINKER): A function named 'main()' must be defined.
+Number of warnings: 8
+Number of errors: 26
+------------------------------------

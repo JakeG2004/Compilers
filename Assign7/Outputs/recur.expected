@@ -1,0 +1,18 @@
+WARNING(3): The parameter 'x' seems not to be used.
+ERROR(11): Symbol 'bat' is not declared.
+WARNING(19): The parameter 'y' seems not to be used.
+ERROR(26): Expecting type int in parameter 1 of call to 'cow' declared on line 3 but got type void.
+WARNING(24): The parameter 'y' seems not to be used.
+ERROR(32): Function 'fox' at line 30 is expecting no return value, but return has a value.
+WARNING(30): The parameter 'y' seems not to be used.
+ERROR(37): Function 'gnu' at line 35 is expecting no return value, but return has a value.
+WARNING(35): The parameter 'y' seems not to be used.
+WARNING(40): The parameter 'z' seems not to be used.
+WARNING(45): The parameter 'z' seems not to be used.
+WARNING(14): The function 'bat' seems not to be used.
+WARNING(30): The function 'fox' seems not to be used.
+WARNING(35): The function 'gnu' seems not to be used.
+ERROR(LINKER): A function named 'main()' must be defined.
+Number of warnings: 10
+Number of errors: 5
+------------------------------------

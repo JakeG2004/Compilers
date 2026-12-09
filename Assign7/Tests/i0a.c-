@@ -1,0 +1,7 @@
+// C-F26
+main(){
+    char yy:'a';
+    outputc(yy);
+    {
+    }
+}

@@ -1,0 +1,17 @@
+int gx, gy[10];
+
+main()
+{
+    gy[6] = 999;
+    output(gy[6]);
+    outnl();
+
+    gy[7] = 111 + 333;
+    output(gy[7]);
+    outnl();
+
+    gy[9] = 222;
+    gy[8] = gy[9];
+    output(gy[8]);
+    outnl();
+}

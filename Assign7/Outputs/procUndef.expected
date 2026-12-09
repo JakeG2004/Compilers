@@ -1,0 +1,13 @@
+ERROR(8): Symbol 'square' is not declared.
+ERROR(10): Symbol 'max' is not declared.
+ERROR(13): Symbol 'toBool' is not declared.
+ERROR(14): Symbol 'toInt' is not declared.
+WARNING(5): The local variable 'b' seems not to be used.
+WARNING(6): The local variable 'y' seems not to be used.
+WARNING(27): The function 'max' seems not to be used.
+WARNING(26): The function 'square' seems not to be used.
+WARNING(29): The function 'toBool' seems not to be used.
+WARNING(28): The function 'toInt' seems not to be used.
+Number of warnings: 6
+Number of errors: 4
+------------------------------------

@@ -1,0 +1,42 @@
+ERROR(3): Syntax error, unexpected '+', expecting identifier.
+ERROR(7): Syntax error, unexpected '+', expecting identifier.
+ERROR(16): Syntax error, unexpected "int", expecting ')'.
+ERROR(17): Syntax error, unexpected '+', expecting ')'.
+ERROR(18): Invalid or misplaced input character: '^'. Character Ignored.
+ERROR(18): Syntax error, unexpected identifier "x", expecting ')'.
+ERROR(20): Syntax error, unexpected '+', expecting ')'.
+ERROR(21): Syntax error, unexpected identifier "x", expecting ')'.
+ERROR(22): Syntax error, unexpected '{', expecting ')'.
+ERROR(25): Syntax error, unexpected "if", expecting ')'.
+ERROR(25): Syntax error, unexpected "else", expecting ')'.
+ERROR(26): Syntax error, unexpected "if", expecting ')'.
+ERROR(26): Syntax error, unexpected "else", expecting ')'.
+ERROR(27): Syntax error, unexpected "if", expecting ')'.
+ERROR(28): Syntax error, unexpected "while", expecting ')'.
+ERROR(29): Syntax error, unexpected '+', expecting ')'.
+ERROR(30): Syntax error, unexpected "if", expecting ')'.
+ERROR(30): Syntax error, unexpected "else", expecting ')'.
+ERROR(31): Syntax error, unexpected "if", expecting ')'.
+ERROR(32): Syntax error, unexpected "if", expecting ')'.
+ERROR(32): Syntax error, unexpected "else", expecting ')'.
+ERROR(33): Syntax error, unexpected "while", expecting ')'.
+ERROR(34): Syntax error, unexpected "while", expecting ')'.
+ERROR(35): Syntax error, unexpected "if", expecting ')'.
+ERROR(35): Syntax error, unexpected "else", expecting ')'.
+ERROR(36): Syntax error, unexpected "if", expecting ')'.
+ERROR(37): Syntax error, unexpected "if", expecting ')'.
+ERROR(37): Syntax error, unexpected "else", expecting ')'.
+ERROR(38): Syntax error, unexpected "if", expecting ')'.
+ERROR(39): Syntax error, unexpected "if", expecting ')'.
+ERROR(40): Syntax error, unexpected "return", expecting ')'.
+ERROR(41): Syntax error, unexpected '*', expecting ')'.
+ERROR(42): Syntax error, unexpected numeric constant "3", expecting ')'.
+ERROR(43): Syntax error, unexpected '(', expecting ')'.
+ERROR(44): Syntax error, unexpected identifier "fred", expecting ')'.
+ERROR(45): Syntax error, unexpected identifier "fred", expecting ')'.
+ERROR(46): Syntax error, unexpected '(', expecting ')'.
+ERROR(46): Syntax error, unexpected '}', expecting ')'.
+ERROR(48): Syntax error, unexpected '}'.
+Number of warnings: 0
+Number of errors: 39
+------------------------------------

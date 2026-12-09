@@ -1,0 +1,7 @@
+// C-F26
+// C-F26
+int main()
+{
+    int z;
+    z = z+z;
+}

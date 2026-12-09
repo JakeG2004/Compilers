@@ -1,0 +1,28 @@
+// C-F26
+// C-F26
+int z;
+
+int z()
+{
+}
+
+int y()
+{
+}
+
+int y;
+
+int x()
+{
+   int x;
+
+   x;
+   x();
+}
+
+int w()
+{
+   x;
+   x();
+}
+

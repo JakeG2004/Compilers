@@ -1,0 +1,24 @@
+int x:111;               // lifetime: whole pgm   visible: whole pgm
+char gstr[5]:"yeast";
+
+main() {
+    int y:222;           // lifetime: main        visible: main
+    static int z:333;    // lifetime: whole pgm   visible: main
+    static bool b:true;
+    static char c:'Z';
+    char lstr[5]:"glade";
+    static char sstr[5]:"aloha";
+
+    x;
+    gstr;
+    y;
+    z;
+    b;
+    c;
+    lstr;
+    sstr;
+}
+
+dog() {
+    static int y:777;
+}

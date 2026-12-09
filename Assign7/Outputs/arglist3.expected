@@ -1,0 +1,11 @@
+WARNING(3): The parameter 'a' seems not to be used.
+WARNING(3): The parameter 'b' seems not to be used.
+WARNING(3): The parameter 'c' seems not to be used.
+WARNING(3): The parameter 'd' seems not to be used.
+WARNING(3): The parameter 'e' seems not to be used.
+WARNING(3): The parameter 'f' seems not to be used.
+WARNING(8): The function 'matty' seems not to be used.
+ERROR(LINKER): A function named 'main()' must be defined.
+Number of warnings: 7
+Number of errors: 1
+------------------------------------

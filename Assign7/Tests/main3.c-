@@ -1,0 +1,10 @@
+// C-F26
+main()
+{
+    output(true);
+    outputb(666);
+    outnl();
+
+    return;
+}
+

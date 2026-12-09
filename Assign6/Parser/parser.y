@@ -471,8 +471,8 @@ bool OpenFile(int argc, char* argv[])
         return false;
     }
 
-    printf("====================================\n");
-    printf("FILE: %s\n", filePath);
+    //printf("====================================\n");
+    //printf("FILE: %s\n", filePath);
 
     return true;
 }
@@ -504,7 +504,7 @@ int main(int argc, char* argv[])
     SemanticAnalyzer* analyzer = new SemanticAnalyzer(stDebugFlag);
     analyzer->StartAnalysis(ASTRoot);
 
-    if(ASTRoot && ErrorHandler::GetNumErrors() == 0) {
+    if(ASTRoot && ErrorHandler::GetNumErrors() == 0 && printType != 0) {
         ASTRoot->Print(0, -1, 0, printType);
         std::cout << "Offset for end of global space: " << analyzer->globalOffset << std::endl;
     }

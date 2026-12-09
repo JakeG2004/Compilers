@@ -1,0 +1,16 @@
+main()
+{
+    bool b;
+
+    for j = 1 to 10 do
+      b = 111*222 + 333*444 > j*55555;
+    outputb(b);
+    outnl();
+
+    for j = 1 to 10 do {
+      output(j);
+      b = 111*222 + 333*444 > j*55555;
+      outputb(b);
+      outnl();
+    }
+}

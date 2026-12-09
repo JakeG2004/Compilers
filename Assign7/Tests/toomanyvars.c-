@@ -1,0 +1,25 @@
+int i:666;
+char c[10]:"tracy";
+
+eyesea(int i; char c[])
+{ {
+  static int i:777;
+  static char c[4]:"ava";
+} }
+
+looey()
+{
+  static int i:999;
+  static char c[5]:"aslan";
+}
+
+main()
+{
+  int i:888;
+  char c[8]:"ashley";
+  bool b[9];
+  eyesea(i, c);
+  looey();
+}
+
+bool b[3];

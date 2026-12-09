@@ -1,0 +1,18 @@
+dog(int a[], b)  // variables are parameters
+{
+    b = 111;       // lhs param value
+    a[9] = 222;    // lhs param array
+    b;             // rhs param value
+    a[9];          // rhs param array  <--- P
+}
+
+main()
+{
+    int a[10], b;   // variables are local
+
+    b = 333;       // lhs param value
+    a[9] = 444;    // lhs param array
+    b;             // rhs param value
+    a[9];          // rhs param array  <--- L
+    dog(a, b);
+}

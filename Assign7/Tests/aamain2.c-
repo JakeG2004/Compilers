@@ -1,0 +1,13 @@
+// C-F26
+// C-F26
+main()
+{
+    output(666);
+    outputb(true);
+    outnl();
+    input();
+    inputb();
+
+    return;
+}
+

@@ -1,0 +1,13 @@
+int g:111;
+
+main()
+{
+   int l:222;
+   static int s:333;
+   int x[444];
+   output(g);
+   output(l);
+   output(s);
+   output(*x);
+   outnl();
+}

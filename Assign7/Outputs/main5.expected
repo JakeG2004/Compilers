@@ -1,0 +1,5 @@
+WARNING(2): The function 'ThereIsNoProcedureCalledMainInThisFileToBeFoundAnywhereAtAll' seems not to be used.
+ERROR(LINKER): A function named 'main()' must be defined.
+Number of warnings: 1
+Number of errors: 1
+------------------------------------

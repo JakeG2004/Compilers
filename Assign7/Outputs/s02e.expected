@@ -1,0 +1,11 @@
+WARNING(5): The local variable 'toad' seems not to be used.
+ERROR(9): Symbol 'load' is already declared at line 7.
+ERROR(12): Symbol 'load' is already declared at line 11.
+WARNING(11): The local variable 'load' seems not to be used.
+WARNING(7): The global variable 'load' seems not to be used.
+WARNING(11): The local variable 'load-load' seems not to be used.
+WARNING(15): The global variable 'runningSum' seems not to be used.
+WARNING(5): The function 'toad' seems not to be used.
+Number of warnings: 6
+Number of errors: 2
+------------------------------------

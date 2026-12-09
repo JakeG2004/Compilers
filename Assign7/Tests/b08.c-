@@ -1,0 +1,6 @@
+// C-F26
+main()
+{
+     outputb(not true);
+     outnl();
+}

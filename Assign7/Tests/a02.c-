@@ -1,0 +1,7 @@
+// C-F26
+main()
+{
+     output(982);
+     outnl();
+}
+

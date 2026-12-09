@@ -1,0 +1,11 @@
+int g, h;
+int main(int x) {
+   main(666);
+   777+main(888);
+   111+222*main(333);
+   main(main(444));
+   main(x) + main(x);
+   main(555+666*x);
+
+   return 555;
+}

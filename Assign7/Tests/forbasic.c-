@@ -1,0 +1,21 @@
+main()
+{
+   int i;
+   int j[10];
+
+   i=0;
+   while i<10 do output(i++);
+   outnl();
+   
+   for i = 111 to 999 by 222 do output(i);
+   outnl();
+
+   for i = 0 to *j do output(i);
+   outnl();
+
+   for i = *j to 0 by -1 do output(i);
+   outnl();
+
+   for i= 0 to 0 do output(i);
+   outnl();
+}

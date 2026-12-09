@@ -1,0 +1,4 @@
+ERROR(66): Syntax error, unexpected identifier "x", expecting "do" or "or".
+Number of warnings: 0
+Number of errors: 1
+------------------------------------

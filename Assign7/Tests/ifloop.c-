@@ -1,0 +1,16 @@
+// C-F26
+main()
+{
+    int i, j;
+
+    i=0;
+    while true do {
+        if i>2 then if i<4 then output(3);
+                           else output(4);
+               else if i>1 then output(2);
+                           else output(1);
+        i=i+1;                         
+        if i>10 then break;
+    }
+    outnl();
+}

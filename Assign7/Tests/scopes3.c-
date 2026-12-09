@@ -1,0 +1,7 @@
+main()
+{
+     char c[10]:"peanut butter";
+
+     c = "crackers";
+
+}

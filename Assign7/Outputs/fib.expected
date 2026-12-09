@@ -1,0 +1,4 @@
+ERROR(5): Symbol 'halt' is not declared.
+Number of warnings: 0
+Number of errors: 1
+------------------------------------

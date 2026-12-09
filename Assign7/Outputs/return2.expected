@@ -1,0 +1,20 @@
+ERROR(4): Function 'fred' at line 3 is expecting to return type int but return has no value.
+ERROR(5): Function 'fred' at line 3 is expecting to return type int but returns type bool.
+ERROR(9): Symbol 'fred' is already declared at line 3.
+ERROR(10): Function 'fred' at line 9 is expecting no return value, but return has a value.
+ERROR(11): Function 'fred' at line 9 is expecting no return value, but return has a value.
+ERROR(15): Symbol 'fred' is already declared at line 3.
+ERROR(17): Function 'fred' at line 15 is expecting no return value, but return has a value.
+ERROR(18): Function 'fred' at line 15 is expecting no return value, but return has a value.
+ERROR(22): Function 'fred' at line 15 is expecting no return value, but return has a value.
+ERROR(23): Function 'fred' at line 15 is expecting no return value, but return has a value.
+ERROR(28): Symbol 'fred' is already declared at line 3.
+ERROR(30): Function 'fred' at line 28 is expecting to return type bool but returns type int.
+ERROR(32): Function 'fred' at line 28 is expecting to return type bool but return has no value.
+ERROR(35): Function 'fred' at line 28 is expecting to return type bool but returns type int.
+ERROR(37): Function 'fred' at line 28 is expecting to return type bool but return has no value.
+WARNING(3): The function 'fred' seems not to be used.
+ERROR(LINKER): A function named 'main()' must be defined.
+Number of warnings: 1
+Number of errors: 16
+------------------------------------

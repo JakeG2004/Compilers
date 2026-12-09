@@ -1,0 +1,10 @@
+WARNING(14): Variable 'y' may be uninitialized when used here.
+Number of warnings: 1
+Number of errors: 0
+------------------------------------
+Data Addresses: 0-9999
+Instruction Addresses: 0-9999
+Loading file: funcaa.tm
+
+Status: Halted
+Bye.

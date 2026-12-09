@@ -1,0 +1,15 @@
+ERROR(10): Syntax error, unexpected identifier "i", expecting ';'.
+ERROR(10): Invalid or misplaced input character: '.'. Character Ignored.
+ERROR(10): Invalid or misplaced input character: '.'. Character Ignored.
+ERROR(10): Syntax error, unexpected ')', expecting ';'.
+ERROR(16): Syntax error, unexpected identifier "i", expecting ';'.
+ERROR(16): Invalid or misplaced input character: '.'. Character Ignored.
+ERROR(16): Invalid or misplaced input character: '.'. Character Ignored.
+ERROR(16): Syntax error, unexpected ')', expecting ';'.
+ERROR(21): Syntax error, unexpected identifier "i", expecting ';'.
+ERROR(21): Invalid or misplaced input character: '.'. Character Ignored.
+ERROR(21): Invalid or misplaced input character: '.'. Character Ignored.
+ERROR(21): Syntax error, unexpected ')', expecting ';'.
+Number of warnings: 0
+Number of errors: 12
+------------------------------------

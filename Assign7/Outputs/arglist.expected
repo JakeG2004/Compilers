@@ -1,0 +1,11 @@
+WARNING(3): The parameter 'ba' seems not to be used.
+WARNING(3): The parameter 'bs' seems not to be used.
+WARNING(3): The parameter 'ia' seems not to be used.
+WARNING(3): The parameter 'is' seems not to be used.
+WARNING(13): Variable 'inta' may be uninitialized when used here.
+WARNING(13): Variable 'boola' may be uninitialized when used here.
+WARNING(8): The function 'matty' seems not to be used.
+ERROR(LINKER): A function named 'main()' must be defined.
+Number of warnings: 7
+Number of errors: 1
+------------------------------------

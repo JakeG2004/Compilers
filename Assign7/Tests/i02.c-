@@ -1,0 +1,7 @@
+// C-F26
+bool gb:true;
+main(){
+    outputb(gb);
+    {
+    }
+}

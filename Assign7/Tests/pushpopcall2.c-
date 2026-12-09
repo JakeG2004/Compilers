@@ -1,0 +1,11 @@
+dog(int x, y);
+
+int g;
+main(int x) {
+     dog(111, 222);
+     {
+        int x, y, z;
+        dog(x, y);
+     }
+     dog(333+33, 444*44);
+}

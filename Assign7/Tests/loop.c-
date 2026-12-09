@@ -1,0 +1,8 @@
+main()
+{
+    for i=111 to 222 by 3 do {
+         output(i);
+         break;
+         555;
+    }
+}

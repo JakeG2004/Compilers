@@ -1,0 +1,19 @@
+outs(char c[])
+{
+    for i = 0 to *c do {
+        outputc(c[i]);
+    }
+    outnl();
+}
+
+main()
+{
+   char a[3];
+   char b[4]:"dogs";
+   char c[4];
+   a = b;
+   c = b;
+   c = "cat";
+   outs(c);
+   outs("Mi perro es muy grande!");
+}

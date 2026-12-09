@@ -1,0 +1,11 @@
+WARNING(10): Variable 'k' may be uninitialized when used here.
+ERROR(10): The operation 'sizeof' only works with arrays.
+WARNING(11): Variable 'b' may be uninitialized when used here.
+ERROR(11): The operation 'sizeof' only works with arrays.
+WARNING(12): Variable 'n' may be uninitialized when used here.
+WARNING(13): Variable 'a' may be uninitialized when used here.
+ERROR(14): The operation 'sizeof' only works with arrays.
+ERROR(15): The operation 'sizeof' only works with arrays.
+Number of warnings: 4
+Number of errors: 4
+------------------------------------

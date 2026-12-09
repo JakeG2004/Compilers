@@ -1,0 +1,23 @@
+// C-F26
+// C-F26
+  frozenOnTheCuspOfForeverTheSpacecraftHungLikeATimelessDewdropOnTheLeavesOfSpace()
+{
+   int a, b, c;
+
+   a=b=c=0;
+   while a<3 do {
+       while b<3 do {
+           while c<3 do {
+               c++;
+               if c==2 then break;
+           }
+           b++;
+           if b==2 then break;
+       }
+       a++;
+       if a==2 then break;
+   }
+   if a then break;
+   if b then c;
+   else break;
+}

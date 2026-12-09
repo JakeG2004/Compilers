@@ -1,0 +1,54 @@
+WARNING(3): The parameter 'ba' seems not to be used.
+WARNING(3): The parameter 'bs' seems not to be used.
+WARNING(3): The parameter 'ia' seems not to be used.
+WARNING(3): The parameter 'is' seems not to be used.
+ERROR(13): Too few parameters passed for function 'kate' declared on line 3.
+ERROR(14): Too few parameters passed for function 'kate' declared on line 3.
+WARNING(15): Variable 'inta' may be uninitialized when used here.
+ERROR(15): Too few parameters passed for function 'kate' declared on line 3.
+WARNING(16): Variable 'boola' may be uninitialized when used here.
+ERROR(17): Too many parameters passed for function 'kate' declared on line 3.
+ERROR(18): Too many parameters passed for function 'kate' declared on line 3.
+ERROR(20): Expecting type int in parameter 1 of call to 'kate' declared on line 3 but got type bool.
+ERROR(20): Expecting type bool in parameter 2 of call to 'kate' declared on line 3 but got type int.
+ERROR(20): Not expecting array in parameter 2 of call to 'kate' declared on line 3.
+ERROR(20): Expecting type int in parameter 3 of call to 'kate' declared on line 3 but got type bool.
+ERROR(20): Expecting type bool in parameter 4 of call to 'kate' declared on line 3 but got type int.
+ERROR(20): Expecting array in parameter 4 of call to 'kate' declared on line 3.
+ERROR(21): Not expecting array in parameter 1 of call to 'kate' declared on line 3.
+ERROR(21): Not expecting array in parameter 2 of call to 'kate' declared on line 3.
+ERROR(21): Expecting array in parameter 3 of call to 'kate' declared on line 3.
+ERROR(21): Expecting array in parameter 4 of call to 'kate' declared on line 3.
+ERROR(22): Expecting type int in parameter 1 of call to 'kate' declared on line 3 but got type bool.
+ERROR(22): Not expecting array in parameter 1 of call to 'kate' declared on line 3.
+ERROR(22): Expecting type bool in parameter 2 of call to 'kate' declared on line 3 but got type int.
+ERROR(22): Expecting type int in parameter 3 of call to 'kate' declared on line 3 but got type bool.
+ERROR(22): Expecting array in parameter 3 of call to 'kate' declared on line 3.
+ERROR(22): Expecting type bool in parameter 4 of call to 'kate' declared on line 3 but got type int.
+ERROR(25): '+' requires operands of type int but rhs is of type bool.
+ERROR(32): Function 'abbey' at line 30 is expecting to return type int but return has no value.
+ERROR(35): Symbol 'abbey' is already declared at line 30.
+ERROR(37): Function 'abbey' at line 35 is expecting to return type int but return has no value.
+ERROR(42): Function 'zena' at line 40 is expecting to return type int but returns type bool.
+ERROR(47): Function 'zeus' at line 45 is expecting to return type bool but returns type int.
+ERROR(52): Function 'blackdog' at line 50 is expecting to return type bool but return has no value.
+WARNING(59): Variable 'z' may be uninitialized when used here.
+ERROR(59): Cannot return an array.
+ERROR(64): Function 'quaoar' at line 62 is expecting no return value, but return has a value.
+ERROR(69): Function 'ixion' at line 67 is expecting no return value, but return has a value.
+WARNING(75): Variable 'z' may be uninitialized when used here.
+ERROR(75): Function 'varuna' at line 72 is expecting no return value, but return has a value.
+ERROR(75): Cannot return an array.
+WARNING(30): The function 'abbey' seems not to be used.
+WARNING(50): The function 'blackdog' seems not to be used.
+WARNING(67): The function 'ixion' seems not to be used.
+WARNING(8): The function 'matty' seems not to be used.
+WARNING(62): The function 'quaoar' seems not to be used.
+WARNING(72): The function 'varuna' seems not to be used.
+WARNING(40): The function 'zena' seems not to be used.
+WARNING(45): The function 'zeus' seems not to be used.
+WARNING(55): The function 'zog' seems not to be used.
+ERROR(LINKER): A function named 'main()' must be defined.
+Number of warnings: 17
+Number of errors: 34
+------------------------------------

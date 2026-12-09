@@ -1,0 +1,11 @@
+WARNING(1): The parameter 'x' seems not to be used.
+WARNING(1): The parameter 'y' seems not to be used.
+WARNING(8): Variable 'x' may be uninitialized when used here.
+WARNING(8): Variable 'y' may be uninitialized when used here.
+WARNING(7): The local variable 'z' seems not to be used.
+WARNING(4): The parameter 'x' seems not to be used.
+WARNING(3): The global variable 'g' seems not to be used.
+ERROR(LINKER): A function named 'main()' must be defined.
+Number of warnings: 7
+Number of errors: 1
+------------------------------------

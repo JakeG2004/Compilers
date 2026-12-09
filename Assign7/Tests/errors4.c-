@@ -1,0 +1,49 @@
+// C-F26
+// C-F26
+int +(int x)
+{
+}
+
+int fred(int +)
+{
+}
+
+int fred(int x)
+{
+
+main() {
+     int x;
+     int +;
+     + x;
+     ^x//;
+     *+-*;
+     +x+y;
+     x;
+     { + }
+     if true then { + }
+     if + then x;
+     if + then x; else x;
+     if + then x; else if true then x;
+     if true then + else if true then x;
+     while + do  if true then x;
+     +;
+     if + then x; else y;
+     if true then x else y;
+     if true then +; else y;
+     while + do x;
+     while true do +;
+     if + then if + then x; else y;
+     if + then if true then x else y;
+     if + then if true then +; else y;
+     if + then while + do x;
+     if + then while true do +;
+     return +;
+     *+3+4+*;
+     3+(+);
+     (((+)));
+     fred(+);
+     fred(%,*,+);
+     (;}
+     {;)
+}
+int %;

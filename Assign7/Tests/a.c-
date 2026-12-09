@@ -1,0 +1,24 @@
+main()
+{
+    char a[3], b[3];
+    char c[2], d[4];
+
+    a = "dog";
+
+    b = a;
+    output(1);
+    loop i=0..*b do outputc(b[i]);
+    outnl();
+
+    d = a;
+    d[3] = 's';
+    output(2);
+    loop i=0..*d do outputc(d[i]);
+    outnl();
+
+    c = d;
+    output(3);
+    loop i=0..*b do outputc(c[i]);
+    outnl();
+
+    }

@@ -1,0 +1,19 @@
+ERROR(3): Syntax error, unexpected identifier "x", expecting ';'.
+ERROR(3): Invalid or misplaced input character: '.'. Character Ignored.
+ERROR(3): Invalid or misplaced input character: '.'. Character Ignored.
+ERROR(6): Syntax error, unexpected identifier "x", expecting ';'.
+ERROR(7): Syntax error, unexpected identifier "x", expecting ';'.
+ERROR(8): Syntax error, unexpected identifier "x", expecting ';'.
+ERROR(9): Syntax error, unexpected "else".
+ERROR(12): Syntax error, unexpected identifier "x", expecting '('.
+ERROR(12): Invalid or misplaced input character: '.'. Character Ignored.
+ERROR(12): Invalid or misplaced input character: '.'. Character Ignored.
+ERROR(14): Syntax error, unexpected "if".
+ERROR(15): Syntax error, unexpected "else".
+ERROR(16): Syntax error, unexpected "else".
+ERROR(17): Syntax error, unexpected "else".
+ERROR(18): Syntax error, unexpected "else".
+ERROR(20): Syntax error, unexpected '}'.
+Number of warnings: 0
+Number of errors: 16
+------------------------------------

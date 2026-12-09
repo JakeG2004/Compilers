@@ -1,0 +1,38 @@
+ERROR(7): Symbol 'b' is not declared.
+WARNING(12): Variable 'a' may be uninitialized when used here.
+ERROR(13): Symbol 'b' is not declared.
+WARNING(14): Variable 'c' may be uninitialized when used here.
+ERROR(19): Symbol 'b' is not declared.
+ERROR(20): Symbol 'c' is not declared.
+ERROR(24): Symbol 'b' is not declared.
+ERROR(25): Symbol 'c' is not declared.
+WARNING(4): Expecting to return type int but function 'ant' has no return statement.
+ERROR(34): Symbol 'y' is already declared at line 31.
+ERROR(36): Symbol 'x' is not declared.
+WARNING(39): Variable 'z' may be uninitialized when used here.
+ERROR(40): Symbol 'v' is not declared.
+ERROR(41): Symbol 'u' is not declared.
+ERROR(41): Symbol 'cow' is not declared.
+ERROR(41): Symbol 'v' is not declared.
+ERROR(42): Symbol 'abraxsis' is not declared.
+ERROR(43): Symbol 'a' is not declared.
+WARNING(33): The local variable 'bat' seems not to be used.
+ERROR(49): Symbol 'g' is already declared at line 3.
+ERROR(51): Symbol 'g' is already declared at line 3.
+WARNING(61): Variable 'a' may be uninitialized when used here.
+WARNING(62): Variable 'b' may be uninitialized when used here.
+WARNING(63): Variable 'c' may be uninitialized when used here.
+WARNING(64): Variable 'x' may be uninitialized when used here.
+WARNING(65): Variable 'y' may be uninitialized when used here.
+WARNING(66): Variable 'z' may be uninitialized when used here.
+ERROR(70): Symbol 'c' is not declared.
+ERROR(73): Symbol 'z' is not declared.
+ERROR(76): Symbol 'b' is not declared.
+ERROR(77): Symbol 'c' is not declared.
+ERROR(79): Symbol 'y' is not declared.
+ERROR(80): Symbol 'z' is not declared.
+WARNING(31): The function 'bat' seems not to be used.
+ERROR(LINKER): A function named 'main()' must be defined.
+Number of warnings: 12
+Number of errors: 23
+------------------------------------

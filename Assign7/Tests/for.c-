@@ -1,0 +1,26 @@
+main()
+{
+   for i = 1 to 5 do output(i);
+   outnl();
+
+   for i = 1 to 5 by 2 do output(i);
+   outnl();
+
+   for i = 1 to 6 by 2 do output(i);
+   outnl();
+
+   for i = 1 to 5 by -2 do output(i);
+   outnl();
+
+   for i = 5 to 0 by -2 do output(i);
+   outnl();
+
+   for i = 5 to 0 do output(i);
+   outnl();
+
+   for i = 5 to 0 by -1 do output(i);
+   outnl();
+
+   for i = 1 to 3 do for j = 1 to 6 by 2 do output(i*j);
+}
+

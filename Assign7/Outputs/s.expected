@@ -1,0 +1,21 @@
+WARNING(63): Variable 'b' may be uninitialized when used here.
+Number of warnings: 1
+Number of errors: 0
+------------------------------------
+Data Addresses: 0-9999
+Instruction Addresses: 0-9999
+Loading file: s.tm
+111 dogs
+222 cows
+333 cats
+1111 dogs
+2222 dogs
+3333 dogs and c
+444 dogs and c
+1111 dogs
+2222 dogs
+3333 dogs and cats
+555 dogs and cats
+
+Status: Halted
+Bye.

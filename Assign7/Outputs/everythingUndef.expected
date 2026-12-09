@@ -1,0 +1,13 @@
+ERROR(24): Syntax error, unexpected "then", expecting ')'.
+ERROR(24): Syntax error, unexpected identifier "shave", expecting ')'.
+ERROR(27): Syntax error, unexpected ';', expecting ')'.
+ERROR(28): Syntax error, unexpected "then", expecting ')'.
+ERROR(29): Syntax error, unexpected ';', expecting ')'.
+ERROR(34): Syntax error, unexpected ';', expecting ')'.
+ERROR(35): Syntax error, unexpected '{', expecting "or" or "then".
+ERROR(36): Syntax error, unexpected ';', expecting "or" or "then".
+ERROR(39): Syntax error, unexpected "bool".
+ERROR(40): Syntax error, unexpected '{', expecting ';'.
+Number of warnings: 0
+Number of errors: 10
+------------------------------------
