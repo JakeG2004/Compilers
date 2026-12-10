@@ -40,7 +40,7 @@ class Emitter
     private:
         static void EmitRMAbs(std::string op, long long int target, long long int absLoc, std::string comment);
 
-    private:
+    public:
         static std::ofstream code;
         static int emitLoc;
 };

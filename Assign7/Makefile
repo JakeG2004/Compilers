@@ -1,5 +1,5 @@
 CXX = g++
-CXXFLAGS = -IHelpers -Ibuild -std=c++14 -g
+CXXFLAGS = -IHelpers -Ibuild
 
 TESTDIR    = Tests
 OUTDIR     = Outputs
@@ -144,7 +144,7 @@ build/codegenerator.o: Helpers/codegenerator.cpp Helpers/codegenerator.h
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean: pclean
-	rm -rf build c- results
+	rm -rf build c- results *.tm
 
 pclean:
 	rm -rf package submission.tar Tests.tar tests.b64

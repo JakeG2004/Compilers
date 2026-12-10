@@ -13,8 +13,23 @@ class CodeGenerator
         static void GenerateHeader(std::string filename);
         static void GenerateIOFunctions();
 
-        static void GenerateFunctionHeader(std::string funcName);
-        static void GenerateFunctionFooter(std::string funcName);
+        static void GenerateInitCode();
+        static void GenerateInitGlobalsAndStatics();
+
+        static void GenerateFunction(TreeNode* funcNode);
+        static void GenerateFunctionHeader(std::string funcName, bool isIOFunc = false);
+        static void GenerateFunctionFooter(std::string funcName, bool isIOFunc = false);
+
+        static void GenerateCompound(TreeNode* compNode);
+
+        static void GenerateCall(TreeNode* callNode);
+        static void GenerateCallParams(TreeNode* paramNode, int paramNum);
+
+        static void GenerateReturn(TreeNode* retNode);
+
+    public:
+        static int mainAddr;
+        static int tOffset;
 };
 
 #endif
