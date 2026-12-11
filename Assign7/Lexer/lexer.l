@@ -124,6 +124,14 @@ int AddToken(int tokenClass)
         case STRINGCONST:
             break;
 
+        case TRUE:
+            nVal = 1;
+            break;
+
+        case FALSE:
+            nVal = 0;
+            break;
+
         default:
             break;
     };

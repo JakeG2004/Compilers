@@ -3,6 +3,8 @@
 
 #include "treenode.h"
 
+#include <unordered_map>
+
 class CodeGenerator
 {
     public:
@@ -25,10 +27,12 @@ class CodeGenerator
         static void GenerateCall(TreeNode* callNode);
         static void GenerateCallParams(TreeNode* paramNode, int paramNum);
 
+        static void GenerateAssign(TreeNode* assignNode);
+
         static void GenerateReturn(TreeNode* retNode);
 
     public:
-        static int mainAddr;
+        static std::unordered_map<std::string, int> jumpTable;
         static int tOffset;
 };
 

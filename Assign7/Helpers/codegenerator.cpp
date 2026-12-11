@@ -5,7 +5,7 @@
 #include <ctime>
 #include <string>
 
-int CodeGenerator::mainAddr = -1;
+std::unordered_map<std::string, int> CodeGenerator::jumpTable;
 int CodeGenerator::tOffset = -2;
 
 void CodeGenerator::GenerateCode(TreeNode* node, std::string filename)
@@ -57,6 +57,9 @@ void CodeGenerator::GenerateCodeImpl(TreeNode* node)
         switch(node->subType.exp) {
             case TreeNode::ExpType::CALLTYPE:
                 GenerateCall(node);
+                break;
+            case TreeNode::ExpType::ASSIGNTYPE:
+                GenerateAssign(node);
                 break;
         }
     }
@@ -136,12 +139,12 @@ void CodeGenerator::GenerateInitCode()
     // The actual init
     Emitter::EmitComment("INIT");
     Emitter::EmitRM("LDA", 1, 0, 0, "Set first frame at end of globals");
-    Emitter::EmitRM("ST", 1, 0, 1, "Store old fp (point to self)");
+    Emitter::EmitRM("ST", 1, 0, 1, "Store old fp (point to self)"); // maybe
 
     GenerateInitGlobalsAndStatics();
 
     Emitter::EmitRM("LDA", 3, 1, 7, "Return address in ac");
-    Emitter::EmitRM("JMP", 7, (mainAddr - 1) - Emitter::emitLoc, 7, "Jump to main"); // needs backpatching to know where main is
+    Emitter::EmitRM("JMP", 7, (jumpTable.at("main") - 1) - Emitter::emitLoc, 7, "Jump to main"); // needs backpatching to know where main is
     Emitter::EmitRO("HALT", 0, 0, 0, "DONE!");
     Emitter::EmitComment("END INIT");
 }
@@ -161,14 +164,39 @@ void CodeGenerator::GenerateFunction(TreeNode* funcNode)
 
     std::string funcName = funcNode->tokenData->tokenStr;
 
-    if(funcName == "main")
-        mainAddr = Emitter::emitLoc;
-
     GenerateFunctionHeader(funcName);
 
     GenerateCodeImpl(funcNode->middleChild);
 
     GenerateFunctionFooter(funcName);
+}
+
+void CodeGenerator::GenerateFunctionHeader(std::string funcName, bool isIOFunc)
+{
+    jumpTable.insert({funcName, Emitter::emitLoc});
+
+    Emitter::EmitComment("");
+    Emitter::EmitComment("** ** ** ** ** ** ** ** ** ** ** **");
+    Emitter::EmitComment("FUNCTION " + funcName);
+
+    if(!isIOFunc) {
+        Emitter::EmitComment("TOFF set beginning of frame: " + std::to_string(tOffset));
+    }
+
+    Emitter::EmitRM("ST", 3, -1, 1, "Store return address");
+}
+
+void CodeGenerator::GenerateFunctionFooter(std::string funcName, bool isIOFunc)
+{
+    if(!isIOFunc) {
+        Emitter::EmitComment("Add standard closing in case there is no return statement");
+        Emitter::EmitRM("LDC", 2, 0, 6, "Set return value to 0");
+    }
+
+    Emitter::EmitRM("LD", 3, -1, 1, "Load return address");
+    Emitter::EmitRM("LD", 1, 0, 1, "Adjust fp");
+    Emitter::EmitRM("JMP", 7, 0, 3, "Return");
+    Emitter::EmitComment("END FUNCTION " + funcName);
 }
 
 void CodeGenerator::GenerateCompound(TreeNode* compNode)
@@ -197,7 +225,7 @@ void CodeGenerator::GenerateCall(TreeNode* callNode)
     int tOffBeforeGhostFrame = tOffset;
 
     Emitter::EmitComment("CALL " + callName);
-    Emitter::EmitRM("ST", 1, -2, 1, "Store fp in ghost frame for " + callName);
+    Emitter::EmitRM("ST", 1, tOffset, 1, "Store fp in ghost frame for " + callName);
     tOffset--;
     Emitter::EmitComment("TOFF dec room for fp: " + std::to_string(tOffset));
     tOffset--;
@@ -208,11 +236,12 @@ void CodeGenerator::GenerateCall(TreeNode* callNode)
 
     Emitter::EmitRM("LDA", 1, -2, 1, "Ghost frame becomes new active frame");
     Emitter::EmitRM("LDA", 3, 1, 7, "Return address in ac");
-    Emitter::EmitRM("JMP", 7, -40, 7, "CALL " + callName); //todo: adjust the offset
+    Emitter::EmitRM("JMP", 7, (jumpTable.at(callName) - 1) - Emitter::emitLoc, 7, "CALL " + callName);
     Emitter::EmitRM("LDA", 3, 0, 2, "Save the result in ac");
 
     Emitter::EmitComment("Call end " + callName);
     Emitter::EmitComment("TOFF set before ghost frame: " + std::to_string(tOffBeforeGhostFrame));
+    tOffset = tOffBeforeGhostFrame;
 }
 
 void CodeGenerator::GenerateCallParams(TreeNode* paramNode, int paramNum)
@@ -224,7 +253,10 @@ void CodeGenerator::GenerateCallParams(TreeNode* paramNode, int paramNum)
 
     // load in the param
     if(paramNode->isConst) {
-        Emitter::EmitRM("LDC", 3, paramNode->tokenData->numVal, 6, "Load integer constant");
+        Emitter::EmitRM("LDC", 3, paramNode->tokenData->numVal, 6, "Load constant");
+    }
+    else {
+        Emitter::EmitRM("LD", 3, paramNode->offset, 1, "Load variable " + paramNode->tokenData->tokenStr);
     }
 
     Emitter::EmitRM("ST", 3, tOffset, 1, "Push parameter");
@@ -245,28 +277,9 @@ void CodeGenerator::GenerateReturn(TreeNode* retNode)
     Emitter::EmitRM("JMP", 7, 0, 3, "Return");
 }
 
-void CodeGenerator::GenerateFunctionHeader(std::string funcName, bool isIOFunc)
+void CodeGenerator::GenerateAssign(TreeNode* assignNode)
 {
-    Emitter::EmitComment("");
-    Emitter::EmitComment("** ** ** ** ** ** ** ** ** ** ** **");
-    Emitter::EmitComment("FUNCTION " + funcName);
-
-    if(!isIOFunc) {
-        Emitter::EmitComment("TOFF set beginning of frame: " + std::to_string(tOffset));
-    }
-
-    Emitter::EmitRM("ST", 3, -1, 1, "Store return address");
-}
-
-void CodeGenerator::GenerateFunctionFooter(std::string funcName, bool isIOFunc)
-{
-    if(!isIOFunc) {
-        Emitter::EmitComment("Add standard closing in case there is no return statement");
-        Emitter::EmitRM("LDC", 2, 0, 6, "Set return value to 0");
-    }
-
-    Emitter::EmitRM("LD", 3, -1, 1, "Load return address");
-    Emitter::EmitRM("LD", 1, 0, 1, "Adjust fp");
-    Emitter::EmitRM("JMP", 7, 0, 3, "Return");
-    Emitter::EmitComment("END FUNCTION " + funcName);
+    Emitter::EmitRM("LDC", 3, assignNode->middleChild->tokenData->numVal, 6, "Load integer constant");
+    Emitter::EmitRM("ST", 3, assignNode->leftChild->offset, 1, "Store variable " + assignNode->leftChild->tokenData->tokenStr);
+    tOffset--;
 }
