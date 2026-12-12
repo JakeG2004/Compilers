@@ -1,3 +1,4 @@
+SHELL := /bin/bash
 CXX = g++
 CXXFLAGS = -IHelpers -Ibuild
 
@@ -12,8 +13,39 @@ TESTSRCS = $(wildcard $(TESTDIR)/*.c-)
 all: c-
 build: c-
 
-# Run every test, print PASS/FAIL for each, and a summary at the end.
+# Compile every Tests/foo.c- and compare the generated TM code against TMFiles/foo.tm.
+# Lines 2, 3 and 5 of the header (build date, author, compile time) can never match, so they are ignored.
+# Failing test names are listed at the end; use `make test-one NAME=foo` to see a diff.
+TMFILES = TMFiles
+
 test: c-
+	@rm -rf $(RESULTSDIR); mkdir -p $(RESULTSDIR)
+	@pass=0; fail=0; skip=0; total=0; failed=""; \
+	for f in $(TESTSRCS); do \
+		name=$$(basename "$$f" .c-); \
+		expected="$(TMFILES)/$$name.tm"; \
+		total=$$((total+1)); \
+		if [ ! -f "$$expected" ]; then \
+			skip=$$((skip+1)); \
+			continue; \
+		fi; \
+		cp "$$f" "$(RESULTSDIR)/"; \
+		( cd $(RESULTSDIR) && timeout 10 ../c- "$$name.c-" > "$$name.log" 2>&1 ); \
+		if [ -f "$(RESULTSDIR)/$$name.tm" ] && diff -q <(sed '2d;3d;5d' "$(RESULTSDIR)/$$name.tm") <(sed '2d;3d;5d' "$$expected") > /dev/null 2>&1; then \
+			echo "PASS  $$name"; \
+			pass=$$((pass+1)); \
+		else \
+			echo "FAIL  $$name"; \
+			fail=$$((fail+1)); \
+			failed="$$failed $$name"; \
+		fi; \
+	done; \
+	echo "------------------------------------"; \
+	echo "$$pass passed, $$fail failed, $$skip skipped (no TM file) ($$total total)"; \
+	[ -z "$$failed" ] || echo "Failed:$$failed"
+
+# Old behaviour: compare the compiler's printed output (-M) against Outputs/*.out
+test-out: c-
 	@mkdir -p $(RESULTSDIR)
 	@pass=0; fail=0; skip=0; total=0; \
 	for f in $(TESTSRCS); do \
@@ -22,32 +54,29 @@ test: c-
 		actual="$(RESULTSDIR)/$$name.out"; \
 		total=$$((total+1)); \
 		if [ ! -f "$$expected" ]; then \
-			echo "SKIP  $$name  (no $$expected)"; \
 			skip=$$((skip+1)); \
 			continue; \
 		fi; \
-        flags=$$(awk -v n="$$name" '$$1==n { $$1=""; print; exit }' $(TESTDIR)/00_test_flags.txt); \
-        ( cd $(TESTDIR) && ../c- -M "$$name.c-" ) > "$$actual" 2>&1; \
+		( cd $(TESTDIR) && ../c- -M "$$name.c-" ) > "$$actual" 2>&1; \
 		if diff -q "$$actual" "$$expected" > /dev/null 2>&1; then \
-			echo "PASS  $$name"; \
 			pass=$$((pass+1)); \
 		else \
 			echo "FAIL  $$name"; \
 			fail=$$((fail+1)); \
 		fi; \
 	done; \
-	echo "------------------------------------"; \
 	echo "$$pass passed, $$fail failed, $$skip skipped ($$total total)"
 
 # Run a single test by name and show the diff, e.g. `make test-one NAME=chars`
 test-one: c-
-	@mkdir -p $(RESULTSDIR)
 	@if [ -z "$(NAME)" ]; then echo "Usage: make test-one NAME=<testname>"; exit 1; fi
-	@./c- < "$(TESTDIR)/$(NAME).c-" > "$(RESULTSDIR)/$(NAME).out" 2>&1; \
-	if diff -u "$(RESULTSDIR)/$(NAME).out" "$(OUTDIR)/$(NAME).out"; then \
+	@mkdir -p $(RESULTSDIR)
+	@cp "$(TESTDIR)/$(NAME).c-" "$(RESULTSDIR)/"
+	@cd $(RESULTSDIR) && ../c- "$(NAME).c-" > "$(NAME).log" 2>&1; true
+	@if diff -u <(sed '2d;3d;5d' "$(RESULTSDIR)/$(NAME).tm") <(sed '2d;3d;5d' "$(TMFILES)/$(NAME).tm"); then \
 		echo "PASS  $(NAME)"; \
 	else \
-		echo "FAIL  $(NAME)"; \
+		echo "FAIL  $(NAME)  (< is yours, > is TMFiles)"; \
 	fi
 
 package:
@@ -149,5 +178,4 @@ clean: pclean
 pclean:
 	rm -rf package submission.tar Tests.tar tests.b64
 
-.PHONY: all build test test-one clean pclean
-
+.PHONY: all build test test-out test-one clean pclean

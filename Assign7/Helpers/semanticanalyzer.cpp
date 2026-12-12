@@ -71,6 +71,9 @@ void SemanticAnalyzer::Analyze(TreeNode* node, bool isScopeBody)
         if(IsFunction(node))
             localOffset = -2;
         Analyze(node->leftChild);
+        // a for loop keeps two hidden slots (stop value, step value) right after its index variable
+        if(isFor)
+            localOffset -= 2;
         if(IsFunction(node) || isFor) 
             node->indexOrSize = localOffset;   // -2 - param sizes
         CheckTestConditionErrors(node);

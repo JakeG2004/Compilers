@@ -1,0 +1,8 @@
+WARNING(6): The local variable 'c' seems not to be used.
+WARNING(6): The local variable 'd' seems not to be used.
+WARNING(10): The local variable 'e' seems not to be used.
+WARNING(10): The local variable 'f' seems not to be used.
+WARNING(3): The local variable 'a' seems not to be used.
+WARNING(3): The local variable 'b' seems not to be used.
+Number of warnings: 6
+Number of errors: 0

@@ -1,0 +1,67 @@
+int min(int a, b) if a>b then return b; else return a;
+
+
+outputs(char a[])
+{
+    for i=0 to *a do if a[i]=='\0' then break; else outputc(a[i]);
+}
+
+
+insert(char a[]; int loc; char b[])
+{
+    int k;
+
+    k = 0;
+    for i=loc to min(*a, loc+*b) do {
+        a[i] = b[k];
+        k++;
+    }        
+}
+
+cat(char a[], b[], c[])
+{
+
+    output(1111);
+    outputs(b);
+    outnl();
+
+    a = b;   // parameters
+    output(2222);
+    outputs(a);
+    outnl();
+
+    insert(a, *b, c);
+
+    output(3333);
+    outputs(a);
+    outnl();
+}
+
+main()
+{
+   char a[10]:"dogs";
+   char b[20];
+
+   output(111);
+   outputs(a);
+   outnl();
+
+   output(222);
+   outputs("cows");
+   outnl();
+   
+   a = "cats";
+   output(333);
+   outputs(a);
+   outnl();
+
+   cat(a, "dogs", " and cats");
+   output(444);
+   outputs(a);
+   outnl();
+
+   cat(b, "dogs", " and cats");
+   output(555);
+   outputs(b);
+   outnl();
+}

@@ -1,0 +1,14 @@
+char e[4]:"hogs";
+char g[4];
+
+main()
+{
+    int a[3], b[3];
+    char c[4]:"dogs", d[4]:"cats";
+    static char e[4]:"ibex";
+    char f[4];
+    a = b;
+    c = d;
+    c = e;
+    g = f;
+}

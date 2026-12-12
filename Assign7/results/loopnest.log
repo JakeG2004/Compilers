@@ -1,0 +1,5 @@
+WARNING(4): The local variable 'i' seems not to be used.
+WARNING(4): The local variable 'j' seems not to be used.
+WARNING(4): The local variable 'k' seems not to be used.
+Number of warnings: 3
+Number of errors: 0

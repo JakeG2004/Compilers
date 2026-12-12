@@ -1,0 +1,12 @@
+int x:111;               // 0(0)
+
+main() {
+    int y:222;           // -2(1)
+    static int z:333;    // -1(0)
+    static bool b:true;  // -2(0)
+    static char c:'Z';   // -3(0)
+}
+
+fred() {
+    static int z:999;    // -4(0)
+}

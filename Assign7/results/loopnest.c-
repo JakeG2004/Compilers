@@ -1,0 +1,41 @@
+// C-F26
+main()
+{
+    int i, j, k;
+
+    for j = 0 to 8 do
+        output(j);
+    outnl();
+
+    for j = 8 to 0 by -1 do
+        output(j);
+    outnl();
+
+    output(666); outnl();
+
+    for i = 0 to 5 do {
+        output(i);
+        for j = 0 to 4 do
+             output(j);
+        outnl();
+    }
+
+    output(777); outnl();
+
+    for i = 0 to 5 do {
+        output(i);
+        for j = i to 4 do
+             output(j);
+        outnl();
+    }
+
+    output(888); outnl();
+
+    for i = 0 to 5 do {
+        output(i);
+        for j = 4 to i by -1 do
+             output(j);
+        outnl();
+    }
+}
+

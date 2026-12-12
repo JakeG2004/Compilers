@@ -1,0 +1,17 @@
+// fact function
+int fact(int n)
+{
+    if n<=1 then return 1;
+    else return fact(n-1) * n;
+}
+
+main()
+{
+    int n;
+
+    n = fact(10);
+    output(n);
+    outnl();
+}
+
+        

@@ -1,0 +1,26 @@
+// C-F26
+main()
+{
+    int j;
+
+    for i = 101 to 119 by 3 do output(i);
+    outnl();
+    for i = 0 to 10 do output(i);
+    outnl();
+
+    j = 111;
+    while true do {
+       output(j);
+       outnl();
+       j++;
+       if j>115 then break;
+    }
+
+    for i = 0 to 3 do {
+        output(i);
+        for j = 0 to 4 do
+             output(j);
+        outnl();
+    }
+}
+

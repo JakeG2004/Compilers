@@ -1,0 +1,7 @@
+WARNING(7): Variable 'a' may be uninitialized when used here.
+WARNING(9): Variable 'y' may be uninitialized when used here.
+WARNING(2): The parameter 'p' seems not to be used.
+WARNING(20): Variable 'ma' may be uninitialized when used here.
+WARNING(20): Variable 'm' may be uninitialized when used here.
+Number of warnings: 5
+Number of errors: 0

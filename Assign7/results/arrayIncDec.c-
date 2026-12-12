@@ -1,0 +1,14 @@
+int gx, gy[10];
+
+main()
+{
+    gy[6] = 999;
+    gy[6]++;
+    output(gy[6]);
+    outnl();
+
+    gy[7] = 1000;
+    gy[7]--;
+    output(gy[7]);
+    outnl();
+}

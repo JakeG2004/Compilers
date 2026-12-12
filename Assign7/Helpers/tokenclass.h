@@ -17,6 +17,7 @@ class TokenClass
     public:
         TokenClass(int tokenClass, int lineNum, char* str, char cValue, long long int nValue);
         void Print();
+        std::string GetNakedString();
 
     private:
         void GetTokenStringFromId();

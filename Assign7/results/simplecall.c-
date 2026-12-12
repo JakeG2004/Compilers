@@ -1,0 +1,11 @@
+int cat(int x, y) return x + y;
+
+main()
+{
+   int x;
+
+   x = 666;
+   x = cat(x, 777);
+   output(x);
+   outnl();
+}

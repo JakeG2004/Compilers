@@ -1,0 +1,4 @@
+WARNING(37): Variable 'a' may be uninitialized when used here.
+WARNING(38): Variable 'b' may be uninitialized when used here.
+Number of warnings: 2
+Number of errors: 0

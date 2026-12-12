@@ -118,6 +118,7 @@ int AddToken(int tokenClass)
                 }
                 c = yytext[1];
             }
+            nVal = (long long int)c;
             break;
         }
 

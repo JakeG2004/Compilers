@@ -1,0 +1,11 @@
+WARNING(14): The local variable 'c' seems not to be used.
+WARNING(14): The local variable 'b' seems not to be used.
+WARNING(14): The local variable 'a' seems not to be used.
+WARNING(1): The function 'adama' seems not to be used.
+WARNING(13): The function 'apollo' seems not to be used.
+WARNING(4): The function 'baltar' seems not to be used.
+WARNING(16): The function 'numberSix' seems not to be used.
+WARNING(7): The function 'roslin' seems not to be used.
+WARNING(10): The function 'starbuck' seems not to be used.
+Number of warnings: 9
+Number of errors: 0

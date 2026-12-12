@@ -1,0 +1,13 @@
+WARNING(15): Variable 'b' may be uninitialized when used here.
+WARNING(17): Variable 'd' may be uninitialized when used here.
+WARNING(12): The local variable 'c' seems not to be used.
+WARNING(13): The local variable 'cs' seems not to be used.
+WARNING(27): Variable 'd' may be uninitialized when used here.
+WARNING(22): The local variable 'c' seems not to be used.
+WARNING(23): The local variable 'cs' seems not to be used.
+WARNING(9): The local variable 'a' seems not to be used.
+WARNING(10): The local variable 'as' seems not to be used.
+WARNING(4): The global variable 'g' seems not to be used.
+WARNING(32): The global variable 'i' seems not to be used.
+Number of warnings: 11
+Number of errors: 0

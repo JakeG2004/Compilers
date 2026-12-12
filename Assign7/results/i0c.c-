@@ -1,0 +1,7 @@
+// C-F26
+main(){
+    {
+        bool ss:not true;
+        outputb(ss);
+    }
+}

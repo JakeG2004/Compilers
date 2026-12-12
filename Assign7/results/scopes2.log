@@ -1,0 +1,13 @@
+WARNING(3): The parameter 'a' seems not to be used.
+WARNING(5): The local variable 'b' seems not to be used.
+WARNING(14): The local variable 'a' seems not to be used.
+WARNING(14): The local variable 'c' seems not to be used.
+WARNING(18): The local variable 'a' seems not to be used.
+WARNING(18): The local variable 'd' seems not to be used.
+WARNING(22): The local variable 'e' seems not to be used.
+WARNING(22): The local variable 'f' seems not to be used.
+WARNING(26): The local variable 'h' seems not to be used.
+WARNING(10): The local variable 'b' seems not to be used.
+WARNING(3): The function 'tracy' seems not to be used.
+Number of warnings: 11
+Number of errors: 0

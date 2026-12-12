@@ -1,0 +1,10 @@
+WARNING(19): The local variable 'l' seems not to be used.
+WARNING(20): The local variable 'la' seems not to be used.
+WARNING(17): The local variable 's' seems not to be used.
+WARNING(18): The local variable 'sa' seems not to be used.
+WARNING(11): The global variable 'g' seems not to be used.
+WARNING(12): The global variable 'ga' seems not to be used.
+WARNING(13): The global variable 's1' seems not to be used.
+WARNING(14): The global variable 'sa2' seems not to be used.
+Number of warnings: 8
+Number of errors: 0

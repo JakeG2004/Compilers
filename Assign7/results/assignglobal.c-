@@ -1,0 +1,10 @@
+char a[3];
+char b[4]:"dogs";
+char c[4];
+
+main()
+{
+   a = b;
+   c = b;
+   c = "cat";
+}

@@ -1,0 +1,13 @@
+// C-F26
+main()
+{
+        for x = 0 to 7 do {
+            output(x);
+            if x<=1 then outputc('A');
+            else if x<=2 then outputc('B');
+            else if x<=3 then outputc('C');
+            else if x<=4 then outputc('D');
+            else outputc('E');
+            outnl();
+            }
+}

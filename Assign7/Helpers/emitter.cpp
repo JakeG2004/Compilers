@@ -1,3 +1,4 @@
+#include <cstdio>
 #include <iostream>
 #include <fstream>
 #include "emitter.h"
@@ -30,9 +31,9 @@ void Emitter::Close()
     code.close();
 }
 
-void Emitter::EmitComment(std::string comment)
+void Emitter::EmitComment(std::string comment, std::string comment2)
 {
-    code << "* " << comment << std::endl;
+    code << "* " << comment << " " << comment2 << std::endl;
 }
 
 void Emitter::EmitComment(std::string comment, int num)
@@ -41,84 +42,39 @@ void Emitter::EmitComment(std::string comment, int num)
 }
 
 // EmitRO emits a REGISTER ONLY TM instruction
-void Emitter::EmitRO(std::string op, long long int target, long long int source1, long long int source2, std::string comment)
+void Emitter::EmitRO(std::string op, long long int target, long long int source1, long long int source2, std::string comment, std::string comment2)
 {
-    switch(op.length()) {
-        case 2:
-            op = "   " + op;
-            break;
-        case 3:
-            op = "  " + op;
-            break;
-        case 4:
-            op = " " + op;
-            break;
-    }
-
-    std::string startSpaces = "  ";
-    if(emitLoc >= 10)
-        startSpaces = " ";
-
-    code << startSpaces << emitLoc << ":  " << op << "  " << target << "," << source1 << "," << source2 << "\t\t" << comment << std::endl;
+    char buf[512];
+    snprintf(buf, sizeof(buf), "%3d:  %5s  %lld,%lld,%lld\t%s %s", emitLoc, op.c_str(), target, source1, source2, comment.c_str(), comment2.c_str());
+    code << buf << std::endl;
     emitLoc++;
 }
 
 // EmitRM emits a REGISTER TO MEMORY TM instruction
-void Emitter::EmitRM(std::string op, long long int target, long long int offset, long long int base, std::string comment)
+void Emitter::EmitRM(std::string op, long long int target, long long int offset, long long int base, std::string comment, std::string comment2)
 {
-    switch(op.length()) {
-        case 2:
-            op = "   " + op;
-            break;
-        case 3:
-            op = "  " + op;
-            break;
-        case 4:
-            op = " " + op;
-            break;
-    }
-    
-    std::string startSpaces = "  ";
-    if(emitLoc >= 10)
-        startSpaces = " ";
-
-    code << startSpaces << emitLoc << ":  " << op << "  " << target << "," << offset << "(" << base << ")\t\t" << comment << std::endl;
+    char buf[512];
+    snprintf(buf, sizeof(buf), "%3d:  %5s  %lld,%lld(%lld)\t%s %s", emitLoc, op.c_str(), target, offset, base, comment.c_str(), comment2.c_str());
+    code << buf << std::endl;
     emitLoc++;
 }
 
 // EmitGoto will unconditionally jump to the address at offset + Reg(reg)
-void Emitter::EmitGoto(int offset, long long int reg, std::string comment)
+void Emitter::EmitGoto(int offset, long long int reg, std::string comment, std::string comment2)
 {
-    EmitRM("JMP", PC, offset, reg, comment);
+    EmitRM("JMP", PC, offset, reg, comment, comment2);
 }
 
 // EmitRMAbs local helper converts an absolute reference to pc relative reference
-void Emitter::EmitRMAbs(std::string op, long long int target, long long int absLoc, std::string comment)
+void Emitter::EmitRMAbs(std::string op, long long int target, long long int absLoc, std::string comment, std::string comment2)
 {
-    switch(op.length()) {
-        case 2:
-            op = "   " + op;
-            break;
-        case 3:
-            op = "  " + op;
-            break;
-        case 4:
-            op = " " + op;
-            break;
-    }
-
-    std::string startSpaces = "  ";
-    if(emitLoc >= 10)
-        startSpaces = " ";
-    
-    code << startSpaces << emitLoc << ":  " << op << "  " << target << "," << absLoc - (long long int)(emitLoc + 1) << "," << PC << "\t\t" << comment << std::endl;
-    emitLoc++;
+    EmitRM(op, target, absLoc - (long long int)(emitLoc + 1), PC, comment, comment2);
 }
 
 // EmitGotoAbs emits unconditional jump to an address relataive to the current PC
-void Emitter::EmitGotoAbs(int absLoc, std::string comment)
+void Emitter::EmitGotoAbs(int absLoc, std::string comment, std::string comment2)
 {
-    EmitRMAbs("JMP", PC, absLoc, comment);
+    EmitRMAbs("JMP", PC, absLoc, comment, comment2);
 }
 
 int Emitter::WhereAmI()
@@ -140,29 +96,31 @@ void Emitter::EmitNewLoc(int loc)
 }
 
 // backpatches a jump at the instruction address that jumps to the current instruction location
-void Emitter::BackPatchAJumpToHere(int addr, std::string comment)
+void Emitter::BackPatchAJumpToHere(int addr, std::string comment, std::string comment2)
 {
     int curLoc;
 
     curLoc = WhereAmI();
     EmitNewLoc(addr);
-    EmitGotoAbs(curLoc, comment);
+    EmitGotoAbs(curLoc, comment, comment2);
     EmitNewLoc(curLoc);
 }
 
-void Emitter::BackPatchAJumpToHere(std::string cmd, int reg, int addr, std::string comment)
+void Emitter::BackPatchAJumpToHere(std::string cmd, int reg, int addr, std::string comment, std::string comment2)
 {
     int curLoc;
 
     curLoc = WhereAmI();
     EmitNewLoc(addr);
-    EmitRMAbs(cmd, reg, curLoc, comment);
+    EmitRMAbs(cmd, reg, curLoc, comment, comment2);
     EmitNewLoc(curLoc);
 }
 
 int Emitter::EmitStrLit(int goffset, std::string str)
 {
-    code << -goffset << ":\t" << "LIT" << "\t\"" << str << "\"" << std::endl;
+    char buf[512];
+    snprintf(buf, sizeof(buf), "%3d:  %5s  \"%s\"", -goffset, "LIT", str.c_str());
+    code << buf << std::endl;
     return goffset;
 }
 

@@ -100,3 +100,8 @@ void TokenClass::GetStringValue()
 
     this->stringVal = newStrVal;
 }
+
+std::string TokenClass::GetNakedString()
+{
+    return(stringVal.substr(1,stringVal.length()-2));
+}

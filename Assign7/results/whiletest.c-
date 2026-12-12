@@ -1,0 +1,58 @@
+// C-F26
+// C-F26
+// Randomly generated if/while combinations
+//
+main()
+{
+  if  true  then false ;
+  if  true  then false ; else true ;
+  if  false  then true ; else if  false  then true ;
+  if  false  then true ; else if  false  then true ; else false ;
+  if  true  then false ; else if  true  then if  false  then true ;
+  if  false  then true ; else if  false  then while  true  do false ;
+  if  true  then false ; else while  true  do false ;
+  if  true  then false ; else while  true  do if  false  then true ;
+  if  false  then true ; else while  false  do while  true  do false ;
+  if  true  then if  false  then true ;
+  if  false  then if  true  then false ; else true ;
+  if  false  then if  true  then false ; else true ; else false ;
+  if  true  then if  false  then true ; else if  false  then true ;
+  if  false  then if  true  then false ; else while  true  do false ;
+  if  true  then if  false  then if  true  then false ;
+  if  true  then if  false  then if  true  then false ; else true ;
+  if  false  then if  true  then if  false  then if  true  then false ;
+  if  true  then if  false  then if  true  then while  false  do true ;
+  if  false  then if  true  then while  false  do true ;
+  if  false  then if  true  then while  false  do true ; else false ;
+  if  true  then if  false  then while  true  do if  false  then true ;
+  if  false  then if  true  then while  false  do while  true  do false ;
+  if  true  then while  false  do true ;
+  if  false  then while  true  do false ; else true ;
+  if  false  then while  true  do false ; else if  true  then false ;
+  if  true  then while  false  do true ; else while  false  do true ;
+  if  false  then while  true  do if  false  then true ;
+  if  false  then while  true  do if  false  then true ; else false ;
+  if  true  then while  false  do if  true  then if  false  then true ;
+  if  false  then while  true  do if  false  then while  true  do false ;
+  if  true  then while  false  do if  true  then while  false  do true ; else false ;
+  if  true  then while  false  do if  true  then while  false  do true ; else false ; else true ;
+  if  false  then while  true  do while  false  do true ;
+  if  false  then while  true  do while  false  do true ; else false ;
+  if  true  then while  false  do while  true  do if  false  then true ;
+  if  false  then while  true  do while  false  do if  true  then false ; else true ;
+  if  false  then while  true  do while  false  do if  true  then if  false  then true ;
+  if  false  then while  true  do while  false  do if  true  then if  false  then true ; else false ;
+  while  true  do false ;
+  while  true  do if  false  then true ;
+  while  false  do if  true  then false ; else true ;
+  while  false  do if  true  then false ; else if  true  then false ;
+  while  true  do if  false  then true ; else while  false  do true ;
+  while  false  do if  true  then if  false  then true ;
+  while  false  do if  true  then if  false  then true ; else false ;
+  while  true  do if  false  then if  true  then if  false  then true ;
+  while  false  do if  true  then while  false  do true ;
+  while  false  do if  true  then while  false  do true ; else false ;
+  while  true  do while  false  do true ;
+  while  false  do while  true  do if  false  then true ;
+  while  false  do while  true  do if  false  then true ; else false ;
+}

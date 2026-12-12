@@ -2833,7 +2833,9 @@ int main(int argc, char* argv[])
     std::cout << "Number of warnings: " << ErrorHandler::GetNumWarnings() << std::endl;
     std::cout << "Number of errors: " << ErrorHandler::GetNumErrors() << std::endl;
 
-    CodeGenerator::GenerateCode(ASTRoot, filePath);
+    if(ErrorHandler::GetNumErrors() == 0) {
+        CodeGenerator::GenerateCode(ASTRoot, filePath, analyzer->globalOffset);
+    }
 
     return 0;
 }

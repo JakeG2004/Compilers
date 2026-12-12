@@ -1,0 +1,14 @@
+int inc()
+{
+    static int secret:0;
+
+    return secret++;
+}
+
+main()
+{
+    output(inc());
+    output(inc());
+    output(inc());
+    output(inc());
+}    

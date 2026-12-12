@@ -1,0 +1,7 @@
+// C-F26
+main() {
+    while true do {
+        break;
+        }
+}
+

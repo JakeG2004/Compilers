@@ -1,0 +1,14 @@
+int x;
+
+outputs(char c[])
+{
+    for i=0 to *c do outputc(c[i]);
+}
+
+main()
+{
+    outputs("el condor");
+    outnl();
+    outputs("la campana");
+    outnl();
+}

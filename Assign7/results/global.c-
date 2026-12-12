@@ -1,0 +1,15 @@
+// C-F26
+// C-F26
+int x;
+bool b;
+
+main()
+{
+    x = 666;
+    b = true;
+
+    output(x);
+    outputb(b);
+
+    return;
+}

@@ -1,0 +1,9 @@
+main()
+{
+   static char a[3];
+   static char b[4]:"dogs";
+   static char c[4];
+   a = b;
+   c = b;
+   c = "cat";
+}

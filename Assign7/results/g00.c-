@@ -1,0 +1,10 @@
+// C-F26
+  cat(int z)
+{
+    output(z);
+}
+
+main()
+{
+    cat(637);
+}
