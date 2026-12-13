@@ -1,8 +1,8 @@
 * C- compiler version C-F26 
-* Built: Dec 11, 2026 
+* Built: Dec 13, 2026 
 * Author: Jake Gendreau 
 * File compiled:  e02.c-
-* Date compiled:  Fri Dec 11 19:44:59 2026
+* Date compiled:  Sun Dec 13 15:38:27 2026
 
 *  
 * ** ** ** ** ** ** ** ** ** ** ** ** 
@@ -81,24 +81,110 @@
 * EXPRESSION 
  40:    LDC  3,0(6)	Load integer constant 
  41:     ST  3,-2(1)	Store variable x
+* WHILE 
+ 42:     LD  3,-2(1)	Load variable x
+ 43:     ST  3,-3(1)	Push left side 
+* TOFF dec: -4
+ 44:    LDC  3,10(6)	Load integer constant 
+* TOFF inc: -3
+ 45:     LD  4,-3(1)	Pop left into ac1 
+ 46:    TLT  3,4,3	Op < 
+ 47:    JNZ  3,1(7)	Jump to while part 
+* DO 
+* COMPOUND 
+* TOFF set begin temp space: -3
+* Compound Body 
 * EXPRESSION 
- 42:    LDC  3,30(6)	Load integer constant 
- 43:     ST  3,-2(1)	Store variable x
+* CALL output
+ 49:     ST  1,-3(1)	Store fp in ghost frame for output
+* TOFF dec room for fp: -4
+* TOFF dec room for return ptr: -5
+* Param 1
+ 50:     LD  3,-2(1)	Load variable x
+ 51:     ST  3,-5(1)	Push parameter 
+* TOFF parm dec: -6
+* Param end output
+ 52:    LDA  1,-3(1)	Ghost frame becomes new active frame 
+ 53:    LDA  3,1(7)	Return address in ac 
+ 54:    JMP  7,-49(7)	CALL output
+ 55:    LDA  3,0(2)	Save the result in ac 
+* Call end output
+* TOFF set before ghost frame: -3
+* EXPRESSION 
+ 56:     LD  3,-2(1)	Load variable x
+ 57:     ST  3,-3(1)	Push left side 
+* TOFF dec: -4
+ 58:    LDC  3,1(6)	Load integer constant 
+* TOFF inc: -3
+ 59:     LD  4,-3(1)	Pop left into ac1 
+ 60:    ADD  3,4,3	Op + 
+ 61:     ST  3,-2(1)	Store variable x
+* TOFF set recover: -3
+* END COMPOUND 
+ 62:    JMP  7,-21(7)	go to beginning of loop 
+ 48:    JMP  7,14(7)	Jump past loop [backpatch] 
+* END WHILE 
+* EXPRESSION 
+ 63:    LDC  3,30(6)	Load integer constant 
+ 64:     ST  3,-2(1)	Store variable x
+* WHILE 
+ 65:     LD  3,-2(1)	Load variable x
+ 66:     ST  3,-3(1)	Push left side 
+* TOFF dec: -4
+ 67:    LDC  3,10(6)	Load integer constant 
+* TOFF inc: -3
+ 68:     LD  4,-3(1)	Pop left into ac1 
+ 69:    TLT  3,4,3	Op < 
+ 70:    JNZ  3,1(7)	Jump to while part 
+* DO 
+* COMPOUND 
+* TOFF set begin temp space: -3
+* Compound Body 
+* EXPRESSION 
+* CALL output
+ 72:     ST  1,-3(1)	Store fp in ghost frame for output
+* TOFF dec room for fp: -4
+* TOFF dec room for return ptr: -5
+* Param 1
+ 73:     LD  3,-2(1)	Load variable x
+ 74:     ST  3,-5(1)	Push parameter 
+* TOFF parm dec: -6
+* Param end output
+ 75:    LDA  1,-3(1)	Ghost frame becomes new active frame 
+ 76:    LDA  3,1(7)	Return address in ac 
+ 77:    JMP  7,-72(7)	CALL output
+ 78:    LDA  3,0(2)	Save the result in ac 
+* Call end output
+* TOFF set before ghost frame: -3
+* EXPRESSION 
+ 79:     LD  3,-2(1)	Load variable x
+ 80:     ST  3,-3(1)	Push left side 
+* TOFF dec: -4
+ 81:    LDC  3,1(6)	Load integer constant 
+* TOFF inc: -3
+ 82:     LD  4,-3(1)	Pop left into ac1 
+ 83:    ADD  3,4,3	Op + 
+ 84:     ST  3,-2(1)	Store variable x
+* TOFF set recover: -3
+* END COMPOUND 
+ 85:    JMP  7,-21(7)	go to beginning of loop 
+ 71:    JMP  7,14(7)	Jump past loop [backpatch] 
+* END WHILE 
 * TOFF set recover: -2
 * END COMPOUND 
 * Add standard closing in case there is no return statement 
- 44:    LDC  2,0(6)	Set return value to 0 
- 45:     LD  3,-1(1)	Load return address 
- 46:     LD  1,0(1)	Adjust fp 
- 47:    JMP  7,0(3)	Return 
+ 86:    LDC  2,0(6)	Set return value to 0 
+ 87:     LD  3,-1(1)	Load return address 
+ 88:     LD  1,0(1)	Adjust fp 
+ 89:    JMP  7,0(3)	Return 
 * END FUNCTION main
-  0:    JMP  7,47(7)	Jump to init [backpatch] 
+  0:    JMP  7,89(7)	Jump to init [backpatch] 
 * INIT 
- 48:    LDA  1,0(0)	set first frame at end of globals 
- 49:     ST  1,0(1)	store old fp (point to self) 
+ 90:    LDA  1,0(0)	set first frame at end of globals 
+ 91:     ST  1,0(1)	store old fp (point to self) 
 * INIT GLOBALS AND STATICS 
 * END INIT GLOBALS AND STATICS 
- 50:    LDA  3,1(7)	Return address in ac 
- 51:    JMP  7,-13(7)	Jump to main 
- 52:   HALT  0,0,0	DONE! 
+ 92:    LDA  3,1(7)	Return address in ac 
+ 93:    JMP  7,-55(7)	Jump to main 
+ 94:   HALT  0,0,0	DONE! 
 * END INIT 

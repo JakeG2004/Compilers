@@ -1,8 +1,8 @@
 * C- compiler version C-F26 
-* Built: Dec 11, 2026 
+* Built: Dec 13, 2026 
 * Author: Jake Gendreau 
 * File compiled:  gcd.c-
-* Date compiled:  Fri Dec 11 19:45:01 2026
+* Date compiled:  Sun Dec 13 15:38:29 2026
 
 *  
 * ** ** ** ** ** ** ** ** ** ** ** ** 
@@ -78,112 +78,173 @@
 * COMPOUND 
 * TOFF set begin temp space: -4
 * Compound Body 
+* IF 
+ 40:     LD  3,-3(1)	Load variable v
+ 41:     ST  3,-4(1)	Push left side 
+* TOFF dec: -5
+ 42:    LDC  3,0(6)	Load integer constant 
+* TOFF inc: -4
+ 43:     LD  4,-4(1)	Pop left into ac1 
+ 44:    TEQ  3,4,3	Op == 
+* THEN 
+* RETURN 
+ 46:     LD  3,-2(1)	Load variable u
+ 47:    LDA  2,0(3)	Copy result to return register 
+ 48:     LD  3,-1(1)	Load return address 
+ 49:     LD  1,0(1)	Adjust fp 
+ 50:    JMP  7,0(3)	Return 
+ 45:    JZR  3,6(7)	Jump around the THEN if false [backpatch] 
+* ELSE 
+* RETURN 
+* CALL gcd
+ 52:     ST  1,-4(1)	Store fp in ghost frame for gcd
+* TOFF dec room for fp: -5
+* TOFF dec room for return ptr: -6
+* Param 1
+ 53:     LD  3,-3(1)	Load variable v
+ 54:     ST  3,-6(1)	Push parameter 
+* TOFF parm dec: -7
+* Param 2
+ 55:     LD  3,-2(1)	Load variable u
+ 56:     ST  3,-7(1)	Push left side 
+* TOFF dec: -8
+ 57:     LD  3,-2(1)	Load variable u
+ 58:     ST  3,-8(1)	Push left side 
+* TOFF dec: -9
+ 59:     LD  3,-3(1)	Load variable v
+* TOFF inc: -8
+ 60:     LD  4,-8(1)	Pop left into ac1 
+ 61:    DIV  3,4,3	Op / 
+ 62:     ST  3,-8(1)	Push left side 
+* TOFF dec: -9
+ 63:     LD  3,-3(1)	Load variable v
+* TOFF inc: -8
+ 64:     LD  4,-8(1)	Pop left into ac1 
+ 65:    MUL  3,4,3	Op * 
+* TOFF inc: -7
+ 66:     LD  4,-7(1)	Pop left into ac1 
+ 67:    SUB  3,4,3	Op - 
+ 68:     ST  3,-7(1)	Push parameter 
+* TOFF parm dec: -8
+* Param end gcd
+ 69:    LDA  1,-4(1)	Ghost frame becomes new active frame 
+ 70:    LDA  3,1(7)	Return address in ac 
+ 71:    JMP  7,-33(7)	CALL gcd
+ 72:    LDA  3,0(2)	Save the result in ac 
+* Call end gcd
+* TOFF set before ghost frame: -4
+ 73:    LDA  2,0(3)	Copy result to return register 
+ 74:     LD  3,-1(1)	Load return address 
+ 75:     LD  1,0(1)	Adjust fp 
+ 76:    JMP  7,0(3)	Return 
+ 51:    JMP  7,25(7)	Jump around the ELSE [backpatch] 
+* END IF 
 * TOFF set recover: -4
 * END COMPOUND 
 * Add standard closing in case there is no return statement 
- 40:    LDC  2,0(6)	Set return value to 0 
- 41:     LD  3,-1(1)	Load return address 
- 42:     LD  1,0(1)	Adjust fp 
- 43:    JMP  7,0(3)	Return 
+ 77:    LDC  2,0(6)	Set return value to 0 
+ 78:     LD  3,-1(1)	Load return address 
+ 79:     LD  1,0(1)	Adjust fp 
+ 80:    JMP  7,0(3)	Return 
 * END FUNCTION gcd
 *  
 * ** ** ** ** ** ** ** ** ** ** ** ** 
 * FUNCTION main
 * TOFF set beginning of frame: -2
- 44:     ST  3,-1(1)	Store return address 
+ 81:     ST  3,-1(1)	Store return address 
 * COMPOUND 
 * TOFF set begin temp space: -5
 * Compound Body 
 * EXPRESSION 
 * CALL input
- 45:     ST  1,-5(1)	Store fp in ghost frame for input
+ 82:     ST  1,-5(1)	Store fp in ghost frame for input
 * TOFF dec room for fp: -6
 * TOFF dec room for return ptr: -7
 * Param end input
- 46:    LDA  1,-5(1)	Ghost frame becomes new active frame 
- 47:    LDA  3,1(7)	Return address in ac 
- 48:    JMP  7,-48(7)	CALL input
- 49:    LDA  3,0(2)	Save the result in ac 
+ 83:    LDA  1,-5(1)	Ghost frame becomes new active frame 
+ 84:    LDA  3,1(7)	Return address in ac 
+ 85:    JMP  7,-85(7)	CALL input
+ 86:    LDA  3,0(2)	Save the result in ac 
 * Call end input
 * TOFF set before ghost frame: -5
- 50:     ST  3,-2(1)	Store variable x
+ 87:     ST  3,-2(1)	Store variable x
 * EXPRESSION 
 * CALL input
- 51:     ST  1,-5(1)	Store fp in ghost frame for input
+ 88:     ST  1,-5(1)	Store fp in ghost frame for input
 * TOFF dec room for fp: -6
 * TOFF dec room for return ptr: -7
 * Param end input
- 52:    LDA  1,-5(1)	Ghost frame becomes new active frame 
- 53:    LDA  3,1(7)	Return address in ac 
- 54:    JMP  7,-54(7)	CALL input
- 55:    LDA  3,0(2)	Save the result in ac 
+ 89:    LDA  1,-5(1)	Ghost frame becomes new active frame 
+ 90:    LDA  3,1(7)	Return address in ac 
+ 91:    JMP  7,-91(7)	CALL input
+ 92:    LDA  3,0(2)	Save the result in ac 
 * Call end input
 * TOFF set before ghost frame: -5
- 56:     ST  3,-3(1)	Store variable y
+ 93:     ST  3,-3(1)	Store variable y
 * EXPRESSION 
 * CALL gcd
- 57:     ST  1,-5(1)	Store fp in ghost frame for gcd
+ 94:     ST  1,-5(1)	Store fp in ghost frame for gcd
 * TOFF dec room for fp: -6
 * TOFF dec room for return ptr: -7
 * Param 1
- 58:     LD  3,-2(1)	Load variable x
- 59:     ST  3,-7(1)	Push parameter 
+ 95:     LD  3,-2(1)	Load variable x
+ 96:     ST  3,-7(1)	Push parameter 
 * TOFF parm dec: -8
 * Param 2
- 60:     LD  3,-3(1)	Load variable y
- 61:     ST  3,-8(1)	Push parameter 
+ 97:     LD  3,-3(1)	Load variable y
+ 98:     ST  3,-8(1)	Push parameter 
 * TOFF parm dec: -9
 * Param end gcd
- 62:    LDA  1,-5(1)	Ghost frame becomes new active frame 
- 63:    LDA  3,1(7)	Return address in ac 
- 64:    JMP  7,-26(7)	CALL gcd
- 65:    LDA  3,0(2)	Save the result in ac 
+ 99:    LDA  1,-5(1)	Ghost frame becomes new active frame 
+100:    LDA  3,1(7)	Return address in ac 
+101:    JMP  7,-63(7)	CALL gcd
+102:    LDA  3,0(2)	Save the result in ac 
 * Call end gcd
 * TOFF set before ghost frame: -5
- 66:     ST  3,-4(1)	Store variable z
+103:     ST  3,-4(1)	Store variable z
 * EXPRESSION 
 * CALL output
- 67:     ST  1,-5(1)	Store fp in ghost frame for output
+104:     ST  1,-5(1)	Store fp in ghost frame for output
 * TOFF dec room for fp: -6
 * TOFF dec room for return ptr: -7
 * Param 1
- 68:     LD  3,-4(1)	Load variable z
- 69:     ST  3,-7(1)	Push parameter 
+105:     LD  3,-4(1)	Load variable z
+106:     ST  3,-7(1)	Push parameter 
 * TOFF parm dec: -8
 * Param end output
- 70:    LDA  1,-5(1)	Ghost frame becomes new active frame 
- 71:    LDA  3,1(7)	Return address in ac 
- 72:    JMP  7,-67(7)	CALL output
- 73:    LDA  3,0(2)	Save the result in ac 
+107:    LDA  1,-5(1)	Ghost frame becomes new active frame 
+108:    LDA  3,1(7)	Return address in ac 
+109:    JMP  7,-104(7)	CALL output
+110:    LDA  3,0(2)	Save the result in ac 
 * Call end output
 * TOFF set before ghost frame: -5
 * EXPRESSION 
 * CALL outnl
- 74:     ST  1,-5(1)	Store fp in ghost frame for outnl
+111:     ST  1,-5(1)	Store fp in ghost frame for outnl
 * TOFF dec room for fp: -6
 * TOFF dec room for return ptr: -7
 * Param end outnl
- 75:    LDA  1,-5(1)	Ghost frame becomes new active frame 
- 76:    LDA  3,1(7)	Return address in ac 
- 77:    JMP  7,-44(7)	CALL outnl
- 78:    LDA  3,0(2)	Save the result in ac 
+112:    LDA  1,-5(1)	Ghost frame becomes new active frame 
+113:    LDA  3,1(7)	Return address in ac 
+114:    JMP  7,-81(7)	CALL outnl
+115:    LDA  3,0(2)	Save the result in ac 
 * Call end outnl
 * TOFF set before ghost frame: -5
 * TOFF set recover: -2
 * END COMPOUND 
 * Add standard closing in case there is no return statement 
- 79:    LDC  2,0(6)	Set return value to 0 
- 80:     LD  3,-1(1)	Load return address 
- 81:     LD  1,0(1)	Adjust fp 
- 82:    JMP  7,0(3)	Return 
+116:    LDC  2,0(6)	Set return value to 0 
+117:     LD  3,-1(1)	Load return address 
+118:     LD  1,0(1)	Adjust fp 
+119:    JMP  7,0(3)	Return 
 * END FUNCTION main
-  0:    JMP  7,82(7)	Jump to init [backpatch] 
+  0:    JMP  7,119(7)	Jump to init [backpatch] 
 * INIT 
- 83:    LDA  1,0(0)	set first frame at end of globals 
- 84:     ST  1,0(1)	store old fp (point to self) 
+120:    LDA  1,0(0)	set first frame at end of globals 
+121:     ST  1,0(1)	store old fp (point to self) 
 * INIT GLOBALS AND STATICS 
 * END INIT GLOBALS AND STATICS 
- 85:    LDA  3,1(7)	Return address in ac 
- 86:    JMP  7,-43(7)	Jump to main 
- 87:   HALT  0,0,0	DONE! 
+122:    LDA  3,1(7)	Return address in ac 
+123:    JMP  7,-43(7)	Jump to main 
+124:   HALT  0,0,0	DONE! 
 * END INIT 

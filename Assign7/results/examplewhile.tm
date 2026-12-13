@@ -1,8 +1,8 @@
 * C- compiler version C-F26 
-* Built: Dec 11, 2026 
+* Built: Dec 13, 2026 
 * Author: Jake Gendreau 
 * File compiled:  examplewhile.c-
-* Date compiled:  Fri Dec 11 19:45:00 2026
+* Date compiled:  Sun Dec 13 15:38:28 2026
 
 *  
 * ** ** ** ** ** ** ** ** ** ** ** ** 
@@ -78,21 +78,35 @@
 * COMPOUND 
 * TOFF set begin temp space: -2
 * Compound Body 
+* WHILE 
+ 40:    LDC  3,1(6)	Load Boolean constant 
+ 41:    JNZ  3,1(7)	Jump to while part 
+* DO 
+* COMPOUND 
+* TOFF set begin temp space: -2
+* Compound Body 
+* BREAK 
+ 43:    JMP  7,-2(7)	break 
+* TOFF set recover: -2
+* END COMPOUND 
+ 44:    JMP  7,-5(7)	go to beginning of loop 
+ 42:    JMP  7,2(7)	Jump past loop [backpatch] 
+* END WHILE 
 * TOFF set recover: -2
 * END COMPOUND 
 * Add standard closing in case there is no return statement 
- 40:    LDC  2,0(6)	Set return value to 0 
- 41:     LD  3,-1(1)	Load return address 
- 42:     LD  1,0(1)	Adjust fp 
- 43:    JMP  7,0(3)	Return 
+ 45:    LDC  2,0(6)	Set return value to 0 
+ 46:     LD  3,-1(1)	Load return address 
+ 47:     LD  1,0(1)	Adjust fp 
+ 48:    JMP  7,0(3)	Return 
 * END FUNCTION main
-  0:    JMP  7,43(7)	Jump to init [backpatch] 
+  0:    JMP  7,48(7)	Jump to init [backpatch] 
 * INIT 
- 44:    LDA  1,0(0)	set first frame at end of globals 
- 45:     ST  1,0(1)	store old fp (point to self) 
+ 49:    LDA  1,0(0)	set first frame at end of globals 
+ 50:     ST  1,0(1)	store old fp (point to self) 
 * INIT GLOBALS AND STATICS 
 * END INIT GLOBALS AND STATICS 
- 46:    LDA  3,1(7)	Return address in ac 
- 47:    JMP  7,-9(7)	Jump to main 
- 48:   HALT  0,0,0	DONE! 
+ 51:    LDA  3,1(7)	Return address in ac 
+ 52:    JMP  7,-14(7)	Jump to main 
+ 53:   HALT  0,0,0	DONE! 
 * END INIT 

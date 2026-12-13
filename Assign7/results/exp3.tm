@@ -1,8 +1,8 @@
 * C- compiler version C-F26 
-* Built: Dec 11, 2026 
+* Built: Dec 13, 2026 
 * Author: Jake Gendreau 
 * File compiled:  exp3.c-
-* Date compiled:  Fri Dec 11 19:45:00 2026
+* Date compiled:  Sun Dec 13 15:38:28 2026
 
 *  
 * ** ** ** ** ** ** ** ** ** ** ** ** 
@@ -382,50 +382,51 @@
 208:    AND  3,4,3	Op AND 
 * TOFF inc: -8
 209:     LD  4,-8(1)	Pop left into ac1 
-210:     ST  3,-7(1)	Store variable arwen
+210:     OR  3,4,3	Op OR 
+211:     ST  3,-7(1)	Store variable arwen
 * EXPRESSION 
 * CALL outputb
-211:     ST  1,-8(1)	Store fp in ghost frame for outputb
+212:     ST  1,-8(1)	Store fp in ghost frame for outputb
 * TOFF dec room for fp: -9
 * TOFF dec room for return ptr: -10
 * Param 1
-212:     LD  3,-7(1)	Load variable arwen
-213:     ST  3,-10(1)	Push parameter 
+213:     LD  3,-7(1)	Load variable arwen
+214:     ST  3,-10(1)	Push parameter 
 * TOFF parm dec: -11
 * Param end outputb
-214:    LDA  1,-8(1)	Ghost frame becomes new active frame 
-215:    LDA  3,1(7)	Return address in ac 
-216:    JMP  7,-200(7)	CALL outputb
-217:    LDA  3,0(2)	Save the result in ac 
+215:    LDA  1,-8(1)	Ghost frame becomes new active frame 
+216:    LDA  3,1(7)	Return address in ac 
+217:    JMP  7,-201(7)	CALL outputb
+218:    LDA  3,0(2)	Save the result in ac 
 * Call end outputb
 * TOFF set before ghost frame: -8
 * EXPRESSION 
 * CALL outnl
-218:     ST  1,-8(1)	Store fp in ghost frame for outnl
+219:     ST  1,-8(1)	Store fp in ghost frame for outnl
 * TOFF dec room for fp: -9
 * TOFF dec room for return ptr: -10
 * Param end outnl
-219:    LDA  1,-8(1)	Ghost frame becomes new active frame 
-220:    LDA  3,1(7)	Return address in ac 
-221:    JMP  7,-188(7)	CALL outnl
-222:    LDA  3,0(2)	Save the result in ac 
+220:    LDA  1,-8(1)	Ghost frame becomes new active frame 
+221:    LDA  3,1(7)	Return address in ac 
+222:    JMP  7,-189(7)	CALL outnl
+223:    LDA  3,0(2)	Save the result in ac 
 * Call end outnl
 * TOFF set before ghost frame: -8
 * TOFF set recover: -2
 * END COMPOUND 
 * Add standard closing in case there is no return statement 
-223:    LDC  2,0(6)	Set return value to 0 
-224:     LD  3,-1(1)	Load return address 
-225:     LD  1,0(1)	Adjust fp 
-226:    JMP  7,0(3)	Return 
+224:    LDC  2,0(6)	Set return value to 0 
+225:     LD  3,-1(1)	Load return address 
+226:     LD  1,0(1)	Adjust fp 
+227:    JMP  7,0(3)	Return 
 * END FUNCTION main
-  0:    JMP  7,226(7)	Jump to init [backpatch] 
+  0:    JMP  7,227(7)	Jump to init [backpatch] 
 * INIT 
-227:    LDA  1,0(0)	set first frame at end of globals 
-228:     ST  1,0(1)	store old fp (point to self) 
+228:    LDA  1,0(0)	set first frame at end of globals 
+229:     ST  1,0(1)	store old fp (point to self) 
 * INIT GLOBALS AND STATICS 
 * END INIT GLOBALS AND STATICS 
-229:    LDA  3,1(7)	Return address in ac 
-230:    JMP  7,-192(7)	Jump to main 
-231:   HALT  0,0,0	DONE! 
+230:    LDA  3,1(7)	Return address in ac 
+231:    JMP  7,-193(7)	Jump to main 
+232:   HALT  0,0,0	DONE! 
 * END INIT 

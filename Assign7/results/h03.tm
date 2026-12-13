@@ -1,8 +1,8 @@
 * C- compiler version C-F26 
-* Built: Dec 11, 2026 
+* Built: Dec 13, 2026 
 * Author: Jake Gendreau 
 * File compiled:  h03.c-
-* Date compiled:  Fri Dec 11 19:45:01 2026
+* Date compiled:  Sun Dec 13 15:38:29 2026
 
 *  
 * ** ** ** ** ** ** ** ** ** ** ** ** 
@@ -113,70 +113,132 @@
  56:    LDA  3,0(2)	Save the result in ac 
 * Call end outnl
 * TOFF set before ghost frame: -3
+* IF 
+ 57:     LD  3,-2(1)	Load address of base of array x
+ 58:     ST  3,-3(1)	Push left side 
+* TOFF dec: -4
+ 59:    LDC  3,3(6)	Load integer constant 
+* TOFF inc: -3
+ 60:     LD  4,-3(1)	Pop left into ac1 
+ 61:    SUB  3,4,3	compute location from index 
+ 62:     LD  3,0(3)	Load array element 
+ 63:     ST  3,-3(1)	Push left side 
+* TOFF dec: -4
+ 64:    LDC  3,0(6)	Load integer constant 
+* TOFF inc: -3
+ 65:     LD  4,-3(1)	Pop left into ac1 
+ 66:    TGT  3,4,3	Op > 
+* THEN 
+* COMPOUND 
+* TOFF set begin temp space: -3
+* Compound Body 
+* EXPRESSION 
+ 68:    LDC  3,3(6)	Load integer constant 
+ 69:     ST  3,-3(1)	Push index 
+* TOFF dec: -4
+ 70:     LD  3,-2(1)	Load address of base of array x
+ 71:     ST  3,-4(1)	Push left side 
+* TOFF dec: -5
+ 72:    LDC  3,3(6)	Load integer constant 
+* TOFF inc: -4
+ 73:     LD  4,-4(1)	Pop left into ac1 
+ 74:    SUB  3,4,3	compute location from index 
+ 75:     LD  3,0(3)	Load array element 
+ 76:     ST  3,-4(1)	Push left side 
+* TOFF dec: -5
+ 77:    LDC  3,1(6)	Load integer constant 
+* TOFF inc: -4
+ 78:     LD  4,-4(1)	Pop left into ac1 
+ 79:    SUB  3,4,3	Op - 
+* TOFF inc: -3
+ 80:     LD  4,-3(1)	Pop index 
+ 81:     LD  5,-2(1)	Load address of base of array x
+ 82:    SUB  5,5,4	Compute offset of value 
+ 83:     ST  3,0(5)	Store variable x
+* EXPRESSION 
+* CALL cat
+ 84:     ST  1,-3(1)	Store fp in ghost frame for cat
+* TOFF dec room for fp: -4
+* TOFF dec room for return ptr: -5
+* Param 1
+ 85:     LD  3,-2(1)	Load address of base of array x
+ 86:     ST  3,-5(1)	Push parameter 
+* TOFF parm dec: -6
+* Param end cat
+ 87:    LDA  1,-3(1)	Ghost frame becomes new active frame 
+ 88:    LDA  3,1(7)	Return address in ac 
+ 89:    JMP  7,-51(7)	CALL cat
+ 90:    LDA  3,0(2)	Save the result in ac 
+* Call end cat
+* TOFF set before ghost frame: -3
+* TOFF set recover: -3
+* END COMPOUND 
+ 67:    JZR  3,23(7)	Jump around the THEN if false [backpatch] 
+* END IF 
 * RETURN 
- 57:     LD  3,-1(1)	Load return address 
- 58:     LD  1,0(1)	Adjust fp 
- 59:    JMP  7,0(3)	Return 
+ 91:     LD  3,-1(1)	Load return address 
+ 92:     LD  1,0(1)	Adjust fp 
+ 93:    JMP  7,0(3)	Return 
 * TOFF set recover: -3
 * END COMPOUND 
 * Add standard closing in case there is no return statement 
- 60:    LDC  2,0(6)	Set return value to 0 
- 61:     LD  3,-1(1)	Load return address 
- 62:     LD  1,0(1)	Adjust fp 
- 63:    JMP  7,0(3)	Return 
+ 94:    LDC  2,0(6)	Set return value to 0 
+ 95:     LD  3,-1(1)	Load return address 
+ 96:     LD  1,0(1)	Adjust fp 
+ 97:    JMP  7,0(3)	Return 
 * END FUNCTION cat
 *  
 * ** ** ** ** ** ** ** ** ** ** ** ** 
 * FUNCTION main
 * TOFF set beginning of frame: -2
- 64:     ST  3,-1(1)	Store return address 
+ 98:     ST  3,-1(1)	Store return address 
 * COMPOUND 
 * TOFF set begin temp space: -21
 * Init local symbol  x
- 65:    LDC  3,18(6)	init size of array x
- 66:     ST  3,-2(1)	save size of array x
+ 99:    LDC  3,18(6)	init size of array x
+100:     ST  3,-2(1)	save size of array x
 * Compound Body 
 * EXPRESSION 
- 67:    LDC  3,3(6)	Load integer constant 
- 68:     ST  3,-21(1)	Push index 
+101:    LDC  3,3(6)	Load integer constant 
+102:     ST  3,-21(1)	Push index 
 * TOFF dec: -22
- 69:    LDC  3,12(6)	Load integer constant 
+103:    LDC  3,12(6)	Load integer constant 
 * TOFF inc: -21
- 70:     LD  4,-21(1)	Pop index 
- 71:    LDA  5,-3(1)	Load address of base of array x
- 72:    SUB  5,5,4	Compute offset of value 
- 73:     ST  3,0(5)	Store variable x
+104:     LD  4,-21(1)	Pop index 
+105:    LDA  5,-3(1)	Load address of base of array x
+106:    SUB  5,5,4	Compute offset of value 
+107:     ST  3,0(5)	Store variable x
 * EXPRESSION 
 * CALL cat
- 74:     ST  1,-21(1)	Store fp in ghost frame for cat
+108:     ST  1,-21(1)	Store fp in ghost frame for cat
 * TOFF dec room for fp: -22
 * TOFF dec room for return ptr: -23
 * Param 1
- 75:    LDA  3,-3(1)	Load address of base of array x
- 76:     ST  3,-23(1)	Push parameter 
+109:    LDA  3,-3(1)	Load address of base of array x
+110:     ST  3,-23(1)	Push parameter 
 * TOFF parm dec: -24
 * Param end cat
- 77:    LDA  1,-21(1)	Ghost frame becomes new active frame 
- 78:    LDA  3,1(7)	Return address in ac 
- 79:    JMP  7,-41(7)	CALL cat
- 80:    LDA  3,0(2)	Save the result in ac 
+111:    LDA  1,-21(1)	Ghost frame becomes new active frame 
+112:    LDA  3,1(7)	Return address in ac 
+113:    JMP  7,-75(7)	CALL cat
+114:    LDA  3,0(2)	Save the result in ac 
 * Call end cat
 * TOFF set before ghost frame: -21
 * TOFF set recover: -2
 * END COMPOUND 
 * Add standard closing in case there is no return statement 
- 81:    LDC  2,0(6)	Set return value to 0 
- 82:     LD  3,-1(1)	Load return address 
- 83:     LD  1,0(1)	Adjust fp 
- 84:    JMP  7,0(3)	Return 
+115:    LDC  2,0(6)	Set return value to 0 
+116:     LD  3,-1(1)	Load return address 
+117:     LD  1,0(1)	Adjust fp 
+118:    JMP  7,0(3)	Return 
 * END FUNCTION main
-  0:    JMP  7,84(7)	Jump to init [backpatch] 
+  0:    JMP  7,118(7)	Jump to init [backpatch] 
 * INIT 
- 85:    LDA  1,0(0)	set first frame at end of globals 
- 86:     ST  1,0(1)	store old fp (point to self) 
+119:    LDA  1,0(0)	set first frame at end of globals 
+120:     ST  1,0(1)	store old fp (point to self) 
 * INIT GLOBALS AND STATICS 
 * END INIT GLOBALS AND STATICS 
- 87:    LDA  3,1(7)	Return address in ac 
- 88:    JMP  7,-25(7)	Jump to main 
- 89:   HALT  0,0,0	DONE! 
+121:    LDA  3,1(7)	Return address in ac 
+122:    JMP  7,-25(7)	Jump to main 
+123:   HALT  0,0,0	DONE! 
 * END INIT 

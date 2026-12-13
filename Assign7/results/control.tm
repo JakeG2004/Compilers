@@ -1,8 +1,8 @@
 * C- compiler version C-F26 
-* Built: Dec 11, 2026 
+* Built: Dec 13, 2026 
 * Author: Jake Gendreau 
 * File compiled:  control.c-
-* Date compiled:  Fri Dec 11 19:44:59 2026
+* Date compiled:  Sun Dec 13 15:38:27 2026
 
 *  
 * ** ** ** ** ** ** ** ** ** ** ** ** 
@@ -78,21 +78,89 @@
 * COMPOUND 
 * TOFF set begin temp space: -3
 * Compound Body 
+* IF 
+ 40:    LDC  3,6(6)	Load integer constant 
+ 41:     ST  3,-3(1)	Push left side 
+* TOFF dec: -4
+ 42:    LDC  3,3(6)	Load integer constant 
+* TOFF inc: -3
+ 43:     LD  4,-3(1)	Pop left into ac1 
+ 44:    TGT  3,4,3	Op > 
+* THEN 
+* COMPOUND 
+* TOFF set begin temp space: -3
+* Compound Body 
+* EXPRESSION 
+ 46:    LDC  3,111(6)	Load integer constant 
+ 47:     ST  3,-2(1)	Store variable x
+* TOFF set recover: -3
+* END COMPOUND 
+ 45:    JZR  3,3(7)	Jump around the THEN if false [backpatch] 
+* ELSE 
+* COMPOUND 
+* TOFF set begin temp space: -3
+* Compound Body 
+* EXPRESSION 
+ 49:    LDC  3,222(6)	Load integer constant 
+ 50:     ST  3,-2(1)	Store variable x
+* TOFF set recover: -3
+* END COMPOUND 
+ 48:    JMP  7,2(7)	Jump around the ELSE [backpatch] 
+* END IF 
+* WHILE 
+ 51:    LDC  3,7(6)	Load integer constant 
+ 52:     ST  3,-3(1)	Push left side 
+* TOFF dec: -4
+ 53:    LDC  3,3(6)	Load integer constant 
+* TOFF inc: -3
+ 54:     LD  4,-3(1)	Pop left into ac1 
+ 55:    TGT  3,4,3	Op > 
+ 56:    JNZ  3,1(7)	Jump to while part 
+* DO 
+* COMPOUND 
+* TOFF set begin temp space: -3
+* Compound Body 
+* EXPRESSION 
+ 58:    LDC  3,333(6)	Load integer constant 
+ 59:     ST  3,-2(1)	Store variable x
+* IF 
+ 60:     LD  3,-2(1)	Load variable x
+ 61:     ST  3,-3(1)	Push left side 
+* TOFF dec: -4
+ 62:    LDC  3,9(6)	Load integer constant 
+* TOFF inc: -3
+ 63:     LD  4,-3(1)	Pop left into ac1 
+ 64:    TLT  3,4,3	Op < 
+* THEN 
+* BREAK 
+ 66:    JMP  7,-10(7)	break 
+ 65:    JZR  3,1(7)	Jump around the THEN if false [backpatch] 
+* END IF 
+* EXPRESSION 
+ 67:    LDC  3,444(6)	Load integer constant 
+ 68:     ST  3,-2(1)	Store variable x
+* BREAK 
+ 69:    JMP  7,-13(7)	break 
+* TOFF set recover: -3
+* END COMPOUND 
+ 70:    JMP  7,-20(7)	go to beginning of loop 
+ 57:    JMP  7,13(7)	Jump past loop [backpatch] 
+* END WHILE 
 * TOFF set recover: -2
 * END COMPOUND 
 * Add standard closing in case there is no return statement 
- 40:    LDC  2,0(6)	Set return value to 0 
- 41:     LD  3,-1(1)	Load return address 
- 42:     LD  1,0(1)	Adjust fp 
- 43:    JMP  7,0(3)	Return 
+ 71:    LDC  2,0(6)	Set return value to 0 
+ 72:     LD  3,-1(1)	Load return address 
+ 73:     LD  1,0(1)	Adjust fp 
+ 74:    JMP  7,0(3)	Return 
 * END FUNCTION main
-  0:    JMP  7,43(7)	Jump to init [backpatch] 
+  0:    JMP  7,74(7)	Jump to init [backpatch] 
 * INIT 
- 44:    LDA  1,0(0)	set first frame at end of globals 
- 45:     ST  1,0(1)	store old fp (point to self) 
+ 75:    LDA  1,0(0)	set first frame at end of globals 
+ 76:     ST  1,0(1)	store old fp (point to self) 
 * INIT GLOBALS AND STATICS 
 * END INIT GLOBALS AND STATICS 
- 46:    LDA  3,1(7)	Return address in ac 
- 47:    JMP  7,-9(7)	Jump to main 
- 48:   HALT  0,0,0	DONE! 
+ 77:    LDA  3,1(7)	Return address in ac 
+ 78:    JMP  7,-40(7)	Jump to main 
+ 79:   HALT  0,0,0	DONE! 
 * END INIT 

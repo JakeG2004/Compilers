@@ -1,8 +1,8 @@
 * C- compiler version C-F26 
-* Built: Dec 11, 2026 
+* Built: Dec 13, 2026 
 * Author: Jake Gendreau 
 * File compiled:  pushpopexp.c-
-* Date compiled:  Fri Dec 11 19:45:03 2026
+* Date compiled:  Sun Dec 13 15:38:29 2026
 
 *  
 * ** ** ** ** ** ** ** ** ** ** ** ** 
@@ -97,69 +97,72 @@
  50:    ADD  3,4,3	Op + 
 * TOFF inc: -6
  51:     LD  4,-6(1)	Pop left into ac1 
+ 52:    TGT  3,4,3	Op > 
 * COMPOUND 
 * TOFF set begin temp space: -9
 * Compound Body 
 * EXPRESSION 
- 52:     LD  3,-5(1)	Load variable d
- 53:     ST  3,-9(1)	Push left side 
+ 53:     LD  3,-5(1)	Load variable d
+ 54:     ST  3,-9(1)	Push left side 
 * TOFF dec: -10
- 54:     LD  3,-6(1)	Load variable a
- 55:     ST  3,-10(1)	Push left side 
+ 55:     LD  3,-6(1)	Load variable a
+ 56:     ST  3,-10(1)	Push left side 
 * TOFF dec: -11
- 56:     LD  3,-7(1)	Load variable b
- 57:     ST  3,-11(1)	Push left side 
+ 57:     LD  3,-7(1)	Load variable b
+ 58:     ST  3,-11(1)	Push left side 
 * TOFF dec: -12
- 58:     LD  3,-8(1)	Load variable c
+ 59:     LD  3,-8(1)	Load variable c
 * TOFF inc: -11
- 59:     LD  4,-11(1)	Pop left into ac1 
- 60:    MUL  3,4,3	Op * 
+ 60:     LD  4,-11(1)	Pop left into ac1 
+ 61:    MUL  3,4,3	Op * 
 * TOFF inc: -10
- 61:     LD  4,-10(1)	Pop left into ac1 
- 62:    SUB  3,4,3	Op - 
+ 62:     LD  4,-10(1)	Pop left into ac1 
+ 63:    SUB  3,4,3	Op - 
 * TOFF inc: -9
- 63:     LD  4,-9(1)	Pop left into ac1 
+ 64:     LD  4,-9(1)	Pop left into ac1 
+ 65:    TLT  3,4,3	Op < 
 * TOFF set recover: -6
 * END COMPOUND 
 * COMPOUND 
 * TOFF set begin temp space: -10
 * Compound Body 
 * EXPRESSION 
- 64:     LD  3,-9(1)	Load variable z
- 65:     ST  3,-10(1)	Push left side 
+ 66:     LD  3,-9(1)	Load variable z
+ 67:     ST  3,-10(1)	Push left side 
 * TOFF dec: -11
- 66:     LD  3,-6(1)	Load variable w
- 67:     ST  3,-11(1)	Push left side 
+ 68:     LD  3,-6(1)	Load variable w
+ 69:     ST  3,-11(1)	Push left side 
 * TOFF dec: -12
- 68:     LD  3,-7(1)	Load variable x
- 69:     ST  3,-12(1)	Push left side 
+ 70:     LD  3,-7(1)	Load variable x
+ 71:     ST  3,-12(1)	Push left side 
 * TOFF dec: -13
- 70:     LD  3,-8(1)	Load variable y
+ 72:     LD  3,-8(1)	Load variable y
 * TOFF inc: -12
- 71:     LD  4,-12(1)	Pop left into ac1 
- 72:    MUL  3,4,3	Op * 
+ 73:     LD  4,-12(1)	Pop left into ac1 
+ 74:    MUL  3,4,3	Op * 
 * TOFF inc: -11
- 73:     LD  4,-11(1)	Pop left into ac1 
- 74:    SUB  3,4,3	Op - 
+ 75:     LD  4,-11(1)	Pop left into ac1 
+ 76:    SUB  3,4,3	Op - 
 * TOFF inc: -10
- 75:     LD  4,-10(1)	Pop left into ac1 
+ 77:     LD  4,-10(1)	Pop left into ac1 
+ 78:    TLT  3,4,3	Op < 
 * TOFF set recover: -6
 * END COMPOUND 
 * TOFF set recover: -2
 * END COMPOUND 
 * Add standard closing in case there is no return statement 
- 76:    LDC  2,0(6)	Set return value to 0 
- 77:     LD  3,-1(1)	Load return address 
- 78:     LD  1,0(1)	Adjust fp 
- 79:    JMP  7,0(3)	Return 
+ 79:    LDC  2,0(6)	Set return value to 0 
+ 80:     LD  3,-1(1)	Load return address 
+ 81:     LD  1,0(1)	Adjust fp 
+ 82:    JMP  7,0(3)	Return 
 * END FUNCTION main
-  0:    JMP  7,79(7)	Jump to init [backpatch] 
+  0:    JMP  7,82(7)	Jump to init [backpatch] 
 * INIT 
- 80:    LDA  1,-2(0)	set first frame at end of globals 
- 81:     ST  1,0(1)	store old fp (point to self) 
+ 83:    LDA  1,-2(0)	set first frame at end of globals 
+ 84:     ST  1,0(1)	store old fp (point to self) 
 * INIT GLOBALS AND STATICS 
 * END INIT GLOBALS AND STATICS 
- 82:    LDA  3,1(7)	Return address in ac 
- 83:    JMP  7,-45(7)	Jump to main 
- 84:   HALT  0,0,0	DONE! 
+ 85:    LDA  3,1(7)	Return address in ac 
+ 86:    JMP  7,-48(7)	Jump to main 
+ 87:   HALT  0,0,0	DONE! 
 * END INIT 

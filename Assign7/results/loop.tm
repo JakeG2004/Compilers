@@ -1,8 +1,8 @@
 * C- compiler version C-F26 
-* Built: Dec 11, 2026 
+* Built: Dec 13, 2026 
 * Author: Jake Gendreau 
 * File compiled:  loop.c-
-* Date compiled:  Fri Dec 11 19:45:02 2026
+* Date compiled:  Sun Dec 13 15:38:29 2026
 
 *  
 * ** ** ** ** ** ** ** ** ** ** ** ** 
@@ -115,35 +115,37 @@
  58:    LDA  3,0(2)	Save the result in ac 
 * Call end output
 * TOFF set before ghost frame: -5
+* BREAK 
+ 59:    JMP  7,-9(7)	break 
 * EXPRESSION 
- 59:    LDC  3,555(6)	Load integer constant 
+ 60:    LDC  3,555(6)	Load integer constant 
 * TOFF set recover: -7
 * END COMPOUND 
 * Bottom of loop increment and jump 
- 60:     LD  3,-2(1)	Load index 
- 61:     LD  5,-4(1)	Load step 
- 62:    ADD  3,3,5	increment 
- 63:     ST  3,-2(1)	store back to index 
- 64:    JMP  7,-19(7)	Go to beginning of loop 
- 51:    JMP  7,13(7)	Jump past loop [backpatch] 
+ 61:     LD  3,-2(1)	Load index 
+ 62:     LD  5,-4(1)	Load step 
+ 63:    ADD  3,3,5	increment 
+ 64:     ST  3,-2(1)	store back to index 
+ 65:    JMP  7,-20(7)	Go to beginning of loop 
+ 51:    JMP  7,14(7)	Jump past loop [backpatch] 
 * TOFF inc: -6
 * TOFF inc: -5
 * END LOOP 
 * TOFF set recover: -2
 * END COMPOUND 
 * Add standard closing in case there is no return statement 
- 65:    LDC  2,0(6)	Set return value to 0 
- 66:     LD  3,-1(1)	Load return address 
- 67:     LD  1,0(1)	Adjust fp 
- 68:    JMP  7,0(3)	Return 
+ 66:    LDC  2,0(6)	Set return value to 0 
+ 67:     LD  3,-1(1)	Load return address 
+ 68:     LD  1,0(1)	Adjust fp 
+ 69:    JMP  7,0(3)	Return 
 * END FUNCTION main
-  0:    JMP  7,68(7)	Jump to init [backpatch] 
+  0:    JMP  7,69(7)	Jump to init [backpatch] 
 * INIT 
- 69:    LDA  1,0(0)	set first frame at end of globals 
- 70:     ST  1,0(1)	store old fp (point to self) 
+ 70:    LDA  1,0(0)	set first frame at end of globals 
+ 71:     ST  1,0(1)	store old fp (point to self) 
 * INIT GLOBALS AND STATICS 
 * END INIT GLOBALS AND STATICS 
- 71:    LDA  3,1(7)	Return address in ac 
- 72:    JMP  7,-34(7)	Jump to main 
- 73:   HALT  0,0,0	DONE! 
+ 72:    LDA  3,1(7)	Return address in ac 
+ 73:    JMP  7,-35(7)	Jump to main 
+ 74:   HALT  0,0,0	DONE! 
 * END INIT 

@@ -4,6 +4,7 @@
 #include "treenode.h"
 
 #include <unordered_map>
+#include <stack>
 
 class CodeGenerator
 {
@@ -35,6 +36,9 @@ class CodeGenerator
         static void GenerateCompound(TreeNode* compNode);
         static void GenerateReturn(TreeNode* retNode);
         static void GenerateFor(TreeNode* forNode);
+        static void GenerateWhile(TreeNode* whileNode);
+        static void GenerateIf(TreeNode* ifNode);
+        static void GenerateBreak(TreeNode* breakNode);
 
 
         // ===========
@@ -61,6 +65,7 @@ class CodeGenerator
 
     public:
         static std::unordered_map<std::string, int> jumpTable;
+        static std::stack<int> breakStack;
         static int tOffset;
         static int gOffset;
         static TreeNode* root;

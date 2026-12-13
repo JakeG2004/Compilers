@@ -9,6 +9,7 @@
 #include <vector>
 
 std::unordered_map<std::string, int> CodeGenerator::jumpTable;
+std::stack<int> CodeGenerator::breakStack;
 int CodeGenerator::tOffset = -2;
 int CodeGenerator::gOffset = 0;
 TreeNode* CodeGenerator::root = nullptr;
@@ -69,6 +70,18 @@ void CodeGenerator::GenerateNode(TreeNode* node, bool isExp)
 
             case TreeNode::StmtType::FORTYPE:
                 GenerateFor(node);
+                break;
+
+            case TreeNode::StmtType::WHILETYPE:
+                GenerateWhile(node);
+                break;
+
+            case TreeNode::StmtType::IFTYPE:
+                GenerateIf(node);
+                break;
+
+            case TreeNode::StmtType::BREAKTYPE:
+                GenerateBreak(node);
                 break;
 
             default:
@@ -422,6 +435,7 @@ void CodeGenerator::GenerateFor(TreeNode* forNode)
 
     Emitter::EmitComment("Jump to end of loop for break statements");
     int skipLoc = Emitter::EmitSkip(1);  // reserved; backpatched to jump past the loop
+    breakStack.push(skipLoc);
 
     Emitter::EmitComment("Body of for loop");
     GenerateNode(forNode->rightChild);
@@ -441,6 +455,64 @@ void CodeGenerator::GenerateFor(TreeNode* forNode)
     Emitter::EmitComment("TOFF inc:", tOffset);
 
     Emitter::EmitComment("END LOOP");
+
+    breakStack.pop();
+}
+
+void CodeGenerator::GenerateWhile(TreeNode* whileNode)
+{
+    int whileLoc = Emitter::emitLoc - 1;
+
+    Emitter::EmitComment("WHILE");
+
+    GenerateNode(whileNode->leftChild, true);
+
+    Emitter::EmitRM("JNZ", 3, 1, 7, "Jump to while part");
+    Emitter::EmitComment("DO");
+
+    int backpatchTo = Emitter::EmitSkip(1);
+    breakStack.push(backpatchTo);
+
+    GenerateNode(whileNode->middleChild);
+
+    Emitter::EmitRM("JMP", 7, whileLoc - Emitter::emitLoc, 7, "go to beginning of loop");
+    Emitter::BackPatchAJumpToHere(backpatchTo, "Jump past loop [backpatch]");
+
+    Emitter::EmitComment("END WHILE");
+
+    breakStack.pop();
+}
+
+void CodeGenerator::GenerateIf(TreeNode* ifNode)
+{
+    Emitter::EmitComment("IF");
+    GenerateNode(ifNode->leftChild, true);
+
+    int backpatchTo = Emitter::EmitSkip(1);
+
+    Emitter::EmitComment("THEN");
+    GenerateNode(ifNode->middleChild);
+
+    int oldLoc = Emitter::emitLoc;
+    Emitter::emitLoc = backpatchTo;
+    int jzrOffset = oldLoc - backpatchTo - (ifNode->rightChild == nullptr ? 1 : 0);
+    Emitter::EmitRM("JZR", 3, jzrOffset, 7, "Jump around the THEN if false [backpatch]");
+    Emitter::emitLoc = oldLoc;
+
+    if(ifNode->rightChild != nullptr) {
+        backpatchTo = Emitter::EmitSkip(1);
+        Emitter::EmitComment("ELSE");
+        GenerateNode(ifNode->rightChild);
+        Emitter::BackPatchAJumpToHere(backpatchTo, "Jump around the ELSE [backpatch]");
+    }
+
+    Emitter::EmitComment("END IF");
+}
+
+void CodeGenerator::GenerateBreak(TreeNode* breakNode)
+{
+    Emitter::EmitComment("BREAK");
+    Emitter::EmitRM("JMP", 7, -1 * (Emitter::emitLoc + 1 - breakStack.top()), 7, "break");
 }
 
 static bool IsCompoundAssign(int tokenClass)
@@ -660,6 +732,20 @@ void CodeGenerator::GenerateOp(TreeNode* opNode)
         case AND:
             Emitter::EmitRO("AND", 3, 4, 3, "Op AND");
             break;
+        case OR:
+            Emitter::EmitRO("OR", 3, 4, 3, "Op OR");
+            break;
+        case GT:
+            Emitter::EmitRO("TGT", 3, 4, 3, "Op >");
+            break;
+        case LT:
+            Emitter::EmitRO("TLT", 3, 4, 3, "Op <");
+            break;
+        case EQ:
+            Emitter::EmitRO("TEQ", 3, 4, 3, "Op ==");
+            break;
+        case LEQ:
+            Emitter::EmitRO("TLE", 3, 4, 3, "Op <=");
         default:
             break;
     }

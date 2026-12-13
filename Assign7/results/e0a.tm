@@ -1,8 +1,8 @@
 * C- compiler version C-F26 
-* Built: Dec 11, 2026 
+* Built: Dec 13, 2026 
 * Author: Jake Gendreau 
 * File compiled:  e0a.c-
-* Date compiled:  Fri Dec 11 19:45:00 2026
+* Date compiled:  Sun Dec 13 15:38:28 2026
 
 *  
 * ** ** ** ** ** ** ** ** ** ** ** ** 
@@ -81,24 +81,156 @@
 * EXPRESSION 
  40:    LDC  3,0(6)	Load integer constant 
  41:     ST  3,-2(1)	Store variable x
+* IF 
+ 42:    LDC  3,1(6)	Load Boolean constant 
+* THEN 
+* WHILE 
+ 44:     LD  3,-2(1)	Load variable x
+ 45:     ST  3,-3(1)	Push left side 
+* TOFF dec: -4
+ 46:    LDC  3,10(6)	Load integer constant 
+* TOFF inc: -3
+ 47:     LD  4,-3(1)	Pop left into ac1 
+ 48:    TLT  3,4,3	Op < 
+ 49:    JNZ  3,1(7)	Jump to while part 
+* DO 
+* COMPOUND 
+* TOFF set begin temp space: -3
+* Compound Body 
 * EXPRESSION 
- 42:    LDC  3,0(6)	Load integer constant 
- 43:     ST  3,-2(1)	Store variable x
+* CALL output
+ 51:     ST  1,-3(1)	Store fp in ghost frame for output
+* TOFF dec room for fp: -4
+* TOFF dec room for return ptr: -5
+* Param 1
+ 52:     LD  3,-2(1)	Load variable x
+ 53:     ST  3,-5(1)	Push parameter 
+* TOFF parm dec: -6
+* Param end output
+ 54:    LDA  1,-3(1)	Ghost frame becomes new active frame 
+ 55:    LDA  3,1(7)	Return address in ac 
+ 56:    JMP  7,-51(7)	CALL output
+ 57:    LDA  3,0(2)	Save the result in ac 
+* Call end output
+* TOFF set before ghost frame: -3
+* EXPRESSION 
+ 58:     LD  3,-2(1)	Load variable x
+ 59:     ST  3,-3(1)	Push left side 
+* TOFF dec: -4
+ 60:    LDC  3,1(6)	Load integer constant 
+* TOFF inc: -3
+ 61:     LD  4,-3(1)	Pop left into ac1 
+ 62:    ADD  3,4,3	Op + 
+ 63:     ST  3,-2(1)	Store variable x
+* TOFF set recover: -3
+* END COMPOUND 
+ 64:    JMP  7,-21(7)	go to beginning of loop 
+ 50:    JMP  7,14(7)	Jump past loop [backpatch] 
+* END WHILE 
+ 43:    JZR  3,22(7)	Jump around the THEN if false [backpatch] 
+* ELSE 
+* EXPRESSION 
+* CALL output
+ 66:     ST  1,-3(1)	Store fp in ghost frame for output
+* TOFF dec room for fp: -4
+* TOFF dec room for return ptr: -5
+* Param 1
+ 67:    LDC  3,666(6)	Load integer constant 
+ 68:     ST  3,-5(1)	Push parameter 
+* TOFF parm dec: -6
+* Param end output
+ 69:    LDA  1,-3(1)	Ghost frame becomes new active frame 
+ 70:    LDA  3,1(7)	Return address in ac 
+ 71:    JMP  7,-66(7)	CALL output
+ 72:    LDA  3,0(2)	Save the result in ac 
+* Call end output
+* TOFF set before ghost frame: -3
+ 65:    JMP  7,7(7)	Jump around the ELSE [backpatch] 
+* END IF 
+* EXPRESSION 
+ 73:    LDC  3,0(6)	Load integer constant 
+ 74:     ST  3,-2(1)	Store variable x
+* IF 
+ 75:    LDC  3,0(6)	Load Boolean constant 
+* THEN 
+* WHILE 
+ 77:     LD  3,-2(1)	Load variable x
+ 78:     ST  3,-3(1)	Push left side 
+* TOFF dec: -4
+ 79:    LDC  3,10(6)	Load integer constant 
+* TOFF inc: -3
+ 80:     LD  4,-3(1)	Pop left into ac1 
+ 81:    TLT  3,4,3	Op < 
+ 82:    JNZ  3,1(7)	Jump to while part 
+* DO 
+* COMPOUND 
+* TOFF set begin temp space: -3
+* Compound Body 
+* EXPRESSION 
+* CALL output
+ 84:     ST  1,-3(1)	Store fp in ghost frame for output
+* TOFF dec room for fp: -4
+* TOFF dec room for return ptr: -5
+* Param 1
+ 85:     LD  3,-2(1)	Load variable x
+ 86:     ST  3,-5(1)	Push parameter 
+* TOFF parm dec: -6
+* Param end output
+ 87:    LDA  1,-3(1)	Ghost frame becomes new active frame 
+ 88:    LDA  3,1(7)	Return address in ac 
+ 89:    JMP  7,-84(7)	CALL output
+ 90:    LDA  3,0(2)	Save the result in ac 
+* Call end output
+* TOFF set before ghost frame: -3
+* EXPRESSION 
+ 91:     LD  3,-2(1)	Load variable x
+ 92:     ST  3,-3(1)	Push left side 
+* TOFF dec: -4
+ 93:    LDC  3,1(6)	Load integer constant 
+* TOFF inc: -3
+ 94:     LD  4,-3(1)	Pop left into ac1 
+ 95:    ADD  3,4,3	Op + 
+ 96:     ST  3,-2(1)	Store variable x
+* TOFF set recover: -3
+* END COMPOUND 
+ 97:    JMP  7,-21(7)	go to beginning of loop 
+ 83:    JMP  7,14(7)	Jump past loop [backpatch] 
+* END WHILE 
+ 76:    JZR  3,22(7)	Jump around the THEN if false [backpatch] 
+* ELSE 
+* EXPRESSION 
+* CALL output
+ 99:     ST  1,-3(1)	Store fp in ghost frame for output
+* TOFF dec room for fp: -4
+* TOFF dec room for return ptr: -5
+* Param 1
+100:    LDC  3,666(6)	Load integer constant 
+101:     ST  3,-5(1)	Push parameter 
+* TOFF parm dec: -6
+* Param end output
+102:    LDA  1,-3(1)	Ghost frame becomes new active frame 
+103:    LDA  3,1(7)	Return address in ac 
+104:    JMP  7,-99(7)	CALL output
+105:    LDA  3,0(2)	Save the result in ac 
+* Call end output
+* TOFF set before ghost frame: -3
+ 98:    JMP  7,7(7)	Jump around the ELSE [backpatch] 
+* END IF 
 * TOFF set recover: -2
 * END COMPOUND 
 * Add standard closing in case there is no return statement 
- 44:    LDC  2,0(6)	Set return value to 0 
- 45:     LD  3,-1(1)	Load return address 
- 46:     LD  1,0(1)	Adjust fp 
- 47:    JMP  7,0(3)	Return 
+106:    LDC  2,0(6)	Set return value to 0 
+107:     LD  3,-1(1)	Load return address 
+108:     LD  1,0(1)	Adjust fp 
+109:    JMP  7,0(3)	Return 
 * END FUNCTION main
-  0:    JMP  7,47(7)	Jump to init [backpatch] 
+  0:    JMP  7,109(7)	Jump to init [backpatch] 
 * INIT 
- 48:    LDA  1,0(0)	set first frame at end of globals 
- 49:     ST  1,0(1)	store old fp (point to self) 
+110:    LDA  1,0(0)	set first frame at end of globals 
+111:     ST  1,0(1)	store old fp (point to self) 
 * INIT GLOBALS AND STATICS 
 * END INIT GLOBALS AND STATICS 
- 50:    LDA  3,1(7)	Return address in ac 
- 51:    JMP  7,-13(7)	Jump to main 
- 52:   HALT  0,0,0	DONE! 
+112:    LDA  3,1(7)	Return address in ac 
+113:    JMP  7,-75(7)	Jump to main 
+114:   HALT  0,0,0	DONE! 
 * END INIT 
