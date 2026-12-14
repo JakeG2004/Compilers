@@ -626,7 +626,7 @@ static const yytype_int16 yyrline[] =
      214,   215,   219,   220,   224,   225,   226,   227,   228,   229,
      233,   234,   238,   239,   243,   244,   248,   249,   253,   254,
      258,   259,   260,   264,   265,   269,   270,   271,   275,   276,
-     280,   281,   285,   286,   287,   288,   289,   293,   297,   298,
+     280,   281,   282,   286,   287,   288,   289,   293,   297,   298,
      302,   303,   307,   308,   309,   310,   311
 };
 #endif
@@ -716,14 +716,14 @@ static const yytype_int8 yydefact[] =
      106,   107,     0,     0,     0,     0,     0,     0,   125,   126,
       24,    57,    36,    37,    35,    49,    50,    38,    39,     0,
       75,    77,    79,    81,    83,    91,    95,    99,     0,   104,
-     109,   108,   113,   114,     0,     0,     0,    25,    28,     0,
-       0,     8,     0,     0,    42,   116,   115,     0,     0,     0,
+     109,   108,   114,   115,     0,     0,     0,    25,    28,     0,
+       0,     8,     0,     0,    42,   112,   116,     0,     0,     0,
        0,     0,     0,     0,     0,   109,     0,     0,     0,     0,
       64,     0,    66,     0,    80,    40,     0,     0,    84,    85,
       86,    87,    88,    89,    92,    93,     0,     0,    96,    97,
        0,   100,   101,   102,     0,   103,     0,     0,     0,     0,
        0,    73,    74,    29,    33,    30,    32,     0,     0,     0,
-       0,    17,    13,    16,     0,   121,     0,   118,   112,    44,
+       0,    17,    13,    16,     0,   121,     0,   118,   113,    44,
        0,     0,    45,     0,     0,    53,     0,    52,     0,    51,
        0,    65,    67,    76,    78,    82,    90,    94,    98,    68,
       69,    70,    71,    72,     0,     0,    23,    27,    18,     0,
@@ -903,7 +903,7 @@ static const yytype_int8 yyr1[] =
       87,    87,    88,    88,    89,    89,    89,    89,    89,    89,
       90,    90,    91,    91,    92,    92,    93,    93,    94,    94,
       95,    95,    95,    96,    96,    97,    97,    97,    98,    98,
-      99,    99,   100,   100,   100,   100,   100,   101,   102,   102,
+      99,    99,    99,   100,   100,   100,   100,   101,   102,   102,
      103,   103,   104,   104,   104,   104,   104
 };
 
@@ -921,7 +921,7 @@ static const yytype_int8 yyr2[] =
        2,     1,     3,     1,     1,     1,     1,     1,     1,     1,
        3,     1,     1,     1,     3,     1,     1,     1,     3,     1,
        1,     1,     1,     2,     1,     1,     1,     1,     1,     1,
-       1,     4,     3,     1,     1,     2,     2,     4,     1,     0,
+       1,     4,     2,     3,     1,     1,     2,     4,     1,     0,
        3,     1,     1,     1,     1,     1,     1
 };
 
@@ -2315,31 +2315,31 @@ yyreduce:
 #line 2316 "build/parser.tab.c"
     break;
 
-  case 112: /* immutable: LPAREN exp RPAREN  */
-#line 285 "Parser/parser.y"
-                        {(yyval.node) = (yyvsp[-1].node);}
+  case 112: /* mutable: error RBRACKET  */
+#line 282 "Parser/parser.y"
+                                {(yyval.node) = nullptr; yyerrok;}
 #line 2322 "build/parser.tab.c"
     break;
 
-  case 113: /* immutable: call  */
+  case 113: /* immutable: LPAREN exp RPAREN  */
 #line 286 "Parser/parser.y"
-                        {(yyval.node) = (yyvsp[0].node);}
+                        {(yyval.node) = (yyvsp[-1].node);}
 #line 2328 "build/parser.tab.c"
     break;
 
-  case 114: /* immutable: constant  */
+  case 114: /* immutable: call  */
 #line 287 "Parser/parser.y"
                         {(yyval.node) = (yyvsp[0].node);}
 #line 2334 "build/parser.tab.c"
     break;
 
-  case 115: /* immutable: error RPAREN  */
+  case 115: /* immutable: constant  */
 #line 288 "Parser/parser.y"
-                        {(yyval.node) = nullptr; yyerrok;}
+                        {(yyval.node) = (yyvsp[0].node);}
 #line 2340 "build/parser.tab.c"
     break;
 
-  case 116: /* immutable: error RBRACKET  */
+  case 116: /* immutable: error RPAREN  */
 #line 289 "Parser/parser.y"
                         {(yyval.node) = nullptr; yyerrok;}
 #line 2346 "build/parser.tab.c"

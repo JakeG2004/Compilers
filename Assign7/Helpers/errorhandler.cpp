@@ -347,10 +347,10 @@ void ErrorHandler::AddLongCharError(std::string content, int lineNum)
 // === WARNINGS ===
 // ================
 
-void ErrorHandler::AddUnusedVarWarn(TreeNode* node, bool isGlobal)
+void ErrorHandler::AddUnusedVarWarn(TreeNode* node, bool isGlobal, std::string name)
 {
     std::stringstream ss;
-    ss << "The " << GetScopeType(node, isGlobal) << " '" << node->tokenData->tokenStr << "' seems not to be used.";
+    ss << "The " << GetScopeType(node, isGlobal) << " '" << name << "' seems not to be used.";
     AddWarning(ss.str(), node->tokenData->lineNum);
 }
 

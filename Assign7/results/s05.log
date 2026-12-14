@@ -7,7 +7,9 @@ WARNING(22): The local variable 'c' seems not to be used.
 WARNING(23): The local variable 'cs' seems not to be used.
 WARNING(9): The local variable 'a' seems not to be used.
 WARNING(10): The local variable 'as' seems not to be used.
+WARNING(10): The local variable 'as-cat' seems not to be used.
+WARNING(13): The local variable 'cs-cat' seems not to be used.
 WARNING(4): The global variable 'g' seems not to be used.
 WARNING(32): The global variable 'i' seems not to be used.
-Number of warnings: 11
+Number of warnings: 13
 Number of errors: 0

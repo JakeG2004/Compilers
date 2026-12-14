@@ -7,6 +7,10 @@ WARNING(12): The local variable 'i' seems not to be used.
 WARNING(20): The local variable 'b' seems not to be used.
 WARNING(25): The global variable 'b' seems not to be used.
 WARNING(2): The global variable 'c' seems not to be used.
+WARNING(7): The local variable 'c-eyesea' seems not to be used.
+WARNING(13): The local variable 'c-looey' seems not to be used.
 WARNING(1): The global variable 'i' seems not to be used.
-Number of warnings: 10
+WARNING(6): The local variable 'i-eyesea' seems not to be used.
+WARNING(12): The local variable 'i-looey' seems not to be used.
+Number of warnings: 14
 Number of errors: 0

@@ -73,7 +73,7 @@ class ErrorHandler
         
     
     public: // Warnings
-        static void AddUnusedVarWarn(TreeNode* node, bool isGlobal);
+        static void AddUnusedVarWarn(TreeNode* node, bool isGlobal, std::string name);
         static void AddUninitVarWarn(TreeNode* node);
         static void AddMissingRetWarn(TreeNode* node, std::string funcName, std::string expectedType);
 

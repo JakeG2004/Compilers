@@ -279,6 +279,7 @@ factor:
 mutable:
     ID                          {$$ = TreeNode::CreateIdExp($1);}
     | ID LBRACKET exp RBRACKET  {$$ = TreeNode::CreateIdxExp($3, $1, $2); $$->varType = $3->varType; }
+    | error RBRACKET            {$$ = nullptr; yyerrok;}
     ;
 
 immutable:
@@ -286,7 +287,6 @@ immutable:
     | call              {$$ = $1;}
     | constant          {$$ = $1;}
     | error RPAREN      {$$ = nullptr; yyerrok;}
-    | error RBRACKET    {$$ = nullptr; yyerrok;}
     ;
 
 call:

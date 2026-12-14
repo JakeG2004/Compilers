@@ -304,7 +304,8 @@ void SemanticAnalyzer::CheckReturnTypeErrors(TreeNode* node)
         return;
     }
 
-    if(expectedRetType == TreeNode::VarType::VOID && actualRetType != TreeNode::VarType::VOID) {
+    // any return expression counts, even a call to another void function
+    if(expectedRetType == TreeNode::VarType::VOID && node->leftChild != nullptr) {
         ErrorHandler::AddUnexpectedRetValError(node, lookedUpFunc->tokenData->tokenStr, lookedUpFunc->tokenData->lineNum);
         return;
     }
@@ -424,7 +425,8 @@ void SemanticAnalyzer::CheckUsageOnScopeExit(std::string sym, void* node)
     bool isFunc = (treeNode->subType.decl == TreeNode::DeclType::FUNCTYPE);
 
     if ((treeNode->declaredAt == nullptr || treeNode->declaredAt == treeNode) && !treeNode->isUsed && (isVar || isParm || isFunc) && !(isFunc && sym == "main")) {
-        ErrorHandler::AddUnusedVarWarn(treeNode, instance->symbolTable->depth() == 1);
+        bool isGlobal = instance->symbolTable->depth() == 1 && treeNode->scopeType != TreeNode::ScopeType::LOCALSTATIC;
+        ErrorHandler::AddUnusedVarWarn(treeNode, isGlobal, sym);
     }
 }
 
@@ -469,17 +471,21 @@ void SemanticAnalyzer::CheckAssignErrors(TreeNode* node)
     TreeNode* lhs = IsInArray(node->leftChild) ? node->leftChild : LookupNode(node->leftChild, false);
     TreeNode* rhs = IsOperator(node->middleChild) ? node->middleChild : LookupNode(node->middleChild);
     
+    // an assignment initializes its target even when the right side can't be resolved (undeclared function, ...)
+    if(lhs != nullptr) {
+        TreeNode* initBy = rhs != nullptr ? rhs : lhs;
+        lhs->initializedAt = initBy;
+
+        // assigning to an element counts as initializing the array
+        if(IsInArray(node->leftChild)) {
+            TreeNode* arrDecl = LookupNode(node->leftChild->leftChild, false);
+            if(arrDecl != nullptr)
+                arrDecl->initializedAt = initBy;
+        }
+    }
+
     if(!rhs || !lhs)
         return;
-
-    lhs->initializedAt = rhs;
-
-    // assigning to an element counts as initializing the array
-    if(IsInArray(node->leftChild)) {
-        TreeNode* arrDecl = LookupNode(node->leftChild->leftChild, false);
-        if(arrDecl != nullptr)
-            arrDecl->initializedAt = rhs;
-    }
 
     bool leftIsArr = IsArray(lhs);
     bool rightIsArr = IsArray(rhs);
@@ -816,8 +822,13 @@ void SemanticAnalyzer::InsertNodeIfReqd(TreeNode* node, bool force)
     }
     else {
         cleanInsert = symbolTable->insert(node->tokenData->tokenStr, (void*)node);
-        if(node->isStatic)
+        if(node->isStatic) {
             node->scopeType = TreeNode::ScopeType::LOCALSTATIC;
+            // the reference compiler also keeps every function static in the global table as "name-function".
+            // A second static of the same name in the same function just fails to insert there (no error).
+            if(currentFunc != nullptr)
+                symbolTable->insertGlobal(node->tokenData->tokenStr + "-" + currentFunc->tokenData->tokenStr, (void*)node);
+        }
         else if(isParm)
             node->scopeType = TreeNode::ScopeType::PARAMETER;
         else
@@ -1191,8 +1202,9 @@ void SemanticAnalyzer::MarkRangeIdUses(TreeNode* node)
     if(node == nullptr)
         return;
 
+    // a variable used in a for-range can be uninitialized just like anywhere else
     if(node->nodeType == TreeNode::NodeType::EXPNODE && node->subType.exp == TreeNode::ExpType::IDTYPE)
-        LookupNode(node, false);
+        LookupNode(node);
 
     MarkRangeIdUses(node->leftChild);
     MarkRangeIdUses(node->middleChild);
