@@ -2,7 +2,7 @@
 * Built: Dec 13, 2026 
 * Author: Jake Gendreau 
 * File compiled:  exampleinit.c-
-* Date compiled:  Sun Dec 13 15:38:28 2026
+* Date compiled:  Sun Dec 13 17:06:10 2026
 
 *  
 * ** ** ** ** ** ** ** ** ** ** ** ** 
@@ -77,34 +77,70 @@
  39:     ST  3,-1(1)	Store return address 
 * COMPOUND 
 * TOFF set begin temp space: -37
+* Init local symbol  l
+ 40:    LDC  3,888(6)	Load integer constant 
+ 41:     ST  3,-37(1)	Push left side 
+* TOFF dec: -38
+ 42:    LDC  3,999(6)	Load integer constant 
+* TOFF inc: -37
+ 43:     LD  4,-37(1)	Pop left into ac1 
+ 44:    MUL  3,4,3	Op * 
+ 45:     ST  3,-2(1)	Store variable l
 * Init local symbol  la
- 40:    LDC  3,33(6)	init size of array la
- 41:     ST  3,-3(1)	save size of array la
+ 46:    LDC  3,33(6)	init size of array la
+ 47:     ST  3,-3(1)	save size of array la
 * Compound Body 
 * TOFF set recover: -2
 * END COMPOUND 
 * Add standard closing in case there is no return statement 
- 42:    LDC  2,0(6)	Set return value to 0 
- 43:     LD  3,-1(1)	Load return address 
- 44:     LD  1,0(1)	Adjust fp 
- 45:    JMP  7,0(3)	Return 
+ 48:    LDC  2,0(6)	Set return value to 0 
+ 49:     LD  3,-1(1)	Load return address 
+ 50:     LD  1,0(1)	Adjust fp 
+ 51:    JMP  7,0(3)	Return 
 * END FUNCTION main
-  0:    JMP  7,45(7)	Jump to init [backpatch] 
+  0:    JMP  7,51(7)	Jump to init [backpatch] 
 * INIT 
- 46:    LDA  1,-61(0)	set first frame at end of globals 
- 47:     ST  1,0(1)	store old fp (point to self) 
+ 52:    LDA  1,-61(0)	set first frame at end of globals 
+ 53:     ST  1,0(1)	store old fp (point to self) 
 * INIT GLOBALS AND STATICS 
+* Init global symbol  g
+ 54:    LDC  3,444(6)	Load integer constant 
+ 55:     ST  3,-2(1)	Push left side 
+* TOFF dec: -3
+ 56:    LDC  3,555(6)	Load integer constant 
+* TOFF inc: -2
+ 57:     LD  4,-2(1)	Pop left into ac1 
+ 58:    ADD  3,4,3	Op + 
+ 59:     ST  3,0(0)	Store variable g
 * Init global array symbol  ga
- 48:    LDC  3,11(6)	load size of array ga
- 49:     ST  3,-1(0)	save size of array ga
+ 60:    LDC  3,11(6)	load size of array ga
+ 61:     ST  3,-1(0)	save size of array ga
+* Init global symbol  s
+ 62:    LDC  3,666(6)	Load integer constant 
+ 63:     ST  3,-2(1)	Push left side 
+* TOFF dec: -3
+ 64:    LDC  3,777(6)	Load integer constant 
+* TOFF inc: -2
+ 65:     LD  4,-2(1)	Pop left into ac1 
+ 66:    MUL  3,4,3	Op * 
+ 67:     ST  3,-37(0)	Store variable s
+* Init global symbol  s1
+ 68:    LDC  3,666(6)	Load integer constant 
+ 69:     ST  3,-2(1)	Push left side 
+* TOFF dec: -3
+ 70:    LDC  3,777(6)	Load integer constant 
+* TOFF inc: -2
+ 71:     LD  4,-2(1)	Pop left into ac1 
+ 72:    MUL  3,4,3	Op * 
+ 73:     ST  3,-13(0)	Store variable s1
 * Init global array symbol  sa-main
- 50:    LDC  3,22(6)	load size of array sa
- 51:     ST  3,-38(0)	save size of array sa
+ 74:    LDC  3,22(6)	load size of array sa
+ 75:     ST  3,-38(0)	save size of array sa
 * Init global array symbol  sa2
- 52:    LDC  3,22(6)	load size of array sa2
- 53:     ST  3,-14(0)	save size of array sa2
+ 76:    LDC  3,22(6)	load size of array sa2
+ 77:     ST  3,-14(0)	save size of array sa2
 * END INIT GLOBALS AND STATICS 
- 54:    LDA  3,1(7)	Return address in ac 
- 55:    JMP  7,-17(7)	Jump to main 
- 56:   HALT  0,0,0	DONE! 
+ 78:    LDA  3,1(7)	Return address in ac 
+ 79:    JMP  7,-41(7)	Jump to main 
+ 80:   HALT  0,0,0	DONE! 
 * END INIT 

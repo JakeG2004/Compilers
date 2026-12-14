@@ -2,7 +2,7 @@
 * Built: Dec 13, 2026 
 * Author: Jake Gendreau 
 * File compiled:  relop.c-
-* Date compiled:  Sun Dec 13 15:38:29 2026
+* Date compiled:  Sun Dec 13 17:06:13 2026
 
 *  
 * ** ** ** ** ** ** ** ** ** ** ** ** 
@@ -175,513 +175,517 @@
  92:     LD  3,-3(1)	Load variable y
 * TOFF inc: -8
  93:     LD  4,-8(1)	Pop left into ac1 
- 94:    JNZ  3,1(7)	Jump to while part 
+ 94:    TGE  3,4,3	Op >= 
+ 95:    JNZ  3,1(7)	Jump to while part 
 * DO 
 * COMPOUND 
 * TOFF set begin temp space: -9
 * Compound Body 
 * EXPRESSION 
- 96:    LDC  3,4(6)	Load integer constant 
- 97:     ST  3,-8(1)	Store variable x
+ 97:    LDC  3,4(6)	Load integer constant 
+ 98:     ST  3,-8(1)	Store variable x
 * TOFF set recover: -8
 * END COMPOUND 
- 98:    JMP  7,-9(7)	go to beginning of loop 
- 95:    JMP  7,3(7)	Jump past loop [backpatch] 
+ 99:    JMP  7,-10(7)	go to beginning of loop 
+ 96:    JMP  7,3(7)	Jump past loop [backpatch] 
 * END WHILE 
 * WHILE 
- 99:     LD  3,-2(1)	Load variable x
-100:     ST  3,-8(1)	Push left side 
+100:     LD  3,-2(1)	Load variable x
+101:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-101:     LD  3,-3(1)	Load variable y
+102:     LD  3,-3(1)	Load variable y
 * TOFF inc: -8
-102:     LD  4,-8(1)	Pop left into ac1 
-103:    JNZ  3,1(7)	Jump to while part 
+103:     LD  4,-8(1)	Pop left into ac1 
+104:    TNE  3,4,3	Op != 
+105:    JNZ  3,1(7)	Jump to while part 
 * DO 
 * WHILE 
-105:     LD  3,-2(1)	Load variable x
-106:     ST  3,-8(1)	Push left side 
+107:     LD  3,-2(1)	Load variable x
+108:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-107:     LD  3,-3(1)	Load variable y
+109:     LD  3,-3(1)	Load variable y
 * TOFF inc: -8
-108:     LD  4,-8(1)	Pop left into ac1 
-109:    TEQ  3,4,3	Op == 
-110:    JNZ  3,1(7)	Jump to while part 
+110:     LD  4,-8(1)	Pop left into ac1 
+111:    TEQ  3,4,3	Op == 
+112:    JNZ  3,1(7)	Jump to while part 
 * DO 
-112:    JMP  7,-8(7)	go to beginning of loop 
-111:    JMP  7,1(7)	Jump past loop [backpatch] 
+114:    JMP  7,-8(7)	go to beginning of loop 
+113:    JMP  7,1(7)	Jump past loop [backpatch] 
 * END WHILE 
-113:    JMP  7,-15(7)	go to beginning of loop 
-104:    JMP  7,9(7)	Jump past loop [backpatch] 
+115:    JMP  7,-16(7)	go to beginning of loop 
+106:    JMP  7,9(7)	Jump past loop [backpatch] 
 * END WHILE 
 * IF 
-114:     LD  3,-2(1)	Load variable x
-115:     ST  3,-8(1)	Push left side 
+116:     LD  3,-2(1)	Load variable x
+117:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-116:     LD  3,-3(1)	Load variable y
+118:     LD  3,-3(1)	Load variable y
 * TOFF inc: -8
-117:     LD  4,-8(1)	Pop left into ac1 
-118:    TGT  3,4,3	Op > 
+119:     LD  4,-8(1)	Pop left into ac1 
+120:    TGT  3,4,3	Op > 
 * THEN 
-119:    JZR  3,0(7)	Jump around the THEN if false [backpatch] 
+121:    JZR  3,0(7)	Jump around the THEN if false [backpatch] 
 * END IF 
 * IF 
-120:     LD  3,-2(1)	Load variable x
-121:     ST  3,-8(1)	Push left side 
+122:     LD  3,-2(1)	Load variable x
+123:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-122:     LD  3,-3(1)	Load variable y
+124:     LD  3,-3(1)	Load variable y
 * TOFF inc: -8
-123:     LD  4,-8(1)	Pop left into ac1 
-124:    TEQ  3,4,3	Op == 
+125:     LD  4,-8(1)	Pop left into ac1 
+126:    TEQ  3,4,3	Op == 
 * THEN 
 * COMPOUND 
 * TOFF set begin temp space: -8
 * Compound Body 
 * TOFF set recover: -8
 * END COMPOUND 
-125:    JZR  3,0(7)	Jump around the THEN if false [backpatch] 
+127:    JZR  3,0(7)	Jump around the THEN if false [backpatch] 
 * END IF 
 * IF 
-126:     LD  3,-2(1)	Load variable x
-127:     ST  3,-8(1)	Push left side 
+128:     LD  3,-2(1)	Load variable x
+129:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-128:     LD  3,-3(1)	Load variable y
+130:     LD  3,-3(1)	Load variable y
 * TOFF inc: -8
-129:     LD  4,-8(1)	Pop left into ac1 
-130:    TLE  3,4,3	Op <= 
+131:     LD  4,-8(1)	Pop left into ac1 
+132:    TLE  3,4,3	Op <= 
 * THEN 
 * COMPOUND 
 * TOFF set begin temp space: -9
 * Compound Body 
 * TOFF set recover: -8
 * END COMPOUND 
-131:    JZR  3,0(7)	Jump around the THEN if false [backpatch] 
+133:    JZR  3,0(7)	Jump around the THEN if false [backpatch] 
 * END IF 
 * IF 
-132:     LD  3,-2(1)	Load variable x
-133:     ST  3,-8(1)	Push left side 
+134:     LD  3,-2(1)	Load variable x
+135:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-134:     LD  3,-3(1)	Load variable y
+136:     LD  3,-3(1)	Load variable y
 * TOFF inc: -8
-135:     LD  4,-8(1)	Pop left into ac1 
+137:     LD  4,-8(1)	Pop left into ac1 
+138:    TGE  3,4,3	Op >= 
 * THEN 
 * COMPOUND 
 * TOFF set begin temp space: -9
 * Compound Body 
 * EXPRESSION 
-137:    LDC  3,4(6)	Load integer constant 
-138:     ST  3,-8(1)	Store variable x
+140:    LDC  3,4(6)	Load integer constant 
+141:     ST  3,-8(1)	Store variable x
 * TOFF set recover: -8
 * END COMPOUND 
-136:    JZR  3,2(7)	Jump around the THEN if false [backpatch] 
+139:    JZR  3,2(7)	Jump around the THEN if false [backpatch] 
 * END IF 
 * IF 
-139:     LD  3,-2(1)	Load variable x
-140:     ST  3,-8(1)	Push left side 
+142:     LD  3,-2(1)	Load variable x
+143:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-141:     LD  3,-3(1)	Load variable y
+144:     LD  3,-3(1)	Load variable y
 * TOFF inc: -8
-142:     LD  4,-8(1)	Pop left into ac1 
+145:     LD  4,-8(1)	Pop left into ac1 
+146:    TNE  3,4,3	Op != 
 * THEN 
 * WHILE 
-144:     LD  3,-2(1)	Load variable x
-145:     ST  3,-8(1)	Push left side 
+148:     LD  3,-2(1)	Load variable x
+149:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-146:     LD  3,-3(1)	Load variable y
+150:     LD  3,-3(1)	Load variable y
 * TOFF inc: -8
-147:     LD  4,-8(1)	Pop left into ac1 
-148:    TEQ  3,4,3	Op == 
-149:    JNZ  3,1(7)	Jump to while part 
+151:     LD  4,-8(1)	Pop left into ac1 
+152:    TEQ  3,4,3	Op == 
+153:    JNZ  3,1(7)	Jump to while part 
 * DO 
-151:    JMP  7,-8(7)	go to beginning of loop 
-150:    JMP  7,1(7)	Jump past loop [backpatch] 
+155:    JMP  7,-8(7)	go to beginning of loop 
+154:    JMP  7,1(7)	Jump past loop [backpatch] 
 * END WHILE 
-143:    JZR  3,8(7)	Jump around the THEN if false [backpatch] 
+147:    JZR  3,8(7)	Jump around the THEN if false [backpatch] 
 * END IF 
 * IF 
-152:     LD  3,-2(1)	Load variable x
-153:     ST  3,-8(1)	Push left side 
+156:     LD  3,-2(1)	Load variable x
+157:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-154:     LD  3,-3(1)	Load variable y
+158:     LD  3,-3(1)	Load variable y
 * TOFF inc: -8
-155:     LD  4,-8(1)	Pop left into ac1 
-156:    TGT  3,4,3	Op > 
+159:     LD  4,-8(1)	Pop left into ac1 
+160:    TGT  3,4,3	Op > 
 * THEN 
-157:    JZR  3,0(7)	Jump around the THEN if false [backpatch] 
+161:    JZR  3,0(7)	Jump around the THEN if false [backpatch] 
 * END IF 
 * IF 
-158:     LD  3,-2(1)	Load variable x
-159:     ST  3,-8(1)	Push left side 
+162:     LD  3,-2(1)	Load variable x
+163:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-160:     LD  3,-3(1)	Load variable y
+164:     LD  3,-3(1)	Load variable y
 * TOFF inc: -8
-161:     LD  4,-8(1)	Pop left into ac1 
-162:    TGT  3,4,3	Op > 
+165:     LD  4,-8(1)	Pop left into ac1 
+166:    TGT  3,4,3	Op > 
 * THEN 
-163:    JZR  3,0(7)	Jump around the THEN if false [backpatch] 
+167:    JZR  3,0(7)	Jump around the THEN if false [backpatch] 
 * END IF 
 * IF 
-164:     LD  3,-2(1)	Load variable x
-165:     ST  3,-8(1)	Push left side 
+168:     LD  3,-2(1)	Load variable x
+169:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-166:     LD  3,-3(1)	Load variable y
+170:     LD  3,-3(1)	Load variable y
 * TOFF inc: -8
-167:     LD  4,-8(1)	Pop left into ac1 
-168:    TEQ  3,4,3	Op == 
+171:     LD  4,-8(1)	Pop left into ac1 
+172:    TEQ  3,4,3	Op == 
 * THEN 
 * COMPOUND 
 * TOFF set begin temp space: -8
 * Compound Body 
 * TOFF set recover: -8
 * END COMPOUND 
-169:    JZR  3,1(7)	Jump around the THEN if false [backpatch] 
+173:    JZR  3,1(7)	Jump around the THEN if false [backpatch] 
 * ELSE 
 * COMPOUND 
 * TOFF set begin temp space: -8
 * Compound Body 
 * TOFF set recover: -8
 * END COMPOUND 
-170:    JMP  7,0(7)	Jump around the ELSE [backpatch] 
+174:    JMP  7,0(7)	Jump around the ELSE [backpatch] 
 * END IF 
 * IF 
-171:     LD  3,-2(1)	Load variable x
-172:     ST  3,-8(1)	Push left side 
+175:     LD  3,-2(1)	Load variable x
+176:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-173:     LD  3,-3(1)	Load variable y
+177:     LD  3,-3(1)	Load variable y
 * TOFF inc: -8
-174:     LD  4,-8(1)	Pop left into ac1 
-175:    TLT  3,4,3	Op < 
+178:     LD  4,-8(1)	Pop left into ac1 
+179:    TLT  3,4,3	Op < 
 * THEN 
 * IF 
-177:     LD  3,-2(1)	Load variable x
-178:     ST  3,-8(1)	Push left side 
+181:     LD  3,-2(1)	Load variable x
+182:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-179:     LD  3,-3(1)	Load variable y
+183:     LD  3,-3(1)	Load variable y
 * TOFF inc: -8
-180:     LD  4,-8(1)	Pop left into ac1 
-181:    TGT  3,4,3	Op > 
+184:     LD  4,-8(1)	Pop left into ac1 
+185:    TGT  3,4,3	Op > 
 * THEN 
 * EXPRESSION 
-183:    LDC  3,2(6)	Load integer constant 
-184:     ST  3,-2(1)	Store variable x
-182:    JZR  3,3(7)	Jump around the THEN if false [backpatch] 
+187:    LDC  3,2(6)	Load integer constant 
+188:     ST  3,-2(1)	Store variable x
+186:    JZR  3,3(7)	Jump around the THEN if false [backpatch] 
 * ELSE 
 * EXPRESSION 
-186:    LDC  3,3(6)	Load integer constant 
-187:     ST  3,-2(1)	Store variable x
-185:    JMP  7,2(7)	Jump around the ELSE [backpatch] 
+190:    LDC  3,3(6)	Load integer constant 
+191:     ST  3,-2(1)	Store variable x
+189:    JMP  7,2(7)	Jump around the ELSE [backpatch] 
 * END IF 
-176:    JZR  3,11(7)	Jump around the THEN if false [backpatch] 
+180:    JZR  3,11(7)	Jump around the THEN if false [backpatch] 
 * END IF 
 * IF 
-188:     LD  3,-2(1)	Load variable x
-189:     ST  3,-8(1)	Push left side 
+192:     LD  3,-2(1)	Load variable x
+193:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-190:     LD  3,-3(1)	Load variable y
+194:     LD  3,-3(1)	Load variable y
 * TOFF inc: -8
-191:     LD  4,-8(1)	Pop left into ac1 
-192:    TLT  3,4,3	Op < 
+195:     LD  4,-8(1)	Pop left into ac1 
+196:    TLT  3,4,3	Op < 
 * THEN 
 * COMPOUND 
 * TOFF set begin temp space: -8
 * Compound Body 
 * IF 
-194:     LD  3,-2(1)	Load variable x
-195:     ST  3,-8(1)	Push left side 
+198:     LD  3,-2(1)	Load variable x
+199:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-196:     LD  3,-3(1)	Load variable y
+200:     LD  3,-3(1)	Load variable y
 * TOFF inc: -8
-197:     LD  4,-8(1)	Pop left into ac1 
-198:    TGT  3,4,3	Op > 
+201:     LD  4,-8(1)	Pop left into ac1 
+202:    TGT  3,4,3	Op > 
 * THEN 
 * EXPRESSION 
-200:    LDC  3,2(6)	Load integer constant 
-201:     ST  3,-2(1)	Store variable x
-199:    JZR  3,2(7)	Jump around the THEN if false [backpatch] 
+204:    LDC  3,2(6)	Load integer constant 
+205:     ST  3,-2(1)	Store variable x
+203:    JZR  3,2(7)	Jump around the THEN if false [backpatch] 
 * END IF 
 * TOFF set recover: -8
 * END COMPOUND 
-193:    JZR  3,9(7)	Jump around the THEN if false [backpatch] 
+197:    JZR  3,9(7)	Jump around the THEN if false [backpatch] 
 * ELSE 
 * EXPRESSION 
-203:    LDC  3,3(6)	Load integer constant 
-204:     ST  3,-2(1)	Store variable x
-202:    JMP  7,2(7)	Jump around the ELSE [backpatch] 
+207:    LDC  3,3(6)	Load integer constant 
+208:     ST  3,-2(1)	Store variable x
+206:    JMP  7,2(7)	Jump around the ELSE [backpatch] 
 * END IF 
 * IF 
-205:     LD  3,-6(1)	Load variable b
-* THEN 
-206:    JZR  3,0(7)	Jump around the THEN if false [backpatch] 
-* END IF 
-* IF 
-207:     LD  3,-6(1)	Load variable b
-208:    LDC  4,1(6)	Load 1 
-209:    XOR  3,3,4	Op XOR to get logical not 
+209:     LD  3,-6(1)	Load variable b
 * THEN 
 210:    JZR  3,0(7)	Jump around the THEN if false [backpatch] 
 * END IF 
 * IF 
-211:     LD  3,-5(1)	Load variable a
-212:     ST  3,-8(1)	Push left side 
-* TOFF dec: -9
-213:     LD  3,-6(1)	Load variable b
-* TOFF inc: -8
-214:     LD  4,-8(1)	Pop left into ac1 
-215:    AND  3,4,3	Op AND 
+211:     LD  3,-6(1)	Load variable b
+212:    LDC  4,1(6)	Load 1 
+213:    XOR  3,3,4	Op XOR to get logical not 
 * THEN 
-216:    JZR  3,0(7)	Jump around the THEN if false [backpatch] 
+214:    JZR  3,0(7)	Jump around the THEN if false [backpatch] 
 * END IF 
 * IF 
-217:     LD  3,-5(1)	Load variable a
-218:     ST  3,-8(1)	Push left side 
+215:     LD  3,-5(1)	Load variable a
+216:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-219:     LD  3,-6(1)	Load variable b
+217:     LD  3,-6(1)	Load variable b
 * TOFF inc: -8
-220:     LD  4,-8(1)	Pop left into ac1 
-221:     OR  3,4,3	Op OR 
+218:     LD  4,-8(1)	Pop left into ac1 
+219:    AND  3,4,3	Op AND 
 * THEN 
-222:    JZR  3,0(7)	Jump around the THEN if false [backpatch] 
+220:    JZR  3,0(7)	Jump around the THEN if false [backpatch] 
 * END IF 
 * IF 
-223:     LD  3,-5(1)	Load variable a
-224:     ST  3,-8(1)	Push left side 
+221:     LD  3,-5(1)	Load variable a
+222:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-225:     LD  3,-6(1)	Load variable b
-226:     ST  3,-9(1)	Push left side 
+223:     LD  3,-6(1)	Load variable b
+* TOFF inc: -8
+224:     LD  4,-8(1)	Pop left into ac1 
+225:     OR  3,4,3	Op OR 
+* THEN 
+226:    JZR  3,0(7)	Jump around the THEN if false [backpatch] 
+* END IF 
+* IF 
+227:     LD  3,-5(1)	Load variable a
+228:     ST  3,-8(1)	Push left side 
+* TOFF dec: -9
+229:     LD  3,-6(1)	Load variable b
+230:     ST  3,-9(1)	Push left side 
 * TOFF dec: -10
-227:     LD  3,-7(1)	Load variable c
+231:     LD  3,-7(1)	Load variable c
 * TOFF inc: -9
-228:     LD  4,-9(1)	Pop left into ac1 
-229:    AND  3,4,3	Op AND 
+232:     LD  4,-9(1)	Pop left into ac1 
+233:    AND  3,4,3	Op AND 
 * TOFF inc: -8
-230:     LD  4,-8(1)	Pop left into ac1 
-231:     OR  3,4,3	Op OR 
+234:     LD  4,-8(1)	Pop left into ac1 
+235:     OR  3,4,3	Op OR 
 * THEN 
-232:    JZR  3,0(7)	Jump around the THEN if false [backpatch] 
+236:    JZR  3,0(7)	Jump around the THEN if false [backpatch] 
 * END IF 
 * IF 
-233:     LD  3,-5(1)	Load variable a
-234:    LDC  4,1(6)	Load 1 
-235:    XOR  3,3,4	Op XOR to get logical not 
-236:     ST  3,-8(1)	Push left side 
+237:     LD  3,-5(1)	Load variable a
+238:    LDC  4,1(6)	Load 1 
+239:    XOR  3,3,4	Op XOR to get logical not 
+240:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-237:     LD  3,-6(1)	Load variable b
+241:     LD  3,-6(1)	Load variable b
 * TOFF inc: -8
-238:     LD  4,-8(1)	Pop left into ac1 
-239:     OR  3,4,3	Op OR 
+242:     LD  4,-8(1)	Pop left into ac1 
+243:     OR  3,4,3	Op OR 
 * THEN 
-240:    JZR  3,0(7)	Jump around the THEN if false [backpatch] 
+244:    JZR  3,0(7)	Jump around the THEN if false [backpatch] 
 * END IF 
 * IF 
-241:     LD  3,-2(1)	Load variable x
-242:     ST  3,-8(1)	Push left side 
-* TOFF dec: -9
-243:     LD  3,-3(1)	Load variable y
-* TOFF inc: -8
-244:     LD  4,-8(1)	Pop left into ac1 
-245:    TGT  3,4,3	Op > 
+245:     LD  3,-2(1)	Load variable x
 246:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
 247:     LD  3,-3(1)	Load variable y
-248:     ST  3,-9(1)	Push left side 
-* TOFF dec: -10
-249:     LD  3,-4(1)	Load variable z
-* TOFF inc: -9
-250:     LD  4,-9(1)	Pop left into ac1 
-251:    TGT  3,4,3	Op > 
 * TOFF inc: -8
-252:     LD  4,-8(1)	Pop left into ac1 
-253:    AND  3,4,3	Op AND 
+248:     LD  4,-8(1)	Pop left into ac1 
+249:    TGT  3,4,3	Op > 
+250:     ST  3,-8(1)	Push left side 
+* TOFF dec: -9
+251:     LD  3,-3(1)	Load variable y
+252:     ST  3,-9(1)	Push left side 
+* TOFF dec: -10
+253:     LD  3,-4(1)	Load variable z
+* TOFF inc: -9
+254:     LD  4,-9(1)	Pop left into ac1 
+255:    TGT  3,4,3	Op > 
+* TOFF inc: -8
+256:     LD  4,-8(1)	Pop left into ac1 
+257:    AND  3,4,3	Op AND 
 * THEN 
-254:    JZR  3,0(7)	Jump around the THEN if false [backpatch] 
+258:    JZR  3,0(7)	Jump around the THEN if false [backpatch] 
 * END IF 
 * IF 
-255:     LD  3,-2(1)	Load variable x
-256:     ST  3,-8(1)	Push left side 
-* TOFF dec: -9
-257:     LD  3,-3(1)	Load variable y
-* TOFF inc: -8
-258:     LD  4,-8(1)	Pop left into ac1 
-259:    TGT  3,4,3	Op > 
+259:     LD  3,-2(1)	Load variable x
 260:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
 261:     LD  3,-3(1)	Load variable y
-262:     ST  3,-9(1)	Push left side 
-* TOFF dec: -10
-263:     LD  3,-4(1)	Load variable z
-* TOFF inc: -9
-264:     LD  4,-9(1)	Pop left into ac1 
-265:    TGT  3,4,3	Op > 
 * TOFF inc: -8
-266:     LD  4,-8(1)	Pop left into ac1 
-267:     OR  3,4,3	Op OR 
+262:     LD  4,-8(1)	Pop left into ac1 
+263:    TGT  3,4,3	Op > 
+264:     ST  3,-8(1)	Push left side 
+* TOFF dec: -9
+265:     LD  3,-3(1)	Load variable y
+266:     ST  3,-9(1)	Push left side 
+* TOFF dec: -10
+267:     LD  3,-4(1)	Load variable z
+* TOFF inc: -9
+268:     LD  4,-9(1)	Pop left into ac1 
+269:    TGT  3,4,3	Op > 
+* TOFF inc: -8
+270:     LD  4,-8(1)	Pop left into ac1 
+271:     OR  3,4,3	Op OR 
 * THEN 
-268:    JZR  3,0(7)	Jump around the THEN if false [backpatch] 
+272:    JZR  3,0(7)	Jump around the THEN if false [backpatch] 
 * END IF 
 * EXPRESSION 
-269:     LD  3,-2(1)	Load variable x
-270:     ST  3,-8(1)	Push left side 
-* TOFF dec: -9
-271:     LD  3,-3(1)	Load variable y
-* TOFF inc: -8
-272:     LD  4,-8(1)	Pop left into ac1 
-273:    TGT  3,4,3	Op > 
+273:     LD  3,-2(1)	Load variable x
 274:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
 275:     LD  3,-3(1)	Load variable y
-276:     ST  3,-9(1)	Push left side 
-* TOFF dec: -10
-277:     LD  3,-4(1)	Load variable z
-* TOFF inc: -9
-278:     LD  4,-9(1)	Pop left into ac1 
-279:    TGT  3,4,3	Op > 
 * TOFF inc: -8
-280:     LD  4,-8(1)	Pop left into ac1 
-281:    AND  3,4,3	Op AND 
-282:     ST  3,-7(1)	Store variable c
-* EXPRESSION 
-283:     LD  3,-2(1)	Load variable x
-284:     ST  3,-8(1)	Push left side 
+276:     LD  4,-8(1)	Pop left into ac1 
+277:    TGT  3,4,3	Op > 
+278:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-285:     LD  3,-3(1)	Load variable y
+279:     LD  3,-3(1)	Load variable y
+280:     ST  3,-9(1)	Push left side 
+* TOFF dec: -10
+281:     LD  3,-4(1)	Load variable z
+* TOFF inc: -9
+282:     LD  4,-9(1)	Pop left into ac1 
+283:    TGT  3,4,3	Op > 
 * TOFF inc: -8
-286:     LD  4,-8(1)	Pop left into ac1 
-287:    TGT  3,4,3	Op > 
+284:     LD  4,-8(1)	Pop left into ac1 
+285:    AND  3,4,3	Op AND 
+286:     ST  3,-7(1)	Store variable c
+* EXPRESSION 
+287:     LD  3,-2(1)	Load variable x
 288:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
 289:     LD  3,-3(1)	Load variable y
-290:     ST  3,-9(1)	Push left side 
+* TOFF inc: -8
+290:     LD  4,-8(1)	Pop left into ac1 
+291:    TGT  3,4,3	Op > 
+292:     ST  3,-8(1)	Push left side 
+* TOFF dec: -9
+293:     LD  3,-3(1)	Load variable y
+294:     ST  3,-9(1)	Push left side 
 * TOFF dec: -10
-291:     LD  3,-4(1)	Load variable z
+295:     LD  3,-4(1)	Load variable z
 * TOFF inc: -9
-292:     LD  4,-9(1)	Pop left into ac1 
-293:    TGT  3,4,3	Op > 
+296:     LD  4,-9(1)	Pop left into ac1 
+297:    TGT  3,4,3	Op > 
 * TOFF inc: -8
-294:     LD  4,-8(1)	Pop left into ac1 
-295:     OR  3,4,3	Op OR 
-296:     ST  3,-7(1)	Store variable c
+298:     LD  4,-8(1)	Pop left into ac1 
+299:     OR  3,4,3	Op OR 
+300:     ST  3,-7(1)	Store variable c
 * EXPRESSION 
-297:     LD  3,-2(1)	Load variable x
-298:     ST  3,-8(1)	Push left side 
+301:     LD  3,-2(1)	Load variable x
+302:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-299:     LD  3,-3(1)	Load variable y
+303:     LD  3,-3(1)	Load variable y
 * TOFF inc: -8
-300:     LD  4,-8(1)	Pop left into ac1 
-301:    TGT  3,4,3	Op > 
-302:    LDC  4,1(6)	Load 1 
-303:    XOR  3,3,4	Op XOR to get logical not 
-304:     ST  3,-8(1)	Push left side 
+304:     LD  4,-8(1)	Pop left into ac1 
+305:    TGT  3,4,3	Op > 
+306:    LDC  4,1(6)	Load 1 
+307:    XOR  3,3,4	Op XOR to get logical not 
+308:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-305:     LD  3,-3(1)	Load variable y
-306:     ST  3,-9(1)	Push left side 
+309:     LD  3,-3(1)	Load variable y
+310:     ST  3,-9(1)	Push left side 
 * TOFF dec: -10
-307:     LD  3,-4(1)	Load variable z
+311:     LD  3,-4(1)	Load variable z
 * TOFF inc: -9
-308:     LD  4,-9(1)	Pop left into ac1 
-309:    TGT  3,4,3	Op > 
+312:     LD  4,-9(1)	Pop left into ac1 
+313:    TGT  3,4,3	Op > 
 * TOFF inc: -8
-310:     LD  4,-8(1)	Pop left into ac1 
-311:    AND  3,4,3	Op AND 
-312:     ST  3,-7(1)	Store variable c
+314:     LD  4,-8(1)	Pop left into ac1 
+315:    AND  3,4,3	Op AND 
+316:     ST  3,-7(1)	Store variable c
 * EXPRESSION 
-313:     LD  3,-2(1)	Load variable x
-314:     ST  3,-8(1)	Push left side 
+317:     LD  3,-2(1)	Load variable x
+318:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-315:     LD  3,-3(1)	Load variable y
+319:     LD  3,-3(1)	Load variable y
 * TOFF inc: -8
-316:     LD  4,-8(1)	Pop left into ac1 
-317:    TGT  3,4,3	Op > 
-318:    LDC  4,1(6)	Load 1 
-319:    XOR  3,3,4	Op XOR to get logical not 
-320:     ST  3,-8(1)	Push left side 
+320:     LD  4,-8(1)	Pop left into ac1 
+321:    TGT  3,4,3	Op > 
+322:    LDC  4,1(6)	Load 1 
+323:    XOR  3,3,4	Op XOR to get logical not 
+324:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-321:     LD  3,-3(1)	Load variable y
-322:     ST  3,-9(1)	Push left side 
+325:     LD  3,-3(1)	Load variable y
+326:     ST  3,-9(1)	Push left side 
 * TOFF dec: -10
-323:     LD  3,-4(1)	Load variable z
+327:     LD  3,-4(1)	Load variable z
 * TOFF inc: -9
-324:     LD  4,-9(1)	Pop left into ac1 
-325:    TGT  3,4,3	Op > 
+328:     LD  4,-9(1)	Pop left into ac1 
+329:    TGT  3,4,3	Op > 
 * TOFF inc: -8
-326:     LD  4,-8(1)	Pop left into ac1 
-327:     OR  3,4,3	Op OR 
-328:     ST  3,-7(1)	Store variable c
+330:     LD  4,-8(1)	Pop left into ac1 
+331:     OR  3,4,3	Op OR 
+332:     ST  3,-7(1)	Store variable c
 * EXPRESSION 
-329:     LD  3,-3(1)	Load variable y
-330:     ST  3,-8(1)	Push left side 
-* TOFF dec: -9
-331:     LD  3,-2(1)	Load variable x
-* TOFF inc: -8
-332:     LD  4,-8(1)	Pop left into ac1 
-333:    TEQ  3,4,3	Op == 
+333:     LD  3,-3(1)	Load variable y
 334:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
 335:     LD  3,-2(1)	Load variable x
-336:     ST  3,-9(1)	Push left side 
-* TOFF dec: -10
-337:     LD  3,-3(1)	Load variable y
-* TOFF inc: -9
-338:     LD  4,-9(1)	Pop left into ac1 
-339:    TGT  3,4,3	Op > 
+* TOFF inc: -8
+336:     LD  4,-8(1)	Pop left into ac1 
+337:    TEQ  3,4,3	Op == 
+338:     ST  3,-8(1)	Push left side 
+* TOFF dec: -9
+339:     LD  3,-2(1)	Load variable x
 340:     ST  3,-9(1)	Push left side 
 * TOFF dec: -10
 341:     LD  3,-3(1)	Load variable y
-342:     ST  3,-10(1)	Push left side 
-* TOFF dec: -11
-343:     LD  3,-4(1)	Load variable z
-* TOFF inc: -10
-344:     LD  4,-10(1)	Pop left into ac1 
-345:    TGT  3,4,3	Op > 
 * TOFF inc: -9
-346:     LD  4,-9(1)	Pop left into ac1 
-347:    AND  3,4,3	Op AND 
-* TOFF inc: -8
-348:     LD  4,-8(1)	Pop left into ac1 
-349:     OR  3,4,3	Op OR 
-350:     ST  3,-7(1)	Store variable c
-* IF 
-351:     LD  3,-6(1)	Load variable b
-352:     ST  3,-8(1)	Push left side 
-* TOFF dec: -9
-353:     LD  3,-2(1)	Load variable x
-354:     ST  3,-9(1)	Push left side 
+342:     LD  4,-9(1)	Pop left into ac1 
+343:    TGT  3,4,3	Op > 
+344:     ST  3,-9(1)	Push left side 
 * TOFF dec: -10
-355:     LD  3,-3(1)	Load variable y
+345:     LD  3,-3(1)	Load variable y
+346:     ST  3,-10(1)	Push left side 
+* TOFF dec: -11
+347:     LD  3,-4(1)	Load variable z
+* TOFF inc: -10
+348:     LD  4,-10(1)	Pop left into ac1 
+349:    TGT  3,4,3	Op > 
 * TOFF inc: -9
-356:     LD  4,-9(1)	Pop left into ac1 
-357:    TGT  3,4,3	Op > 
+350:     LD  4,-9(1)	Pop left into ac1 
+351:    AND  3,4,3	Op AND 
+* TOFF inc: -8
+352:     LD  4,-8(1)	Pop left into ac1 
+353:     OR  3,4,3	Op OR 
+354:     ST  3,-7(1)	Store variable c
+* IF 
+355:     LD  3,-6(1)	Load variable b
+356:     ST  3,-8(1)	Push left side 
+* TOFF dec: -9
+357:     LD  3,-2(1)	Load variable x
 358:     ST  3,-9(1)	Push left side 
 * TOFF dec: -10
 359:     LD  3,-3(1)	Load variable y
-360:     ST  3,-10(1)	Push left side 
-* TOFF dec: -11
-361:     LD  3,-4(1)	Load variable z
-* TOFF inc: -10
-362:     LD  4,-10(1)	Pop left into ac1 
-363:    TGT  3,4,3	Op > 
 * TOFF inc: -9
-364:     LD  4,-9(1)	Pop left into ac1 
-365:    AND  3,4,3	Op AND 
+360:     LD  4,-9(1)	Pop left into ac1 
+361:    TGT  3,4,3	Op > 
+362:     ST  3,-9(1)	Push left side 
+* TOFF dec: -10
+363:     LD  3,-3(1)	Load variable y
+364:     ST  3,-10(1)	Push left side 
+* TOFF dec: -11
+365:     LD  3,-4(1)	Load variable z
+* TOFF inc: -10
+366:     LD  4,-10(1)	Pop left into ac1 
+367:    TGT  3,4,3	Op > 
+* TOFF inc: -9
+368:     LD  4,-9(1)	Pop left into ac1 
+369:    AND  3,4,3	Op AND 
 * TOFF inc: -8
-366:     LD  4,-8(1)	Pop left into ac1 
-367:     OR  3,4,3	Op OR 
+370:     LD  4,-8(1)	Pop left into ac1 
+371:     OR  3,4,3	Op OR 
 * THEN 
-368:    JZR  3,0(7)	Jump around the THEN if false [backpatch] 
+372:    JZR  3,0(7)	Jump around the THEN if false [backpatch] 
 * END IF 
 * TOFF set recover: -2
 * END COMPOUND 
 * Add standard closing in case there is no return statement 
-369:    LDC  2,0(6)	Set return value to 0 
-370:     LD  3,-1(1)	Load return address 
-371:     LD  1,0(1)	Adjust fp 
-372:    JMP  7,0(3)	Return 
+373:    LDC  2,0(6)	Set return value to 0 
+374:     LD  3,-1(1)	Load return address 
+375:     LD  1,0(1)	Adjust fp 
+376:    JMP  7,0(3)	Return 
 * END FUNCTION main
-  0:    JMP  7,372(7)	Jump to init [backpatch] 
+  0:    JMP  7,376(7)	Jump to init [backpatch] 
 * INIT 
-373:    LDA  1,0(0)	set first frame at end of globals 
-374:     ST  1,0(1)	store old fp (point to self) 
+377:    LDA  1,0(0)	set first frame at end of globals 
+378:     ST  1,0(1)	store old fp (point to self) 
 * INIT GLOBALS AND STATICS 
 * END INIT GLOBALS AND STATICS 
-375:    LDA  3,1(7)	Return address in ac 
-376:    JMP  7,-338(7)	Jump to main 
-377:   HALT  0,0,0	DONE! 
+379:    LDA  3,1(7)	Return address in ac 
+380:    JMP  7,-342(7)	Jump to main 
+381:   HALT  0,0,0	DONE! 
 * END INIT 

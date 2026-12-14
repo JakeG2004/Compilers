@@ -1,10 +1,10 @@
 CXX = g++
-CXXFLAGS = -I. -Ibuild -std=c++14
+CXXFLAGS = -I. -Ibuild
 
 all: c-
 build: c-
 
-c-: build/parser.tab.o build/lex.yy.o build/tokenclass.o build/error.o build/errorhandler.o build/treenode.o build/arghandler.o build/symboltable.o build/semanticanalyzer.o
+c-: build/parser.tab.o build/lex.yy.o build/tokenclass.o build/error.o build/errorhandler.o build/treenode.o build/arghandler.o build/symboltable.o build/semanticanalyzer.o build/emitter.o build/codegenerator.o
 	$(CXX) $(CXXFLAGS) $^ -o $@
 
 build/parser.tab.c build/parser.tab.h: parser.y
@@ -46,6 +46,14 @@ build/symboltable.o: symboltable.cpp symboltable.h
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 build/semanticanalyzer.o: semanticanalyzer.cpp semanticanalyzer.h
+	mkdir -p build
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+build/emitter.o: emitter.cpp emitter.h
+	mkdir -p build
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+build/codegenerator.o: codegenerator.cpp codegenerator.h
 	mkdir -p build
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 

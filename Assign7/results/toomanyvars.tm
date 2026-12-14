@@ -2,7 +2,7 @@
 * Built: Dec 13, 2026 
 * Author: Jake Gendreau 
 * File compiled:  toomanyvars.c-
-* Date compiled:  Sun Dec 13 15:38:30 2026
+* Date compiled:  Sun Dec 13 17:06:14 2026
 
 *  
 * ** ** ** ** ** ** ** ** ** ** ** ** 
@@ -114,104 +114,116 @@
  49:     ST  3,-1(1)	Store return address 
 * COMPOUND 
 * TOFF set begin temp space: -22
+* Init local symbol  i
+ 50:    LDC  3,888(6)	Load integer constant 
+ 51:     ST  3,-2(1)	Store variable i
 * Init local symbol  c
- 50:    LDC  3,8(6)	init size of array c
- 51:     ST  3,-3(1)	save size of array c
+ 52:    LDC  3,8(6)	init size of array c
+ 53:     ST  3,-3(1)	save size of array c
 * Init local array content c
  42:    LIT  "ashley"
- 52:    LDA  3,-42(0)	Load address of char array 
- 53:    LDA  4,-4(1)	address of lhs 
- 54:     LD  5,1(3)	size of rhs 
- 55:     LD  6,1(4)	size of lhs 
- 56:    ORD  5,6,6	pick smallest size 
- 57:   MOVB  4,3,5	array op = 
+ 54:    LDA  3,-42(0)	Load address of char array 
+ 55:    LDA  4,-4(1)	address of lhs 
+ 56:     LD  5,1(3)	size of rhs 
+ 57:     LD  6,1(4)	size of lhs 
+ 58:    ORD  5,6,6	pick smallest size 
+ 59:   MOVB  4,3,5	array op = 
 * Init local symbol  b
- 58:    LDC  3,9(6)	init size of array b
- 59:     ST  3,-12(1)	save size of array b
+ 60:    LDC  3,9(6)	init size of array b
+ 61:     ST  3,-12(1)	save size of array b
 * Compound Body 
 * EXPRESSION 
 * CALL eyesea
- 60:     ST  1,-22(1)	Store fp in ghost frame for eyesea
+ 62:     ST  1,-22(1)	Store fp in ghost frame for eyesea
 * TOFF dec room for fp: -23
 * TOFF dec room for return ptr: -24
 * Param 1
- 61:     LD  3,-2(1)	Load variable i
- 62:     ST  3,-24(1)	Push parameter 
+ 63:     LD  3,-2(1)	Load variable i
+ 64:     ST  3,-24(1)	Push parameter 
 * TOFF parm dec: -25
 * Param 2
- 63:    LDA  3,-4(1)	Load address of base of array c
- 64:     ST  3,-25(1)	Push parameter 
+ 65:    LDA  3,-4(1)	Load address of base of array c
+ 66:     ST  3,-25(1)	Push parameter 
 * TOFF parm dec: -26
 * Param end eyesea
- 65:    LDA  1,-22(1)	Ghost frame becomes new active frame 
- 66:    LDA  3,1(7)	Return address in ac 
- 67:    JMP  7,-29(7)	CALL eyesea
- 68:    LDA  3,0(2)	Save the result in ac 
+ 67:    LDA  1,-22(1)	Ghost frame becomes new active frame 
+ 68:    LDA  3,1(7)	Return address in ac 
+ 69:    JMP  7,-31(7)	CALL eyesea
+ 70:    LDA  3,0(2)	Save the result in ac 
 * Call end eyesea
 * TOFF set before ghost frame: -22
 * EXPRESSION 
 * CALL looey
- 69:     ST  1,-22(1)	Store fp in ghost frame for looey
+ 71:     ST  1,-22(1)	Store fp in ghost frame for looey
 * TOFF dec room for fp: -23
 * TOFF dec room for return ptr: -24
 * Param end looey
- 70:    LDA  1,-22(1)	Ghost frame becomes new active frame 
- 71:    LDA  3,1(7)	Return address in ac 
- 72:    JMP  7,-29(7)	CALL looey
- 73:    LDA  3,0(2)	Save the result in ac 
+ 72:    LDA  1,-22(1)	Ghost frame becomes new active frame 
+ 73:    LDA  3,1(7)	Return address in ac 
+ 74:    JMP  7,-31(7)	CALL looey
+ 75:    LDA  3,0(2)	Save the result in ac 
 * Call end looey
 * TOFF set before ghost frame: -22
 * TOFF set recover: -2
 * END COMPOUND 
 * Add standard closing in case there is no return statement 
- 74:    LDC  2,0(6)	Set return value to 0 
- 75:     LD  3,-1(1)	Load return address 
- 76:     LD  1,0(1)	Adjust fp 
- 77:    JMP  7,0(3)	Return 
+ 76:    LDC  2,0(6)	Set return value to 0 
+ 77:     LD  3,-1(1)	Load return address 
+ 78:     LD  1,0(1)	Adjust fp 
+ 79:    JMP  7,0(3)	Return 
 * END FUNCTION main
-  0:    JMP  7,77(7)	Jump to init [backpatch] 
+  0:    JMP  7,79(7)	Jump to init [backpatch] 
 * INIT 
- 78:    LDA  1,-52(0)	set first frame at end of globals 
- 79:     ST  1,0(1)	store old fp (point to self) 
+ 80:    LDA  1,-52(0)	set first frame at end of globals 
+ 81:     ST  1,0(1)	store old fp (point to self) 
 * INIT GLOBALS AND STATICS 
 * Init global array symbol  b
- 80:    LDC  3,3(6)	load size of array b
- 81:     ST  3,-48(0)	save size of array b
+ 82:    LDC  3,3(6)	load size of array b
+ 83:     ST  3,-48(0)	save size of array b
 * Init global array symbol  c
- 82:    LDC  3,10(6)	load size of array c
- 83:     ST  3,-7(0)	save size of array c
+ 84:    LDC  3,10(6)	load size of array c
+ 85:     ST  3,-7(0)	save size of array c
 * Init global array content c
   2:    LIT  "tracy"
- 84:    LDA  3,-2(0)	Load address of char array 
- 85:    LDA  4,-8(0)	address of lhs 
- 86:     LD  5,1(3)	size of rhs 
- 87:     LD  6,1(4)	size of lhs 
- 88:    ORD  5,6,6	pick smallest size 
- 89:   MOVB  4,3,5	array op = 
+ 86:    LDA  3,-2(0)	Load address of char array 
+ 87:    LDA  4,-8(0)	address of lhs 
+ 88:     LD  5,1(3)	size of rhs 
+ 89:     LD  6,1(4)	size of lhs 
+ 90:    ORD  5,6,6	pick smallest size 
+ 91:   MOVB  4,3,5	array op = 
 * Init global array symbol  c-eyesea
- 90:    LDC  3,4(6)	load size of array c
- 91:     ST  3,-23(0)	save size of array c
+ 92:    LDC  3,4(6)	load size of array c
+ 93:     ST  3,-23(0)	save size of array c
 * Init global array content c
  20:    LIT  "ava"
- 92:    LDA  3,-20(0)	Load address of char array 
- 93:    LDA  4,-24(0)	address of lhs 
- 94:     LD  5,1(3)	size of rhs 
- 95:     LD  6,1(4)	size of lhs 
- 96:    ORD  5,6,6	pick smallest size 
- 97:   MOVB  4,3,5	array op = 
+ 94:    LDA  3,-20(0)	Load address of char array 
+ 95:    LDA  4,-24(0)	address of lhs 
+ 96:     LD  5,1(3)	size of rhs 
+ 97:     LD  6,1(4)	size of lhs 
+ 98:    ORD  5,6,6	pick smallest size 
+ 99:   MOVB  4,3,5	array op = 
 * Init global array symbol  c-looey
- 98:    LDC  3,5(6)	load size of array c
- 99:     ST  3,-35(0)	save size of array c
+100:    LDC  3,5(6)	load size of array c
+101:     ST  3,-35(0)	save size of array c
 * Init global array content c
  30:    LIT  "aslan"
-100:    LDA  3,-30(0)	Load address of char array 
-101:    LDA  4,-36(0)	address of lhs 
-102:     LD  5,1(3)	size of rhs 
-103:     LD  6,1(4)	size of lhs 
-104:    ORD  5,6,6	pick smallest size 
-105:   MOVB  4,3,5	array op = 
+102:    LDA  3,-30(0)	Load address of char array 
+103:    LDA  4,-36(0)	address of lhs 
+104:     LD  5,1(3)	size of rhs 
+105:     LD  6,1(4)	size of lhs 
+106:    ORD  5,6,6	pick smallest size 
+107:   MOVB  4,3,5	array op = 
+* Init global symbol  i
+108:    LDC  3,666(6)	Load integer constant 
+109:     ST  3,0(0)	Store variable i
+* Init global symbol  i
+110:    LDC  3,777(6)	Load integer constant 
+111:     ST  3,-18(0)	Store variable i
+* Init global symbol  i
+112:    LDC  3,999(6)	Load integer constant 
+113:     ST  3,-28(0)	Store variable i
 * END INIT GLOBALS AND STATICS 
-106:    LDA  3,1(7)	Return address in ac 
-107:    JMP  7,-59(7)	Jump to main 
-108:   HALT  0,0,0	DONE! 
+114:    LDA  3,1(7)	Return address in ac 
+115:    JMP  7,-67(7)	Jump to main 
+116:   HALT  0,0,0	DONE! 
 * END INIT 

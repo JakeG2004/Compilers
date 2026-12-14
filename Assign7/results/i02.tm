@@ -2,7 +2,7 @@
 * Built: Dec 13, 2026 
 * Author: Jake Gendreau 
 * File compiled:  i02.c-
-* Date compiled:  Sun Dec 13 15:38:29 2026
+* Date compiled:  Sun Dec 13 17:06:12 2026
 
 *  
 * ** ** ** ** ** ** ** ** ** ** ** ** 
@@ -112,8 +112,11 @@
  51:    LDA  1,-1(0)	set first frame at end of globals 
  52:     ST  1,0(1)	store old fp (point to self) 
 * INIT GLOBALS AND STATICS 
+* Init global symbol  gb
+ 53:    LDC  3,1(6)	Load Boolean constant 
+ 54:     ST  3,0(0)	Store variable gb
 * END INIT GLOBALS AND STATICS 
- 53:    LDA  3,1(7)	Return address in ac 
- 54:    JMP  7,-16(7)	Jump to main 
- 55:   HALT  0,0,0	DONE! 
+ 55:    LDA  3,1(7)	Return address in ac 
+ 56:    JMP  7,-18(7)	Jump to main 
+ 57:   HALT  0,0,0	DONE! 
 * END INIT 

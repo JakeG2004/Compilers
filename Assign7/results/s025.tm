@@ -2,7 +2,7 @@
 * Built: Dec 13, 2026 
 * Author: Jake Gendreau 
 * File compiled:  s025.c-
-* Date compiled:  Sun Dec 13 15:38:29 2026
+* Date compiled:  Sun Dec 13 17:06:13 2026
 
 *  
 * ** ** ** ** ** ** ** ** ** ** ** ** 
@@ -247,11 +247,14 @@
 111:    LDA  1,-105(0)	set first frame at end of globals 
 112:     ST  1,0(1)	store old fp (point to self) 
 * INIT GLOBALS AND STATICS 
+* Init global symbol  runningSum
+113:    LDC  3,0(6)	Load integer constant 
+114:     ST  3,-104(0)	Store variable runningSum
 * Init global array symbol  x
-113:    LDC  3,100(6)	load size of array x
-114:     ST  3,-2(0)	save size of array x
+115:    LDC  3,100(6)	load size of array x
+116:     ST  3,-2(0)	save size of array x
 * END INIT GLOBALS AND STATICS 
-115:    LDA  3,1(7)	Return address in ac 
-116:    JMP  7,-54(7)	Jump to main 
-117:   HALT  0,0,0	DONE! 
+117:    LDA  3,1(7)	Return address in ac 
+118:    JMP  7,-56(7)	Jump to main 
+119:   HALT  0,0,0	DONE! 
 * END INIT 

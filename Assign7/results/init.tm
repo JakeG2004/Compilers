@@ -2,7 +2,7 @@
 * Built: Dec 13, 2026 
 * Author: Jake Gendreau 
 * File compiled:  init.c-
-* Date compiled:  Sun Dec 13 15:38:29 2026
+* Date compiled:  Sun Dec 13 17:06:12 2026
 
 *  
 * ** ** ** ** ** ** ** ** ** ** ** ** 
@@ -77,87 +77,105 @@
  39:     ST  3,-1(1)	Store return address 
 * COMPOUND 
 * TOFF set begin temp space: -9
+* Init local symbol  y
+ 40:    LDC  3,222(6)	Load integer constant 
+ 41:     ST  3,-2(1)	Store variable y
 * Init local symbol  lstr
- 40:    LDC  3,5(6)	init size of array lstr
- 41:     ST  3,-3(1)	save size of array lstr
+ 42:    LDC  3,5(6)	init size of array lstr
+ 43:     ST  3,-3(1)	save size of array lstr
 * Init local array content lstr
  17:    LIT  "glade"
- 42:    LDA  3,-17(0)	Load address of char array 
- 43:    LDA  4,-4(1)	address of lhs 
- 44:     LD  5,1(3)	size of rhs 
- 45:     LD  6,1(4)	size of lhs 
- 46:    ORD  5,6,6	pick smallest size 
- 47:   MOVB  4,3,5	array op = 
+ 44:    LDA  3,-17(0)	Load address of char array 
+ 45:    LDA  4,-4(1)	address of lhs 
+ 46:     LD  5,1(3)	size of rhs 
+ 47:     LD  6,1(4)	size of lhs 
+ 48:    ORD  5,6,6	pick smallest size 
+ 49:   MOVB  4,3,5	array op = 
 * Compound Body 
 * EXPRESSION 
- 48:     LD  3,0(0)	Load variable x
+ 50:     LD  3,0(0)	Load variable x
 * EXPRESSION 
- 49:    LDA  3,-8(0)	Load address of base of array gstr
+ 51:    LDA  3,-8(0)	Load address of base of array gstr
 * EXPRESSION 
- 50:     LD  3,-2(1)	Load variable y
+ 52:     LD  3,-2(1)	Load variable y
 * EXPRESSION 
- 51:     LD  3,-13(0)	Load variable z
+ 53:     LD  3,-13(0)	Load variable z
 * EXPRESSION 
- 52:     LD  3,-14(0)	Load variable b
+ 54:     LD  3,-14(0)	Load variable b
 * EXPRESSION 
- 53:     LD  3,-15(0)	Load variable c
+ 55:     LD  3,-15(0)	Load variable c
 * EXPRESSION 
- 54:    LDA  3,-4(1)	Load address of base of array lstr
+ 56:    LDA  3,-4(1)	Load address of base of array lstr
 * EXPRESSION 
- 55:    LDA  3,-29(0)	Load address of base of array sstr
+ 57:    LDA  3,-29(0)	Load address of base of array sstr
 * TOFF set recover: -2
 * END COMPOUND 
 * Add standard closing in case there is no return statement 
- 56:    LDC  2,0(6)	Set return value to 0 
- 57:     LD  3,-1(1)	Load return address 
- 58:     LD  1,0(1)	Adjust fp 
- 59:    JMP  7,0(3)	Return 
+ 58:    LDC  2,0(6)	Set return value to 0 
+ 59:     LD  3,-1(1)	Load return address 
+ 60:     LD  1,0(1)	Adjust fp 
+ 61:    JMP  7,0(3)	Return 
 * END FUNCTION main
 *  
 * ** ** ** ** ** ** ** ** ** ** ** ** 
 * FUNCTION dog
 * TOFF set beginning of frame: -2
- 60:     ST  3,-1(1)	Store return address 
+ 62:     ST  3,-1(1)	Store return address 
 * COMPOUND 
 * TOFF set begin temp space: -2
 * Compound Body 
 * TOFF set recover: -2
 * END COMPOUND 
 * Add standard closing in case there is no return statement 
- 61:    LDC  2,0(6)	Set return value to 0 
- 62:     LD  3,-1(1)	Load return address 
- 63:     LD  1,0(1)	Adjust fp 
- 64:    JMP  7,0(3)	Return 
+ 63:    LDC  2,0(6)	Set return value to 0 
+ 64:     LD  3,-1(1)	Load return address 
+ 65:     LD  1,0(1)	Adjust fp 
+ 66:    JMP  7,0(3)	Return 
 * END FUNCTION dog
-  0:    JMP  7,64(7)	Jump to init [backpatch] 
+  0:    JMP  7,66(7)	Jump to init [backpatch] 
 * INIT 
- 65:    LDA  1,-35(0)	set first frame at end of globals 
- 66:     ST  1,0(1)	store old fp (point to self) 
+ 67:    LDA  1,-35(0)	set first frame at end of globals 
+ 68:     ST  1,0(1)	store old fp (point to self) 
 * INIT GLOBALS AND STATICS 
+* Init global symbol  b
+ 69:    LDC  3,1(6)	Load Boolean constant 
+ 70:     ST  3,-14(0)	Store variable b
+* Init global symbol  c
+ 71:    LDC  3,90(6)	Load char constant 
+ 72:     ST  3,-15(0)	Store variable c
 * Init global array symbol  gstr
- 67:    LDC  3,5(6)	load size of array gstr
- 68:     ST  3,-7(0)	save size of array gstr
+ 73:    LDC  3,5(6)	load size of array gstr
+ 74:     ST  3,-7(0)	save size of array gstr
 * Init global array content gstr
   2:    LIT  "yeast"
- 69:    LDA  3,-2(0)	Load address of char array 
- 70:    LDA  4,-8(0)	address of lhs 
- 71:     LD  5,1(3)	size of rhs 
- 72:     LD  6,1(4)	size of lhs 
- 73:    ORD  5,6,6	pick smallest size 
- 74:   MOVB  4,3,5	array op = 
+ 75:    LDA  3,-2(0)	Load address of char array 
+ 76:    LDA  4,-8(0)	address of lhs 
+ 77:     LD  5,1(3)	size of rhs 
+ 78:     LD  6,1(4)	size of lhs 
+ 79:    ORD  5,6,6	pick smallest size 
+ 80:   MOVB  4,3,5	array op = 
 * Init global array symbol  sstr-main
- 75:    LDC  3,5(6)	load size of array sstr
- 76:     ST  3,-28(0)	save size of array sstr
+ 81:    LDC  3,5(6)	load size of array sstr
+ 82:     ST  3,-28(0)	save size of array sstr
 * Init global array content sstr
  23:    LIT  "aloha"
- 77:    LDA  3,-23(0)	Load address of char array 
- 78:    LDA  4,-29(0)	address of lhs 
- 79:     LD  5,1(3)	size of rhs 
- 80:     LD  6,1(4)	size of lhs 
- 81:    ORD  5,6,6	pick smallest size 
- 82:   MOVB  4,3,5	array op = 
+ 83:    LDA  3,-23(0)	Load address of char array 
+ 84:    LDA  4,-29(0)	address of lhs 
+ 85:     LD  5,1(3)	size of rhs 
+ 86:     LD  6,1(4)	size of lhs 
+ 87:    ORD  5,6,6	pick smallest size 
+ 88:   MOVB  4,3,5	array op = 
+* Init global symbol  x
+ 89:    LDC  3,111(6)	Load integer constant 
+ 90:     ST  3,0(0)	Store variable x
+* Init global symbol  y
+ 91:    LDC  3,777(6)	Load integer constant 
+ 92:     ST  3,-34(0)	Store variable y
+* Init global symbol  z
+ 93:    LDC  3,333(6)	Load integer constant 
+ 94:     ST  3,-13(0)	Store variable z
 * END INIT GLOBALS AND STATICS 
- 83:    LDA  3,1(7)	Return address in ac 
- 84:    JMP  7,-46(7)	Jump to main 
- 85:   HALT  0,0,0	DONE! 
+ 95:    LDA  3,1(7)	Return address in ac 
+ 96:    JMP  7,-58(7)	Jump to main 
+ 97:   HALT  0,0,0	DONE! 
 * END INIT 

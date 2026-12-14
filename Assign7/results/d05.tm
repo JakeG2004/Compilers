@@ -2,7 +2,7 @@
 * Built: Dec 13, 2026 
 * Author: Jake Gendreau 
 * File compiled:  d05.c-
-* Date compiled:  Sun Dec 13 15:38:27 2026
+* Date compiled:  Sun Dec 13 17:06:09 2026
 
 *  
 * ** ** ** ** ** ** ** ** ** ** ** ** 
@@ -117,765 +117,783 @@
  61:     LD  3,-2(1)	Load variable a
 * TOFF inc: -9
  62:     LD  4,-9(1)	Pop left into ac1 
+ 63:    TGE  3,4,3	Op >= 
 * TOFF inc: -8
- 63:     LD  4,-8(1)	Pop left into ac1 
- 64:    AND  3,4,3	Op AND 
+ 64:     LD  4,-8(1)	Pop left into ac1 
+ 65:    AND  3,4,3	Op AND 
 * TOFF inc: -7
- 65:     LD  4,-7(1)	Pop left into ac1 
- 66:     OR  3,4,3	Op OR 
- 67:     ST  3,-7(1)	Push parameter 
+ 66:     LD  4,-7(1)	Pop left into ac1 
+ 67:     OR  3,4,3	Op OR 
+ 68:     ST  3,-7(1)	Push parameter 
 * TOFF parm dec: -8
 * Param end outputb
- 68:    LDA  1,-5(1)	Ghost frame becomes new active frame 
- 69:    LDA  3,1(7)	Return address in ac 
- 70:    JMP  7,-54(7)	CALL outputb
- 71:    LDA  3,0(2)	Save the result in ac 
+ 69:    LDA  1,-5(1)	Ghost frame becomes new active frame 
+ 70:    LDA  3,1(7)	Return address in ac 
+ 71:    JMP  7,-55(7)	CALL outputb
+ 72:    LDA  3,0(2)	Save the result in ac 
 * Call end outputb
 * TOFF set before ghost frame: -5
 * EXPRESSION 
 * CALL outputb
- 72:     ST  1,-5(1)	Store fp in ghost frame for outputb
+ 73:     ST  1,-5(1)	Store fp in ghost frame for outputb
 * TOFF dec room for fp: -6
 * TOFF dec room for return ptr: -7
 * Param 1
- 73:     LD  3,-2(1)	Load variable a
- 74:     ST  3,-7(1)	Push left side 
+ 74:     LD  3,-2(1)	Load variable a
+ 75:     ST  3,-7(1)	Push left side 
 * TOFF dec: -8
- 75:     LD  3,-3(1)	Load variable b
+ 76:     LD  3,-3(1)	Load variable b
 * TOFF inc: -7
- 76:     LD  4,-7(1)	Pop left into ac1 
- 77:    TGT  3,4,3	Op > 
- 78:     ST  3,-7(1)	Push left side 
+ 77:     LD  4,-7(1)	Pop left into ac1 
+ 78:    TGT  3,4,3	Op > 
+ 79:     ST  3,-7(1)	Push left side 
 * TOFF dec: -8
- 79:     LD  3,-3(1)	Load variable b
- 80:     ST  3,-8(1)	Push left side 
+ 80:     LD  3,-3(1)	Load variable b
+ 81:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
- 81:     LD  3,-4(1)	Load variable c
+ 82:     LD  3,-4(1)	Load variable c
 * TOFF inc: -8
- 82:     LD  4,-8(1)	Pop left into ac1 
- 83:    TLE  3,4,3	Op <= 
+ 83:     LD  4,-8(1)	Pop left into ac1 
+ 84:    TLE  3,4,3	Op <= 
 * TOFF inc: -7
- 84:     LD  4,-7(1)	Pop left into ac1 
- 85:    AND  3,4,3	Op AND 
- 86:     ST  3,-7(1)	Push left side 
+ 85:     LD  4,-7(1)	Pop left into ac1 
+ 86:    AND  3,4,3	Op AND 
+ 87:     ST  3,-7(1)	Push left side 
 * TOFF dec: -8
- 87:     LD  3,-4(1)	Load variable c
- 88:     ST  3,-8(1)	Push left side 
+ 88:     LD  3,-4(1)	Load variable c
+ 89:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
- 89:     LD  3,-2(1)	Load variable a
+ 90:     LD  3,-2(1)	Load variable a
 * TOFF inc: -8
- 90:     LD  4,-8(1)	Pop left into ac1 
+ 91:     LD  4,-8(1)	Pop left into ac1 
+ 92:    TGE  3,4,3	Op >= 
 * TOFF inc: -7
- 91:     LD  4,-7(1)	Pop left into ac1 
- 92:     OR  3,4,3	Op OR 
- 93:     ST  3,-7(1)	Push parameter 
+ 93:     LD  4,-7(1)	Pop left into ac1 
+ 94:     OR  3,4,3	Op OR 
+ 95:     ST  3,-7(1)	Push parameter 
 * TOFF parm dec: -8
 * Param end outputb
- 94:    LDA  1,-5(1)	Ghost frame becomes new active frame 
- 95:    LDA  3,1(7)	Return address in ac 
- 96:    JMP  7,-80(7)	CALL outputb
- 97:    LDA  3,0(2)	Save the result in ac 
+ 96:    LDA  1,-5(1)	Ghost frame becomes new active frame 
+ 97:    LDA  3,1(7)	Return address in ac 
+ 98:    JMP  7,-82(7)	CALL outputb
+ 99:    LDA  3,0(2)	Save the result in ac 
 * Call end outputb
 * TOFF set before ghost frame: -5
 * EXPRESSION 
 * CALL outputb
- 98:     ST  1,-5(1)	Store fp in ghost frame for outputb
+100:     ST  1,-5(1)	Store fp in ghost frame for outputb
 * TOFF dec room for fp: -6
 * TOFF dec room for return ptr: -7
 * Param 1
- 99:     LD  3,-2(1)	Load variable a
-100:     ST  3,-7(1)	Push left side 
+101:     LD  3,-2(1)	Load variable a
+102:     ST  3,-7(1)	Push left side 
 * TOFF dec: -8
-101:     LD  3,-3(1)	Load variable b
+103:     LD  3,-3(1)	Load variable b
 * TOFF inc: -7
-102:     LD  4,-7(1)	Pop left into ac1 
-103:    TGT  3,4,3	Op > 
-104:     ST  3,-7(1)	Push left side 
+104:     LD  4,-7(1)	Pop left into ac1 
+105:    TGT  3,4,3	Op > 
+106:     ST  3,-7(1)	Push left side 
 * TOFF dec: -8
-105:     LD  3,-3(1)	Load variable b
-106:     ST  3,-8(1)	Push left side 
+107:     LD  3,-3(1)	Load variable b
+108:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-107:     LD  3,-4(1)	Load variable c
+109:     LD  3,-4(1)	Load variable c
 * TOFF inc: -8
-108:     LD  4,-8(1)	Pop left into ac1 
-109:    TLE  3,4,3	Op <= 
+110:     LD  4,-8(1)	Pop left into ac1 
+111:    TLE  3,4,3	Op <= 
 * TOFF inc: -7
-110:     LD  4,-7(1)	Pop left into ac1 
-111:    AND  3,4,3	Op AND 
-112:     ST  3,-7(1)	Push left side 
+112:     LD  4,-7(1)	Pop left into ac1 
+113:    AND  3,4,3	Op AND 
+114:     ST  3,-7(1)	Push left side 
 * TOFF dec: -8
-113:     LD  3,-4(1)	Load variable c
-114:     ST  3,-8(1)	Push left side 
+115:     LD  3,-4(1)	Load variable c
+116:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-115:     LD  3,-2(1)	Load variable a
+117:     LD  3,-2(1)	Load variable a
 * TOFF inc: -8
-116:     LD  4,-8(1)	Pop left into ac1 
-117:     ST  3,-8(1)	Push left side 
+118:     LD  4,-8(1)	Pop left into ac1 
+119:    TGE  3,4,3	Op >= 
+120:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-118:     LD  3,-4(1)	Load variable c
-119:     ST  3,-9(1)	Push left side 
+121:     LD  3,-4(1)	Load variable c
+122:     ST  3,-9(1)	Push left side 
 * TOFF dec: -10
-120:     LD  3,-2(1)	Load variable a
+123:     LD  3,-2(1)	Load variable a
 * TOFF inc: -9
-121:     LD  4,-9(1)	Pop left into ac1 
+124:     LD  4,-9(1)	Pop left into ac1 
+125:    TGE  3,4,3	Op >= 
 * TOFF inc: -8
-122:     LD  4,-8(1)	Pop left into ac1 
-123:    AND  3,4,3	Op AND 
+126:     LD  4,-8(1)	Pop left into ac1 
+127:    AND  3,4,3	Op AND 
 * TOFF inc: -7
-124:     LD  4,-7(1)	Pop left into ac1 
-125:     OR  3,4,3	Op OR 
-126:     ST  3,-7(1)	Push parameter 
+128:     LD  4,-7(1)	Pop left into ac1 
+129:     OR  3,4,3	Op OR 
+130:     ST  3,-7(1)	Push parameter 
 * TOFF parm dec: -8
 * Param end outputb
-127:    LDA  1,-5(1)	Ghost frame becomes new active frame 
-128:    LDA  3,1(7)	Return address in ac 
-129:    JMP  7,-113(7)	CALL outputb
-130:    LDA  3,0(2)	Save the result in ac 
+131:    LDA  1,-5(1)	Ghost frame becomes new active frame 
+132:    LDA  3,1(7)	Return address in ac 
+133:    JMP  7,-117(7)	CALL outputb
+134:    LDA  3,0(2)	Save the result in ac 
 * Call end outputb
 * TOFF set before ghost frame: -5
 * EXPRESSION 
 * CALL outputb
-131:     ST  1,-5(1)	Store fp in ghost frame for outputb
+135:     ST  1,-5(1)	Store fp in ghost frame for outputb
 * TOFF dec room for fp: -6
 * TOFF dec room for return ptr: -7
 * Param 1
-132:     LD  3,-2(1)	Load variable a
-133:     ST  3,-7(1)	Push left side 
+136:     LD  3,-2(1)	Load variable a
+137:     ST  3,-7(1)	Push left side 
 * TOFF dec: -8
-134:     LD  3,-3(1)	Load variable b
+138:     LD  3,-3(1)	Load variable b
 * TOFF inc: -7
-135:     LD  4,-7(1)	Pop left into ac1 
-136:    TGT  3,4,3	Op > 
-137:    LDC  4,1(6)	Load 1 
-138:    XOR  3,3,4	Op XOR to get logical not 
-139:     ST  3,-7(1)	Push left side 
+139:     LD  4,-7(1)	Pop left into ac1 
+140:    TGT  3,4,3	Op > 
+141:    LDC  4,1(6)	Load 1 
+142:    XOR  3,3,4	Op XOR to get logical not 
+143:     ST  3,-7(1)	Push left side 
 * TOFF dec: -8
-140:     LD  3,-3(1)	Load variable b
-141:     ST  3,-8(1)	Push left side 
-* TOFF dec: -9
-142:     LD  3,-4(1)	Load variable c
-* TOFF inc: -8
-143:     LD  4,-8(1)	Pop left into ac1 
-144:    TLE  3,4,3	Op <= 
+144:     LD  3,-3(1)	Load variable b
 145:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
 146:     LD  3,-4(1)	Load variable c
-147:     ST  3,-9(1)	Push left side 
-* TOFF dec: -10
-148:     LD  3,-2(1)	Load variable a
-* TOFF inc: -9
-149:     LD  4,-9(1)	Pop left into ac1 
 * TOFF inc: -8
-150:     LD  4,-8(1)	Pop left into ac1 
-151:    AND  3,4,3	Op AND 
+147:     LD  4,-8(1)	Pop left into ac1 
+148:    TLE  3,4,3	Op <= 
+149:     ST  3,-8(1)	Push left side 
+* TOFF dec: -9
+150:     LD  3,-4(1)	Load variable c
+151:     ST  3,-9(1)	Push left side 
+* TOFF dec: -10
+152:     LD  3,-2(1)	Load variable a
+* TOFF inc: -9
+153:     LD  4,-9(1)	Pop left into ac1 
+154:    TGE  3,4,3	Op >= 
+* TOFF inc: -8
+155:     LD  4,-8(1)	Pop left into ac1 
+156:    AND  3,4,3	Op AND 
 * TOFF inc: -7
-152:     LD  4,-7(1)	Pop left into ac1 
-153:     OR  3,4,3	Op OR 
-154:     ST  3,-7(1)	Push parameter 
+157:     LD  4,-7(1)	Pop left into ac1 
+158:     OR  3,4,3	Op OR 
+159:     ST  3,-7(1)	Push parameter 
 * TOFF parm dec: -8
 * Param end outputb
-155:    LDA  1,-5(1)	Ghost frame becomes new active frame 
-156:    LDA  3,1(7)	Return address in ac 
-157:    JMP  7,-141(7)	CALL outputb
-158:    LDA  3,0(2)	Save the result in ac 
+160:    LDA  1,-5(1)	Ghost frame becomes new active frame 
+161:    LDA  3,1(7)	Return address in ac 
+162:    JMP  7,-146(7)	CALL outputb
+163:    LDA  3,0(2)	Save the result in ac 
 * Call end outputb
 * TOFF set before ghost frame: -5
 * EXPRESSION 
 * CALL outputb
-159:     ST  1,-5(1)	Store fp in ghost frame for outputb
+164:     ST  1,-5(1)	Store fp in ghost frame for outputb
 * TOFF dec room for fp: -6
 * TOFF dec room for return ptr: -7
 * Param 1
-160:     LD  3,-2(1)	Load variable a
-161:     ST  3,-7(1)	Push left side 
+165:     LD  3,-2(1)	Load variable a
+166:     ST  3,-7(1)	Push left side 
 * TOFF dec: -8
-162:     LD  3,-3(1)	Load variable b
+167:     LD  3,-3(1)	Load variable b
 * TOFF inc: -7
-163:     LD  4,-7(1)	Pop left into ac1 
-164:    TGT  3,4,3	Op > 
-165:    LDC  4,1(6)	Load 1 
-166:    XOR  3,3,4	Op XOR to get logical not 
-167:     ST  3,-7(1)	Push left side 
+168:     LD  4,-7(1)	Pop left into ac1 
+169:    TGT  3,4,3	Op > 
+170:    LDC  4,1(6)	Load 1 
+171:    XOR  3,3,4	Op XOR to get logical not 
+172:     ST  3,-7(1)	Push left side 
 * TOFF dec: -8
-168:     LD  3,-3(1)	Load variable b
-169:     ST  3,-8(1)	Push left side 
+173:     LD  3,-3(1)	Load variable b
+174:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-170:     LD  3,-4(1)	Load variable c
+175:     LD  3,-4(1)	Load variable c
 * TOFF inc: -8
-171:     LD  4,-8(1)	Pop left into ac1 
-172:    TLE  3,4,3	Op <= 
+176:     LD  4,-8(1)	Pop left into ac1 
+177:    TLE  3,4,3	Op <= 
 * TOFF inc: -7
-173:     LD  4,-7(1)	Pop left into ac1 
-174:    AND  3,4,3	Op AND 
-175:     ST  3,-7(1)	Push left side 
+178:     LD  4,-7(1)	Pop left into ac1 
+179:    AND  3,4,3	Op AND 
+180:     ST  3,-7(1)	Push left side 
 * TOFF dec: -8
-176:     LD  3,-4(1)	Load variable c
-177:     ST  3,-8(1)	Push left side 
+181:     LD  3,-4(1)	Load variable c
+182:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-178:     LD  3,-2(1)	Load variable a
+183:     LD  3,-2(1)	Load variable a
 * TOFF inc: -8
-179:     LD  4,-8(1)	Pop left into ac1 
+184:     LD  4,-8(1)	Pop left into ac1 
+185:    TGE  3,4,3	Op >= 
 * TOFF inc: -7
-180:     LD  4,-7(1)	Pop left into ac1 
-181:     OR  3,4,3	Op OR 
-182:     ST  3,-7(1)	Push parameter 
+186:     LD  4,-7(1)	Pop left into ac1 
+187:     OR  3,4,3	Op OR 
+188:     ST  3,-7(1)	Push parameter 
 * TOFF parm dec: -8
 * Param end outputb
-183:    LDA  1,-5(1)	Ghost frame becomes new active frame 
-184:    LDA  3,1(7)	Return address in ac 
-185:    JMP  7,-169(7)	CALL outputb
-186:    LDA  3,0(2)	Save the result in ac 
+189:    LDA  1,-5(1)	Ghost frame becomes new active frame 
+190:    LDA  3,1(7)	Return address in ac 
+191:    JMP  7,-175(7)	CALL outputb
+192:    LDA  3,0(2)	Save the result in ac 
 * Call end outputb
 * TOFF set before ghost frame: -5
 * EXPRESSION 
 * CALL outnl
-187:     ST  1,-5(1)	Store fp in ghost frame for outnl
+193:     ST  1,-5(1)	Store fp in ghost frame for outnl
 * TOFF dec room for fp: -6
 * TOFF dec room for return ptr: -7
 * Param end outnl
-188:    LDA  1,-5(1)	Ghost frame becomes new active frame 
-189:    LDA  3,1(7)	Return address in ac 
-190:    JMP  7,-157(7)	CALL outnl
-191:    LDA  3,0(2)	Save the result in ac 
+194:    LDA  1,-5(1)	Ghost frame becomes new active frame 
+195:    LDA  3,1(7)	Return address in ac 
+196:    JMP  7,-163(7)	CALL outnl
+197:    LDA  3,0(2)	Save the result in ac 
 * Call end outnl
 * TOFF set before ghost frame: -5
 * EXPRESSION 
-192:    LDC  3,213(6)	Load integer constant 
-193:     ST  3,-3(1)	Store variable b
+198:    LDC  3,213(6)	Load integer constant 
+199:     ST  3,-3(1)	Store variable b
 * EXPRESSION 
-194:    LDC  3,11(6)	Load integer constant 
-195:     ST  3,-4(1)	Store variable c
+200:    LDC  3,11(6)	Load integer constant 
+201:     ST  3,-4(1)	Store variable c
 * EXPRESSION 
-196:    LDC  3,4133(6)	Load integer constant 
-197:     ST  3,-2(1)	Store variable a
+202:    LDC  3,4133(6)	Load integer constant 
+203:     ST  3,-2(1)	Store variable a
 * EXPRESSION 
 * CALL outputb
-198:     ST  1,-5(1)	Store fp in ghost frame for outputb
+204:     ST  1,-5(1)	Store fp in ghost frame for outputb
 * TOFF dec room for fp: -6
 * TOFF dec room for return ptr: -7
 * Param 1
-199:     LD  3,-2(1)	Load variable a
-200:     ST  3,-7(1)	Push left side 
+205:     LD  3,-2(1)	Load variable a
+206:     ST  3,-7(1)	Push left side 
 * TOFF dec: -8
-201:     LD  3,-3(1)	Load variable b
+207:     LD  3,-3(1)	Load variable b
 * TOFF inc: -7
-202:     LD  4,-7(1)	Pop left into ac1 
-203:    TGT  3,4,3	Op > 
-204:     ST  3,-7(1)	Push left side 
+208:     LD  4,-7(1)	Pop left into ac1 
+209:    TGT  3,4,3	Op > 
+210:     ST  3,-7(1)	Push left side 
 * TOFF dec: -8
-205:     LD  3,-3(1)	Load variable b
-206:     ST  3,-8(1)	Push left side 
+211:     LD  3,-3(1)	Load variable b
+212:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-207:     LD  3,-4(1)	Load variable c
+213:     LD  3,-4(1)	Load variable c
 * TOFF inc: -8
-208:     LD  4,-8(1)	Pop left into ac1 
-209:    TLE  3,4,3	Op <= 
-210:     ST  3,-8(1)	Push left side 
+214:     LD  4,-8(1)	Pop left into ac1 
+215:    TLE  3,4,3	Op <= 
+216:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-211:     LD  3,-4(1)	Load variable c
-212:     ST  3,-9(1)	Push left side 
+217:     LD  3,-4(1)	Load variable c
+218:     ST  3,-9(1)	Push left side 
 * TOFF dec: -10
-213:     LD  3,-2(1)	Load variable a
+219:     LD  3,-2(1)	Load variable a
 * TOFF inc: -9
-214:     LD  4,-9(1)	Pop left into ac1 
+220:     LD  4,-9(1)	Pop left into ac1 
+221:    TGE  3,4,3	Op >= 
 * TOFF inc: -8
-215:     LD  4,-8(1)	Pop left into ac1 
-216:    AND  3,4,3	Op AND 
+222:     LD  4,-8(1)	Pop left into ac1 
+223:    AND  3,4,3	Op AND 
 * TOFF inc: -7
-217:     LD  4,-7(1)	Pop left into ac1 
-218:     OR  3,4,3	Op OR 
-219:     ST  3,-7(1)	Push parameter 
+224:     LD  4,-7(1)	Pop left into ac1 
+225:     OR  3,4,3	Op OR 
+226:     ST  3,-7(1)	Push parameter 
 * TOFF parm dec: -8
 * Param end outputb
-220:    LDA  1,-5(1)	Ghost frame becomes new active frame 
-221:    LDA  3,1(7)	Return address in ac 
-222:    JMP  7,-206(7)	CALL outputb
-223:    LDA  3,0(2)	Save the result in ac 
+227:    LDA  1,-5(1)	Ghost frame becomes new active frame 
+228:    LDA  3,1(7)	Return address in ac 
+229:    JMP  7,-213(7)	CALL outputb
+230:    LDA  3,0(2)	Save the result in ac 
 * Call end outputb
 * TOFF set before ghost frame: -5
 * EXPRESSION 
 * CALL outputb
-224:     ST  1,-5(1)	Store fp in ghost frame for outputb
+231:     ST  1,-5(1)	Store fp in ghost frame for outputb
 * TOFF dec room for fp: -6
 * TOFF dec room for return ptr: -7
 * Param 1
-225:     LD  3,-2(1)	Load variable a
-226:     ST  3,-7(1)	Push left side 
+232:     LD  3,-2(1)	Load variable a
+233:     ST  3,-7(1)	Push left side 
 * TOFF dec: -8
-227:     LD  3,-3(1)	Load variable b
+234:     LD  3,-3(1)	Load variable b
 * TOFF inc: -7
-228:     LD  4,-7(1)	Pop left into ac1 
-229:    TGT  3,4,3	Op > 
-230:     ST  3,-7(1)	Push left side 
+235:     LD  4,-7(1)	Pop left into ac1 
+236:    TGT  3,4,3	Op > 
+237:     ST  3,-7(1)	Push left side 
 * TOFF dec: -8
-231:     LD  3,-3(1)	Load variable b
-232:     ST  3,-8(1)	Push left side 
+238:     LD  3,-3(1)	Load variable b
+239:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-233:     LD  3,-4(1)	Load variable c
+240:     LD  3,-4(1)	Load variable c
 * TOFF inc: -8
-234:     LD  4,-8(1)	Pop left into ac1 
-235:    TLE  3,4,3	Op <= 
-* TOFF inc: -7
-236:     LD  4,-7(1)	Pop left into ac1 
-237:    AND  3,4,3	Op AND 
-238:     ST  3,-7(1)	Push left side 
-* TOFF dec: -8
-239:     LD  3,-4(1)	Load variable c
-240:     ST  3,-8(1)	Push left side 
-* TOFF dec: -9
-241:     LD  3,-2(1)	Load variable a
-* TOFF inc: -8
-242:     LD  4,-8(1)	Pop left into ac1 
+241:     LD  4,-8(1)	Pop left into ac1 
+242:    TLE  3,4,3	Op <= 
 * TOFF inc: -7
 243:     LD  4,-7(1)	Pop left into ac1 
-244:     OR  3,4,3	Op OR 
-245:     ST  3,-7(1)	Push parameter 
+244:    AND  3,4,3	Op AND 
+245:     ST  3,-7(1)	Push left side 
+* TOFF dec: -8
+246:     LD  3,-4(1)	Load variable c
+247:     ST  3,-8(1)	Push left side 
+* TOFF dec: -9
+248:     LD  3,-2(1)	Load variable a
+* TOFF inc: -8
+249:     LD  4,-8(1)	Pop left into ac1 
+250:    TGE  3,4,3	Op >= 
+* TOFF inc: -7
+251:     LD  4,-7(1)	Pop left into ac1 
+252:     OR  3,4,3	Op OR 
+253:     ST  3,-7(1)	Push parameter 
 * TOFF parm dec: -8
 * Param end outputb
-246:    LDA  1,-5(1)	Ghost frame becomes new active frame 
-247:    LDA  3,1(7)	Return address in ac 
-248:    JMP  7,-232(7)	CALL outputb
-249:    LDA  3,0(2)	Save the result in ac 
+254:    LDA  1,-5(1)	Ghost frame becomes new active frame 
+255:    LDA  3,1(7)	Return address in ac 
+256:    JMP  7,-240(7)	CALL outputb
+257:    LDA  3,0(2)	Save the result in ac 
 * Call end outputb
 * TOFF set before ghost frame: -5
 * EXPRESSION 
 * CALL outputb
-250:     ST  1,-5(1)	Store fp in ghost frame for outputb
+258:     ST  1,-5(1)	Store fp in ghost frame for outputb
 * TOFF dec room for fp: -6
 * TOFF dec room for return ptr: -7
 * Param 1
-251:     LD  3,-2(1)	Load variable a
-252:     ST  3,-7(1)	Push left side 
+259:     LD  3,-2(1)	Load variable a
+260:     ST  3,-7(1)	Push left side 
 * TOFF dec: -8
-253:     LD  3,-3(1)	Load variable b
-* TOFF inc: -7
-254:     LD  4,-7(1)	Pop left into ac1 
-255:    TGT  3,4,3	Op > 
-256:     ST  3,-7(1)	Push left side 
-* TOFF dec: -8
-257:     LD  3,-3(1)	Load variable b
-258:     ST  3,-8(1)	Push left side 
-* TOFF dec: -9
-259:     LD  3,-4(1)	Load variable c
-* TOFF inc: -8
-260:     LD  4,-8(1)	Pop left into ac1 
-261:    TLE  3,4,3	Op <= 
+261:     LD  3,-3(1)	Load variable b
 * TOFF inc: -7
 262:     LD  4,-7(1)	Pop left into ac1 
-263:    AND  3,4,3	Op AND 
+263:    TGT  3,4,3	Op > 
 264:     ST  3,-7(1)	Push left side 
 * TOFF dec: -8
-265:     LD  3,-4(1)	Load variable c
+265:     LD  3,-3(1)	Load variable b
 266:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-267:     LD  3,-2(1)	Load variable a
+267:     LD  3,-4(1)	Load variable c
 * TOFF inc: -8
 268:     LD  4,-8(1)	Pop left into ac1 
-269:     ST  3,-8(1)	Push left side 
-* TOFF dec: -9
-270:     LD  3,-4(1)	Load variable c
-271:     ST  3,-9(1)	Push left side 
-* TOFF dec: -10
-272:     LD  3,-2(1)	Load variable a
-* TOFF inc: -9
-273:     LD  4,-9(1)	Pop left into ac1 
-* TOFF inc: -8
-274:     LD  4,-8(1)	Pop left into ac1 
-275:    AND  3,4,3	Op AND 
+269:    TLE  3,4,3	Op <= 
 * TOFF inc: -7
-276:     LD  4,-7(1)	Pop left into ac1 
-277:     OR  3,4,3	Op OR 
-278:     ST  3,-7(1)	Push parameter 
+270:     LD  4,-7(1)	Pop left into ac1 
+271:    AND  3,4,3	Op AND 
+272:     ST  3,-7(1)	Push left side 
+* TOFF dec: -8
+273:     LD  3,-4(1)	Load variable c
+274:     ST  3,-8(1)	Push left side 
+* TOFF dec: -9
+275:     LD  3,-2(1)	Load variable a
+* TOFF inc: -8
+276:     LD  4,-8(1)	Pop left into ac1 
+277:    TGE  3,4,3	Op >= 
+278:     ST  3,-8(1)	Push left side 
+* TOFF dec: -9
+279:     LD  3,-4(1)	Load variable c
+280:     ST  3,-9(1)	Push left side 
+* TOFF dec: -10
+281:     LD  3,-2(1)	Load variable a
+* TOFF inc: -9
+282:     LD  4,-9(1)	Pop left into ac1 
+283:    TGE  3,4,3	Op >= 
+* TOFF inc: -8
+284:     LD  4,-8(1)	Pop left into ac1 
+285:    AND  3,4,3	Op AND 
+* TOFF inc: -7
+286:     LD  4,-7(1)	Pop left into ac1 
+287:     OR  3,4,3	Op OR 
+288:     ST  3,-7(1)	Push parameter 
 * TOFF parm dec: -8
 * Param end outputb
-279:    LDA  1,-5(1)	Ghost frame becomes new active frame 
-280:    LDA  3,1(7)	Return address in ac 
-281:    JMP  7,-265(7)	CALL outputb
-282:    LDA  3,0(2)	Save the result in ac 
+289:    LDA  1,-5(1)	Ghost frame becomes new active frame 
+290:    LDA  3,1(7)	Return address in ac 
+291:    JMP  7,-275(7)	CALL outputb
+292:    LDA  3,0(2)	Save the result in ac 
 * Call end outputb
 * TOFF set before ghost frame: -5
 * EXPRESSION 
 * CALL outputb
-283:     ST  1,-5(1)	Store fp in ghost frame for outputb
+293:     ST  1,-5(1)	Store fp in ghost frame for outputb
 * TOFF dec room for fp: -6
 * TOFF dec room for return ptr: -7
 * Param 1
-284:     LD  3,-2(1)	Load variable a
-285:     ST  3,-7(1)	Push left side 
+294:     LD  3,-2(1)	Load variable a
+295:     ST  3,-7(1)	Push left side 
 * TOFF dec: -8
-286:     LD  3,-3(1)	Load variable b
+296:     LD  3,-3(1)	Load variable b
 * TOFF inc: -7
-287:     LD  4,-7(1)	Pop left into ac1 
-288:    TGT  3,4,3	Op > 
-289:    LDC  4,1(6)	Load 1 
-290:    XOR  3,3,4	Op XOR to get logical not 
-291:     ST  3,-7(1)	Push left side 
+297:     LD  4,-7(1)	Pop left into ac1 
+298:    TGT  3,4,3	Op > 
+299:    LDC  4,1(6)	Load 1 
+300:    XOR  3,3,4	Op XOR to get logical not 
+301:     ST  3,-7(1)	Push left side 
 * TOFF dec: -8
-292:     LD  3,-3(1)	Load variable b
-293:     ST  3,-8(1)	Push left side 
+302:     LD  3,-3(1)	Load variable b
+303:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-294:     LD  3,-4(1)	Load variable c
+304:     LD  3,-4(1)	Load variable c
 * TOFF inc: -8
-295:     LD  4,-8(1)	Pop left into ac1 
-296:    TLE  3,4,3	Op <= 
-297:     ST  3,-8(1)	Push left side 
+305:     LD  4,-8(1)	Pop left into ac1 
+306:    TLE  3,4,3	Op <= 
+307:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-298:     LD  3,-4(1)	Load variable c
-299:     ST  3,-9(1)	Push left side 
+308:     LD  3,-4(1)	Load variable c
+309:     ST  3,-9(1)	Push left side 
 * TOFF dec: -10
-300:     LD  3,-2(1)	Load variable a
+310:     LD  3,-2(1)	Load variable a
 * TOFF inc: -9
-301:     LD  4,-9(1)	Pop left into ac1 
+311:     LD  4,-9(1)	Pop left into ac1 
+312:    TGE  3,4,3	Op >= 
 * TOFF inc: -8
-302:     LD  4,-8(1)	Pop left into ac1 
-303:    AND  3,4,3	Op AND 
-* TOFF inc: -7
-304:     LD  4,-7(1)	Pop left into ac1 
-305:     OR  3,4,3	Op OR 
-306:     ST  3,-7(1)	Push parameter 
-* TOFF parm dec: -8
-* Param end outputb
-307:    LDA  1,-5(1)	Ghost frame becomes new active frame 
-308:    LDA  3,1(7)	Return address in ac 
-309:    JMP  7,-293(7)	CALL outputb
-310:    LDA  3,0(2)	Save the result in ac 
-* Call end outputb
-* TOFF set before ghost frame: -5
-* EXPRESSION 
-* CALL outputb
-311:     ST  1,-5(1)	Store fp in ghost frame for outputb
-* TOFF dec room for fp: -6
-* TOFF dec room for return ptr: -7
-* Param 1
-312:     LD  3,-2(1)	Load variable a
-313:     ST  3,-7(1)	Push left side 
-* TOFF dec: -8
-314:     LD  3,-3(1)	Load variable b
+313:     LD  4,-8(1)	Pop left into ac1 
+314:    AND  3,4,3	Op AND 
 * TOFF inc: -7
 315:     LD  4,-7(1)	Pop left into ac1 
-316:    TGT  3,4,3	Op > 
-317:    LDC  4,1(6)	Load 1 
-318:    XOR  3,3,4	Op XOR to get logical not 
-319:     ST  3,-7(1)	Push left side 
-* TOFF dec: -8
-320:     LD  3,-3(1)	Load variable b
-321:     ST  3,-8(1)	Push left side 
-* TOFF dec: -9
-322:     LD  3,-4(1)	Load variable c
-* TOFF inc: -8
-323:     LD  4,-8(1)	Pop left into ac1 
-324:    TLE  3,4,3	Op <= 
-* TOFF inc: -7
-325:     LD  4,-7(1)	Pop left into ac1 
-326:    AND  3,4,3	Op AND 
-327:     ST  3,-7(1)	Push left side 
-* TOFF dec: -8
-328:     LD  3,-4(1)	Load variable c
-329:     ST  3,-8(1)	Push left side 
-* TOFF dec: -9
-330:     LD  3,-2(1)	Load variable a
-* TOFF inc: -8
-331:     LD  4,-8(1)	Pop left into ac1 
-* TOFF inc: -7
-332:     LD  4,-7(1)	Pop left into ac1 
-333:     OR  3,4,3	Op OR 
-334:     ST  3,-7(1)	Push parameter 
+316:     OR  3,4,3	Op OR 
+317:     ST  3,-7(1)	Push parameter 
 * TOFF parm dec: -8
 * Param end outputb
-335:    LDA  1,-5(1)	Ghost frame becomes new active frame 
-336:    LDA  3,1(7)	Return address in ac 
-337:    JMP  7,-321(7)	CALL outputb
-338:    LDA  3,0(2)	Save the result in ac 
+318:    LDA  1,-5(1)	Ghost frame becomes new active frame 
+319:    LDA  3,1(7)	Return address in ac 
+320:    JMP  7,-304(7)	CALL outputb
+321:    LDA  3,0(2)	Save the result in ac 
+* Call end outputb
+* TOFF set before ghost frame: -5
+* EXPRESSION 
+* CALL outputb
+322:     ST  1,-5(1)	Store fp in ghost frame for outputb
+* TOFF dec room for fp: -6
+* TOFF dec room for return ptr: -7
+* Param 1
+323:     LD  3,-2(1)	Load variable a
+324:     ST  3,-7(1)	Push left side 
+* TOFF dec: -8
+325:     LD  3,-3(1)	Load variable b
+* TOFF inc: -7
+326:     LD  4,-7(1)	Pop left into ac1 
+327:    TGT  3,4,3	Op > 
+328:    LDC  4,1(6)	Load 1 
+329:    XOR  3,3,4	Op XOR to get logical not 
+330:     ST  3,-7(1)	Push left side 
+* TOFF dec: -8
+331:     LD  3,-3(1)	Load variable b
+332:     ST  3,-8(1)	Push left side 
+* TOFF dec: -9
+333:     LD  3,-4(1)	Load variable c
+* TOFF inc: -8
+334:     LD  4,-8(1)	Pop left into ac1 
+335:    TLE  3,4,3	Op <= 
+* TOFF inc: -7
+336:     LD  4,-7(1)	Pop left into ac1 
+337:    AND  3,4,3	Op AND 
+338:     ST  3,-7(1)	Push left side 
+* TOFF dec: -8
+339:     LD  3,-4(1)	Load variable c
+340:     ST  3,-8(1)	Push left side 
+* TOFF dec: -9
+341:     LD  3,-2(1)	Load variable a
+* TOFF inc: -8
+342:     LD  4,-8(1)	Pop left into ac1 
+343:    TGE  3,4,3	Op >= 
+* TOFF inc: -7
+344:     LD  4,-7(1)	Pop left into ac1 
+345:     OR  3,4,3	Op OR 
+346:     ST  3,-7(1)	Push parameter 
+* TOFF parm dec: -8
+* Param end outputb
+347:    LDA  1,-5(1)	Ghost frame becomes new active frame 
+348:    LDA  3,1(7)	Return address in ac 
+349:    JMP  7,-333(7)	CALL outputb
+350:    LDA  3,0(2)	Save the result in ac 
 * Call end outputb
 * TOFF set before ghost frame: -5
 * EXPRESSION 
 * CALL outnl
-339:     ST  1,-5(1)	Store fp in ghost frame for outnl
+351:     ST  1,-5(1)	Store fp in ghost frame for outnl
 * TOFF dec room for fp: -6
 * TOFF dec room for return ptr: -7
 * Param end outnl
-340:    LDA  1,-5(1)	Ghost frame becomes new active frame 
-341:    LDA  3,1(7)	Return address in ac 
-342:    JMP  7,-309(7)	CALL outnl
-343:    LDA  3,0(2)	Save the result in ac 
+352:    LDA  1,-5(1)	Ghost frame becomes new active frame 
+353:    LDA  3,1(7)	Return address in ac 
+354:    JMP  7,-321(7)	CALL outnl
+355:    LDA  3,0(2)	Save the result in ac 
 * Call end outnl
 * TOFF set before ghost frame: -5
 * EXPRESSION 
-344:    LDC  3,11(6)	Load integer constant 
-345:     ST  3,-3(1)	Store variable b
+356:    LDC  3,11(6)	Load integer constant 
+357:     ST  3,-3(1)	Store variable b
 * EXPRESSION 
-346:    LDC  3,213(6)	Load integer constant 
-347:     ST  3,-4(1)	Store variable c
+358:    LDC  3,213(6)	Load integer constant 
+359:     ST  3,-4(1)	Store variable c
 * EXPRESSION 
-348:    LDC  3,4133(6)	Load integer constant 
-349:     ST  3,-2(1)	Store variable a
+360:    LDC  3,4133(6)	Load integer constant 
+361:     ST  3,-2(1)	Store variable a
 * EXPRESSION 
 * CALL outputb
-350:     ST  1,-5(1)	Store fp in ghost frame for outputb
+362:     ST  1,-5(1)	Store fp in ghost frame for outputb
 * TOFF dec room for fp: -6
 * TOFF dec room for return ptr: -7
 * Param 1
-351:     LD  3,-2(1)	Load variable a
-352:     ST  3,-7(1)	Push left side 
+363:     LD  3,-2(1)	Load variable a
+364:     ST  3,-7(1)	Push left side 
 * TOFF dec: -8
-353:     LD  3,-3(1)	Load variable b
+365:     LD  3,-3(1)	Load variable b
 * TOFF inc: -7
-354:     LD  4,-7(1)	Pop left into ac1 
-355:    TGT  3,4,3	Op > 
-356:     ST  3,-7(1)	Push left side 
+366:     LD  4,-7(1)	Pop left into ac1 
+367:    TGT  3,4,3	Op > 
+368:     ST  3,-7(1)	Push left side 
 * TOFF dec: -8
-357:     LD  3,-3(1)	Load variable b
-358:     ST  3,-8(1)	Push left side 
+369:     LD  3,-3(1)	Load variable b
+370:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-359:     LD  3,-4(1)	Load variable c
+371:     LD  3,-4(1)	Load variable c
 * TOFF inc: -8
-360:     LD  4,-8(1)	Pop left into ac1 
-361:    TLE  3,4,3	Op <= 
-362:     ST  3,-8(1)	Push left side 
+372:     LD  4,-8(1)	Pop left into ac1 
+373:    TLE  3,4,3	Op <= 
+374:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-363:     LD  3,-4(1)	Load variable c
-364:     ST  3,-9(1)	Push left side 
+375:     LD  3,-4(1)	Load variable c
+376:     ST  3,-9(1)	Push left side 
 * TOFF dec: -10
-365:     LD  3,-2(1)	Load variable a
-* TOFF inc: -9
-366:     LD  4,-9(1)	Pop left into ac1 
-* TOFF inc: -8
-367:     LD  4,-8(1)	Pop left into ac1 
-368:    AND  3,4,3	Op AND 
-* TOFF inc: -7
-369:     LD  4,-7(1)	Pop left into ac1 
-370:     OR  3,4,3	Op OR 
-371:     ST  3,-7(1)	Push parameter 
-* TOFF parm dec: -8
-* Param end outputb
-372:    LDA  1,-5(1)	Ghost frame becomes new active frame 
-373:    LDA  3,1(7)	Return address in ac 
-374:    JMP  7,-358(7)	CALL outputb
-375:    LDA  3,0(2)	Save the result in ac 
-* Call end outputb
-* TOFF set before ghost frame: -5
-* EXPRESSION 
-* CALL outputb
-376:     ST  1,-5(1)	Store fp in ghost frame for outputb
-* TOFF dec room for fp: -6
-* TOFF dec room for return ptr: -7
-* Param 1
 377:     LD  3,-2(1)	Load variable a
-378:     ST  3,-7(1)	Push left side 
-* TOFF dec: -8
-379:     LD  3,-3(1)	Load variable b
-* TOFF inc: -7
-380:     LD  4,-7(1)	Pop left into ac1 
-381:    TGT  3,4,3	Op > 
-382:     ST  3,-7(1)	Push left side 
-* TOFF dec: -8
-383:     LD  3,-3(1)	Load variable b
-384:     ST  3,-8(1)	Push left side 
-* TOFF dec: -9
-385:     LD  3,-4(1)	Load variable c
+* TOFF inc: -9
+378:     LD  4,-9(1)	Pop left into ac1 
+379:    TGE  3,4,3	Op >= 
 * TOFF inc: -8
-386:     LD  4,-8(1)	Pop left into ac1 
-387:    TLE  3,4,3	Op <= 
+380:     LD  4,-8(1)	Pop left into ac1 
+381:    AND  3,4,3	Op AND 
 * TOFF inc: -7
-388:     LD  4,-7(1)	Pop left into ac1 
-389:    AND  3,4,3	Op AND 
-390:     ST  3,-7(1)	Push left side 
-* TOFF dec: -8
-391:     LD  3,-4(1)	Load variable c
-392:     ST  3,-8(1)	Push left side 
-* TOFF dec: -9
-393:     LD  3,-2(1)	Load variable a
-* TOFF inc: -8
-394:     LD  4,-8(1)	Pop left into ac1 
-* TOFF inc: -7
-395:     LD  4,-7(1)	Pop left into ac1 
-396:     OR  3,4,3	Op OR 
-397:     ST  3,-7(1)	Push parameter 
+382:     LD  4,-7(1)	Pop left into ac1 
+383:     OR  3,4,3	Op OR 
+384:     ST  3,-7(1)	Push parameter 
 * TOFF parm dec: -8
 * Param end outputb
-398:    LDA  1,-5(1)	Ghost frame becomes new active frame 
-399:    LDA  3,1(7)	Return address in ac 
-400:    JMP  7,-384(7)	CALL outputb
-401:    LDA  3,0(2)	Save the result in ac 
+385:    LDA  1,-5(1)	Ghost frame becomes new active frame 
+386:    LDA  3,1(7)	Return address in ac 
+387:    JMP  7,-371(7)	CALL outputb
+388:    LDA  3,0(2)	Save the result in ac 
 * Call end outputb
 * TOFF set before ghost frame: -5
 * EXPRESSION 
 * CALL outputb
-402:     ST  1,-5(1)	Store fp in ghost frame for outputb
+389:     ST  1,-5(1)	Store fp in ghost frame for outputb
 * TOFF dec room for fp: -6
 * TOFF dec room for return ptr: -7
 * Param 1
-403:     LD  3,-2(1)	Load variable a
-404:     ST  3,-7(1)	Push left side 
+390:     LD  3,-2(1)	Load variable a
+391:     ST  3,-7(1)	Push left side 
 * TOFF dec: -8
-405:     LD  3,-3(1)	Load variable b
+392:     LD  3,-3(1)	Load variable b
 * TOFF inc: -7
-406:     LD  4,-7(1)	Pop left into ac1 
-407:    TGT  3,4,3	Op > 
-408:     ST  3,-7(1)	Push left side 
+393:     LD  4,-7(1)	Pop left into ac1 
+394:    TGT  3,4,3	Op > 
+395:     ST  3,-7(1)	Push left side 
 * TOFF dec: -8
-409:     LD  3,-3(1)	Load variable b
-410:     ST  3,-8(1)	Push left side 
+396:     LD  3,-3(1)	Load variable b
+397:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-411:     LD  3,-4(1)	Load variable c
+398:     LD  3,-4(1)	Load variable c
 * TOFF inc: -8
-412:     LD  4,-8(1)	Pop left into ac1 
-413:    TLE  3,4,3	Op <= 
+399:     LD  4,-8(1)	Pop left into ac1 
+400:    TLE  3,4,3	Op <= 
 * TOFF inc: -7
-414:     LD  4,-7(1)	Pop left into ac1 
-415:    AND  3,4,3	Op AND 
-416:     ST  3,-7(1)	Push left side 
+401:     LD  4,-7(1)	Pop left into ac1 
+402:    AND  3,4,3	Op AND 
+403:     ST  3,-7(1)	Push left side 
 * TOFF dec: -8
-417:     LD  3,-4(1)	Load variable c
-418:     ST  3,-8(1)	Push left side 
+404:     LD  3,-4(1)	Load variable c
+405:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-419:     LD  3,-2(1)	Load variable a
+406:     LD  3,-2(1)	Load variable a
 * TOFF inc: -8
-420:     LD  4,-8(1)	Pop left into ac1 
-421:     ST  3,-8(1)	Push left side 
+407:     LD  4,-8(1)	Pop left into ac1 
+408:    TGE  3,4,3	Op >= 
+* TOFF inc: -7
+409:     LD  4,-7(1)	Pop left into ac1 
+410:     OR  3,4,3	Op OR 
+411:     ST  3,-7(1)	Push parameter 
+* TOFF parm dec: -8
+* Param end outputb
+412:    LDA  1,-5(1)	Ghost frame becomes new active frame 
+413:    LDA  3,1(7)	Return address in ac 
+414:    JMP  7,-398(7)	CALL outputb
+415:    LDA  3,0(2)	Save the result in ac 
+* Call end outputb
+* TOFF set before ghost frame: -5
+* EXPRESSION 
+* CALL outputb
+416:     ST  1,-5(1)	Store fp in ghost frame for outputb
+* TOFF dec room for fp: -6
+* TOFF dec room for return ptr: -7
+* Param 1
+417:     LD  3,-2(1)	Load variable a
+418:     ST  3,-7(1)	Push left side 
+* TOFF dec: -8
+419:     LD  3,-3(1)	Load variable b
+* TOFF inc: -7
+420:     LD  4,-7(1)	Pop left into ac1 
+421:    TGT  3,4,3	Op > 
+422:     ST  3,-7(1)	Push left side 
+* TOFF dec: -8
+423:     LD  3,-3(1)	Load variable b
+424:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-422:     LD  3,-4(1)	Load variable c
-423:     ST  3,-9(1)	Push left side 
-* TOFF dec: -10
-424:     LD  3,-2(1)	Load variable a
-* TOFF inc: -9
-425:     LD  4,-9(1)	Pop left into ac1 
+425:     LD  3,-4(1)	Load variable c
 * TOFF inc: -8
 426:     LD  4,-8(1)	Pop left into ac1 
-427:    AND  3,4,3	Op AND 
+427:    TLE  3,4,3	Op <= 
 * TOFF inc: -7
 428:     LD  4,-7(1)	Pop left into ac1 
-429:     OR  3,4,3	Op OR 
-430:     ST  3,-7(1)	Push parameter 
-* TOFF parm dec: -8
-* Param end outputb
-431:    LDA  1,-5(1)	Ghost frame becomes new active frame 
-432:    LDA  3,1(7)	Return address in ac 
-433:    JMP  7,-417(7)	CALL outputb
-434:    LDA  3,0(2)	Save the result in ac 
-* Call end outputb
-* TOFF set before ghost frame: -5
-* EXPRESSION 
-* CALL outputb
-435:     ST  1,-5(1)	Store fp in ghost frame for outputb
-* TOFF dec room for fp: -6
-* TOFF dec room for return ptr: -7
-* Param 1
-436:     LD  3,-2(1)	Load variable a
-437:     ST  3,-7(1)	Push left side 
+429:    AND  3,4,3	Op AND 
+430:     ST  3,-7(1)	Push left side 
 * TOFF dec: -8
-438:     LD  3,-3(1)	Load variable b
-* TOFF inc: -7
-439:     LD  4,-7(1)	Pop left into ac1 
-440:    TGT  3,4,3	Op > 
-441:    LDC  4,1(6)	Load 1 
-442:    XOR  3,3,4	Op XOR to get logical not 
-443:     ST  3,-7(1)	Push left side 
-* TOFF dec: -8
-444:     LD  3,-3(1)	Load variable b
-445:     ST  3,-8(1)	Push left side 
+431:     LD  3,-4(1)	Load variable c
+432:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-446:     LD  3,-4(1)	Load variable c
+433:     LD  3,-2(1)	Load variable a
 * TOFF inc: -8
-447:     LD  4,-8(1)	Pop left into ac1 
-448:    TLE  3,4,3	Op <= 
-449:     ST  3,-8(1)	Push left side 
+434:     LD  4,-8(1)	Pop left into ac1 
+435:    TGE  3,4,3	Op >= 
+436:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-450:     LD  3,-4(1)	Load variable c
-451:     ST  3,-9(1)	Push left side 
+437:     LD  3,-4(1)	Load variable c
+438:     ST  3,-9(1)	Push left side 
 * TOFF dec: -10
-452:     LD  3,-2(1)	Load variable a
+439:     LD  3,-2(1)	Load variable a
 * TOFF inc: -9
-453:     LD  4,-9(1)	Pop left into ac1 
+440:     LD  4,-9(1)	Pop left into ac1 
+441:    TGE  3,4,3	Op >= 
 * TOFF inc: -8
-454:     LD  4,-8(1)	Pop left into ac1 
-455:    AND  3,4,3	Op AND 
+442:     LD  4,-8(1)	Pop left into ac1 
+443:    AND  3,4,3	Op AND 
 * TOFF inc: -7
-456:     LD  4,-7(1)	Pop left into ac1 
-457:     OR  3,4,3	Op OR 
-458:     ST  3,-7(1)	Push parameter 
+444:     LD  4,-7(1)	Pop left into ac1 
+445:     OR  3,4,3	Op OR 
+446:     ST  3,-7(1)	Push parameter 
 * TOFF parm dec: -8
 * Param end outputb
-459:    LDA  1,-5(1)	Ghost frame becomes new active frame 
-460:    LDA  3,1(7)	Return address in ac 
-461:    JMP  7,-445(7)	CALL outputb
-462:    LDA  3,0(2)	Save the result in ac 
+447:    LDA  1,-5(1)	Ghost frame becomes new active frame 
+448:    LDA  3,1(7)	Return address in ac 
+449:    JMP  7,-433(7)	CALL outputb
+450:    LDA  3,0(2)	Save the result in ac 
 * Call end outputb
 * TOFF set before ghost frame: -5
 * EXPRESSION 
 * CALL outputb
-463:     ST  1,-5(1)	Store fp in ghost frame for outputb
+451:     ST  1,-5(1)	Store fp in ghost frame for outputb
 * TOFF dec room for fp: -6
 * TOFF dec room for return ptr: -7
 * Param 1
-464:     LD  3,-2(1)	Load variable a
-465:     ST  3,-7(1)	Push left side 
+452:     LD  3,-2(1)	Load variable a
+453:     ST  3,-7(1)	Push left side 
 * TOFF dec: -8
-466:     LD  3,-3(1)	Load variable b
+454:     LD  3,-3(1)	Load variable b
 * TOFF inc: -7
-467:     LD  4,-7(1)	Pop left into ac1 
-468:    TGT  3,4,3	Op > 
-469:    LDC  4,1(6)	Load 1 
-470:    XOR  3,3,4	Op XOR to get logical not 
-471:     ST  3,-7(1)	Push left side 
+455:     LD  4,-7(1)	Pop left into ac1 
+456:    TGT  3,4,3	Op > 
+457:    LDC  4,1(6)	Load 1 
+458:    XOR  3,3,4	Op XOR to get logical not 
+459:     ST  3,-7(1)	Push left side 
 * TOFF dec: -8
-472:     LD  3,-3(1)	Load variable b
-473:     ST  3,-8(1)	Push left side 
+460:     LD  3,-3(1)	Load variable b
+461:     ST  3,-8(1)	Push left side 
 * TOFF dec: -9
-474:     LD  3,-4(1)	Load variable c
+462:     LD  3,-4(1)	Load variable c
 * TOFF inc: -8
-475:     LD  4,-8(1)	Pop left into ac1 
-476:    TLE  3,4,3	Op <= 
+463:     LD  4,-8(1)	Pop left into ac1 
+464:    TLE  3,4,3	Op <= 
+465:     ST  3,-8(1)	Push left side 
+* TOFF dec: -9
+466:     LD  3,-4(1)	Load variable c
+467:     ST  3,-9(1)	Push left side 
+* TOFF dec: -10
+468:     LD  3,-2(1)	Load variable a
+* TOFF inc: -9
+469:     LD  4,-9(1)	Pop left into ac1 
+470:    TGE  3,4,3	Op >= 
+* TOFF inc: -8
+471:     LD  4,-8(1)	Pop left into ac1 
+472:    AND  3,4,3	Op AND 
 * TOFF inc: -7
-477:     LD  4,-7(1)	Pop left into ac1 
-478:    AND  3,4,3	Op AND 
-479:     ST  3,-7(1)	Push left side 
+473:     LD  4,-7(1)	Pop left into ac1 
+474:     OR  3,4,3	Op OR 
+475:     ST  3,-7(1)	Push parameter 
+* TOFF parm dec: -8
+* Param end outputb
+476:    LDA  1,-5(1)	Ghost frame becomes new active frame 
+477:    LDA  3,1(7)	Return address in ac 
+478:    JMP  7,-462(7)	CALL outputb
+479:    LDA  3,0(2)	Save the result in ac 
+* Call end outputb
+* TOFF set before ghost frame: -5
+* EXPRESSION 
+* CALL outputb
+480:     ST  1,-5(1)	Store fp in ghost frame for outputb
+* TOFF dec room for fp: -6
+* TOFF dec room for return ptr: -7
+* Param 1
+481:     LD  3,-2(1)	Load variable a
+482:     ST  3,-7(1)	Push left side 
 * TOFF dec: -8
-480:     LD  3,-4(1)	Load variable c
-481:     ST  3,-8(1)	Push left side 
-* TOFF dec: -9
-482:     LD  3,-2(1)	Load variable a
-* TOFF inc: -8
-483:     LD  4,-8(1)	Pop left into ac1 
+483:     LD  3,-3(1)	Load variable b
 * TOFF inc: -7
 484:     LD  4,-7(1)	Pop left into ac1 
-485:     OR  3,4,3	Op OR 
-486:     ST  3,-7(1)	Push parameter 
+485:    TGT  3,4,3	Op > 
+486:    LDC  4,1(6)	Load 1 
+487:    XOR  3,3,4	Op XOR to get logical not 
+488:     ST  3,-7(1)	Push left side 
+* TOFF dec: -8
+489:     LD  3,-3(1)	Load variable b
+490:     ST  3,-8(1)	Push left side 
+* TOFF dec: -9
+491:     LD  3,-4(1)	Load variable c
+* TOFF inc: -8
+492:     LD  4,-8(1)	Pop left into ac1 
+493:    TLE  3,4,3	Op <= 
+* TOFF inc: -7
+494:     LD  4,-7(1)	Pop left into ac1 
+495:    AND  3,4,3	Op AND 
+496:     ST  3,-7(1)	Push left side 
+* TOFF dec: -8
+497:     LD  3,-4(1)	Load variable c
+498:     ST  3,-8(1)	Push left side 
+* TOFF dec: -9
+499:     LD  3,-2(1)	Load variable a
+* TOFF inc: -8
+500:     LD  4,-8(1)	Pop left into ac1 
+501:    TGE  3,4,3	Op >= 
+* TOFF inc: -7
+502:     LD  4,-7(1)	Pop left into ac1 
+503:     OR  3,4,3	Op OR 
+504:     ST  3,-7(1)	Push parameter 
 * TOFF parm dec: -8
 * Param end outputb
-487:    LDA  1,-5(1)	Ghost frame becomes new active frame 
-488:    LDA  3,1(7)	Return address in ac 
-489:    JMP  7,-473(7)	CALL outputb
-490:    LDA  3,0(2)	Save the result in ac 
+505:    LDA  1,-5(1)	Ghost frame becomes new active frame 
+506:    LDA  3,1(7)	Return address in ac 
+507:    JMP  7,-491(7)	CALL outputb
+508:    LDA  3,0(2)	Save the result in ac 
 * Call end outputb
 * TOFF set before ghost frame: -5
 * EXPRESSION 
 * CALL outnl
-491:     ST  1,-5(1)	Store fp in ghost frame for outnl
+509:     ST  1,-5(1)	Store fp in ghost frame for outnl
 * TOFF dec room for fp: -6
 * TOFF dec room for return ptr: -7
 * Param end outnl
-492:    LDA  1,-5(1)	Ghost frame becomes new active frame 
-493:    LDA  3,1(7)	Return address in ac 
-494:    JMP  7,-461(7)	CALL outnl
-495:    LDA  3,0(2)	Save the result in ac 
+510:    LDA  1,-5(1)	Ghost frame becomes new active frame 
+511:    LDA  3,1(7)	Return address in ac 
+512:    JMP  7,-479(7)	CALL outnl
+513:    LDA  3,0(2)	Save the result in ac 
 * Call end outnl
 * TOFF set before ghost frame: -5
 * TOFF set recover: -2
 * END COMPOUND 
 * Add standard closing in case there is no return statement 
-496:    LDC  2,0(6)	Set return value to 0 
-497:     LD  3,-1(1)	Load return address 
-498:     LD  1,0(1)	Adjust fp 
-499:    JMP  7,0(3)	Return 
+514:    LDC  2,0(6)	Set return value to 0 
+515:     LD  3,-1(1)	Load return address 
+516:     LD  1,0(1)	Adjust fp 
+517:    JMP  7,0(3)	Return 
 * END FUNCTION main
-  0:    JMP  7,499(7)	Jump to init [backpatch] 
+  0:    JMP  7,517(7)	Jump to init [backpatch] 
 * INIT 
-500:    LDA  1,0(0)	set first frame at end of globals 
-501:     ST  1,0(1)	store old fp (point to self) 
+518:    LDA  1,0(0)	set first frame at end of globals 
+519:     ST  1,0(1)	store old fp (point to self) 
 * INIT GLOBALS AND STATICS 
 * END INIT GLOBALS AND STATICS 
-502:    LDA  3,1(7)	Return address in ac 
-503:    JMP  7,-465(7)	Jump to main 
-504:   HALT  0,0,0	DONE! 
+520:    LDA  3,1(7)	Return address in ac 
+521:    JMP  7,-483(7)	Jump to main 
+522:   HALT  0,0,0	DONE! 
 * END INIT 

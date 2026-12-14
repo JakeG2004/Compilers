@@ -2,7 +2,7 @@
 * Built: Dec 13, 2026 
 * Author: Jake Gendreau 
 * File compiled:  exp3.c-
-* Date compiled:  Sun Dec 13 15:38:28 2026
+* Date compiled:  Sun Dec 13 17:06:10 2026
 
 *  
 * ** ** ** ** ** ** ** ** ** ** ** ** 
@@ -375,58 +375,59 @@
 203:    ADD  3,4,3	Op + 
 * TOFF inc: -10
 204:     LD  4,-10(1)	Pop left into ac1 
-205:    LDC  4,1(6)	Load 1 
-206:    XOR  3,3,4	Op XOR to get logical not 
+205:    TGE  3,4,3	Op >= 
+206:    LDC  4,1(6)	Load 1 
+207:    XOR  3,3,4	Op XOR to get logical not 
 * TOFF inc: -9
-207:     LD  4,-9(1)	Pop left into ac1 
-208:    AND  3,4,3	Op AND 
+208:     LD  4,-9(1)	Pop left into ac1 
+209:    AND  3,4,3	Op AND 
 * TOFF inc: -8
-209:     LD  4,-8(1)	Pop left into ac1 
-210:     OR  3,4,3	Op OR 
-211:     ST  3,-7(1)	Store variable arwen
+210:     LD  4,-8(1)	Pop left into ac1 
+211:     OR  3,4,3	Op OR 
+212:     ST  3,-7(1)	Store variable arwen
 * EXPRESSION 
 * CALL outputb
-212:     ST  1,-8(1)	Store fp in ghost frame for outputb
+213:     ST  1,-8(1)	Store fp in ghost frame for outputb
 * TOFF dec room for fp: -9
 * TOFF dec room for return ptr: -10
 * Param 1
-213:     LD  3,-7(1)	Load variable arwen
-214:     ST  3,-10(1)	Push parameter 
+214:     LD  3,-7(1)	Load variable arwen
+215:     ST  3,-10(1)	Push parameter 
 * TOFF parm dec: -11
 * Param end outputb
-215:    LDA  1,-8(1)	Ghost frame becomes new active frame 
-216:    LDA  3,1(7)	Return address in ac 
-217:    JMP  7,-201(7)	CALL outputb
-218:    LDA  3,0(2)	Save the result in ac 
+216:    LDA  1,-8(1)	Ghost frame becomes new active frame 
+217:    LDA  3,1(7)	Return address in ac 
+218:    JMP  7,-202(7)	CALL outputb
+219:    LDA  3,0(2)	Save the result in ac 
 * Call end outputb
 * TOFF set before ghost frame: -8
 * EXPRESSION 
 * CALL outnl
-219:     ST  1,-8(1)	Store fp in ghost frame for outnl
+220:     ST  1,-8(1)	Store fp in ghost frame for outnl
 * TOFF dec room for fp: -9
 * TOFF dec room for return ptr: -10
 * Param end outnl
-220:    LDA  1,-8(1)	Ghost frame becomes new active frame 
-221:    LDA  3,1(7)	Return address in ac 
-222:    JMP  7,-189(7)	CALL outnl
-223:    LDA  3,0(2)	Save the result in ac 
+221:    LDA  1,-8(1)	Ghost frame becomes new active frame 
+222:    LDA  3,1(7)	Return address in ac 
+223:    JMP  7,-190(7)	CALL outnl
+224:    LDA  3,0(2)	Save the result in ac 
 * Call end outnl
 * TOFF set before ghost frame: -8
 * TOFF set recover: -2
 * END COMPOUND 
 * Add standard closing in case there is no return statement 
-224:    LDC  2,0(6)	Set return value to 0 
-225:     LD  3,-1(1)	Load return address 
-226:     LD  1,0(1)	Adjust fp 
-227:    JMP  7,0(3)	Return 
+225:    LDC  2,0(6)	Set return value to 0 
+226:     LD  3,-1(1)	Load return address 
+227:     LD  1,0(1)	Adjust fp 
+228:    JMP  7,0(3)	Return 
 * END FUNCTION main
-  0:    JMP  7,227(7)	Jump to init [backpatch] 
+  0:    JMP  7,228(7)	Jump to init [backpatch] 
 * INIT 
-228:    LDA  1,0(0)	set first frame at end of globals 
-229:     ST  1,0(1)	store old fp (point to self) 
+229:    LDA  1,0(0)	set first frame at end of globals 
+230:     ST  1,0(1)	store old fp (point to self) 
 * INIT GLOBALS AND STATICS 
 * END INIT GLOBALS AND STATICS 
-230:    LDA  3,1(7)	Return address in ac 
-231:    JMP  7,-193(7)	Jump to main 
-232:   HALT  0,0,0	DONE! 
+231:    LDA  3,1(7)	Return address in ac 
+232:    JMP  7,-194(7)	Jump to main 
+233:   HALT  0,0,0	DONE! 
 * END INIT 

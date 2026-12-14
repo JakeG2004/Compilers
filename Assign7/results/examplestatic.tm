@@ -2,7 +2,7 @@
 * Built: Dec 13, 2026 
 * Author: Jake Gendreau 
 * File compiled:  examplestatic.c-
-* Date compiled:  Sun Dec 13 15:38:28 2026
+* Date compiled:  Sun Dec 13 17:06:10 2026
 
 *  
 * ** ** ** ** ** ** ** ** ** ** ** ** 
@@ -77,64 +77,91 @@
  39:     ST  3,-1(1)	Store return address 
 * COMPOUND 
 * TOFF set begin temp space: -37
+* Init local symbol  l
+ 40:    LDC  3,888(6)	Load integer constant 
+ 41:     ST  3,-37(1)	Push left side 
+* TOFF dec: -38
+ 42:    LDC  3,999(6)	Load integer constant 
+* TOFF inc: -37
+ 43:     LD  4,-37(1)	Pop left into ac1 
+ 44:    MUL  3,4,3	Op * 
+ 45:     ST  3,-2(1)	Store variable l
 * Init local symbol  la
- 40:    LDC  3,33(6)	init size of array la
- 41:     ST  3,-3(1)	save size of array la
+ 46:    LDC  3,33(6)	init size of array la
+ 47:     ST  3,-3(1)	save size of array la
 * Compound Body 
 * EXPRESSION 
- 42:     LD  3,0(0)	Load variable g
+ 48:     LD  3,0(0)	Load variable g
 * EXPRESSION 
- 43:    LDA  3,-2(0)	Load address of base of array ga
- 44:     ST  3,-37(1)	Push left side 
+ 49:    LDA  3,-2(0)	Load address of base of array ga
+ 50:     ST  3,-37(1)	Push left side 
 * TOFF dec: -38
- 45:    LDC  3,11(6)	Load integer constant 
+ 51:    LDC  3,11(6)	Load integer constant 
 * TOFF inc: -37
- 46:     LD  4,-37(1)	Pop left into ac1 
- 47:    SUB  3,4,3	compute location from index 
- 48:     LD  3,0(3)	Load array element 
+ 52:     LD  4,-37(1)	Pop left into ac1 
+ 53:    SUB  3,4,3	compute location from index 
+ 54:     LD  3,0(3)	Load array element 
 * EXPRESSION 
- 49:     LD  3,-13(0)	Load variable s
+ 55:     LD  3,-13(0)	Load variable s
 * EXPRESSION 
- 50:    LDA  3,-15(0)	Load address of base of array sa
- 51:     ST  3,-37(1)	Push left side 
+ 56:    LDA  3,-15(0)	Load address of base of array sa
+ 57:     ST  3,-37(1)	Push left side 
 * TOFF dec: -38
- 52:    LDC  3,12(6)	Load integer constant 
+ 58:    LDC  3,12(6)	Load integer constant 
 * TOFF inc: -37
- 53:     LD  4,-37(1)	Pop left into ac1 
- 54:    SUB  3,4,3	compute location from index 
- 55:     LD  3,0(3)	Load array element 
+ 59:     LD  4,-37(1)	Pop left into ac1 
+ 60:    SUB  3,4,3	compute location from index 
+ 61:     LD  3,0(3)	Load array element 
 * EXPRESSION 
- 56:     LD  3,-2(1)	Load variable l
+ 62:     LD  3,-2(1)	Load variable l
 * EXPRESSION 
- 57:    LDA  3,-4(1)	Load address of base of array la
- 58:     ST  3,-37(1)	Push left side 
+ 63:    LDA  3,-4(1)	Load address of base of array la
+ 64:     ST  3,-37(1)	Push left side 
 * TOFF dec: -38
- 59:    LDC  3,13(6)	Load integer constant 
+ 65:    LDC  3,13(6)	Load integer constant 
 * TOFF inc: -37
- 60:     LD  4,-37(1)	Pop left into ac1 
- 61:    SUB  3,4,3	compute location from index 
- 62:     LD  3,0(3)	Load array element 
+ 66:     LD  4,-37(1)	Pop left into ac1 
+ 67:    SUB  3,4,3	compute location from index 
+ 68:     LD  3,0(3)	Load array element 
 * TOFF set recover: -2
 * END COMPOUND 
 * Add standard closing in case there is no return statement 
- 63:    LDC  2,0(6)	Set return value to 0 
- 64:     LD  3,-1(1)	Load return address 
- 65:     LD  1,0(1)	Adjust fp 
- 66:    JMP  7,0(3)	Return 
+ 69:    LDC  2,0(6)	Set return value to 0 
+ 70:     LD  3,-1(1)	Load return address 
+ 71:     LD  1,0(1)	Adjust fp 
+ 72:    JMP  7,0(3)	Return 
 * END FUNCTION main
-  0:    JMP  7,66(7)	Jump to init [backpatch] 
+  0:    JMP  7,72(7)	Jump to init [backpatch] 
 * INIT 
- 67:    LDA  1,-37(0)	set first frame at end of globals 
- 68:     ST  1,0(1)	store old fp (point to self) 
+ 73:    LDA  1,-37(0)	set first frame at end of globals 
+ 74:     ST  1,0(1)	store old fp (point to self) 
 * INIT GLOBALS AND STATICS 
+* Init global symbol  g
+ 75:    LDC  3,444(6)	Load integer constant 
+ 76:     ST  3,-2(1)	Push left side 
+* TOFF dec: -3
+ 77:    LDC  3,555(6)	Load integer constant 
+* TOFF inc: -2
+ 78:     LD  4,-2(1)	Pop left into ac1 
+ 79:    ADD  3,4,3	Op + 
+ 80:     ST  3,0(0)	Store variable g
 * Init global array symbol  ga
- 69:    LDC  3,11(6)	load size of array ga
- 70:     ST  3,-1(0)	save size of array ga
+ 81:    LDC  3,11(6)	load size of array ga
+ 82:     ST  3,-1(0)	save size of array ga
+* Init global symbol  s
+ 83:    LDC  3,666(6)	Load integer constant 
+ 84:     ST  3,-2(1)	Push left side 
+* TOFF dec: -3
+ 85:    LDC  3,777(6)	Load integer constant 
+* TOFF inc: -2
+ 86:     LD  4,-2(1)	Pop left into ac1 
+ 87:    MUL  3,4,3	Op * 
+ 88:     ST  3,-13(0)	Store variable s
 * Init global array symbol  sa-main
- 71:    LDC  3,22(6)	load size of array sa
- 72:     ST  3,-14(0)	save size of array sa
+ 89:    LDC  3,22(6)	load size of array sa
+ 90:     ST  3,-14(0)	save size of array sa
 * END INIT GLOBALS AND STATICS 
- 73:    LDA  3,1(7)	Return address in ac 
- 74:    JMP  7,-36(7)	Jump to main 
- 75:   HALT  0,0,0	DONE! 
+ 91:    LDA  3,1(7)	Return address in ac 
+ 92:    JMP  7,-54(7)	Jump to main 
+ 93:   HALT  0,0,0	DONE! 
 * END INIT 

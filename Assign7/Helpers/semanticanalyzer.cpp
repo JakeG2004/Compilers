@@ -1197,4 +1197,6 @@ void SemanticAnalyzer::MarkRangeIdUses(TreeNode* node)
     MarkRangeIdUses(node->leftChild);
     MarkRangeIdUses(node->middleChild);
     MarkRangeIdUses(node->rightChild);
+
+    MarkRangeIdUses(node->sibling);
 }

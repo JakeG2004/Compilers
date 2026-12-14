@@ -214,33 +214,69 @@ static void CollectStaticArrays(TreeNode* node, std::string funcName, std::vecto
     }
 }
 
-// Every global (and static) array needs its size stored in the slot just before its first element,
-// plus its contents if it was given a string. The reference compiler emits these in order of
-// variable name (it walks its symbol table), not in the order they were declared.
-// todo: initialized scalars
+// Collect every static variable declared anywhere inside a function (they live in global space).
+// funcName is remembered because the reference labels static arrays "name-function".
+static void CollectStatics(TreeNode* node, std::string funcName, std::vector<std::pair<TreeNode*, std::string>>& out)
+{
+    for(; node != nullptr; node = node->sibling) {
+        if(node->nodeType == TreeNode::NodeType::DECLNODE) {
+            if(node->subType.decl == TreeNode::DeclType::FUNCTYPE)
+                funcName = node->tokenData->tokenStr;
+            else if(node->subType.decl == TreeNode::DeclType::VARTYPE &&
+                    node->scopeType == TreeNode::ScopeType::LOCALSTATIC &&
+                    (node->isArray || node->leftChild != nullptr))
+                out.push_back({node, funcName});
+        }
+        CollectStatics(node->leftChild, funcName, out);
+        CollectStatics(node->middleChild, funcName, out);
+        CollectStatics(node->rightChild, funcName, out);
+    }
+}
+
+// Every global/static array needs its size stored in the slot just before its first element (plus its
+// contents if it was given a string), and every initialized global/static scalar needs its value stored.
+// The reference compiler emits all of these in order of variable name (it walks its symbol table), not in
+// the order they were declared.
 void CodeGenerator::GenerateInitGlobalsAndStatics()
 {
     Emitter::EmitComment("INIT GLOBALS AND STATICS");
 
-    // (declaration, label suffix) -- global arrays first so they come before a static of the same name
-    std::vector<std::pair<TreeNode*, std::string>> arrays;
+    // (declaration, label suffix) -- globals are added first so they come before a static of the same name
+    std::vector<std::pair<TreeNode*, std::string>> entries;
     for(TreeNode* decl = root; decl != nullptr; decl = decl->sibling) {
         if(decl->nodeType == TreeNode::NodeType::DECLNODE &&
            decl->subType.decl == TreeNode::DeclType::VARTYPE &&
-           decl->isArray)
-            arrays.push_back({decl, ""});
+           (decl->isArray || decl->leftChild != nullptr))
+            entries.push_back({decl, ""});
     }
-    CollectStaticArrays(root, "", arrays);
+    CollectStatics(root, "", entries);
 
-    std::stable_sort(arrays.begin(), arrays.end(), [](const std::pair<TreeNode*, std::string>& a, const std::pair<TreeNode*, std::string>& b) {
-        return a.first->tokenData->tokenStr < b.first->tokenData->tokenStr;
+    // The reference walks a symbol table keyed by "name" for globals and "name-function" for statics.
+    auto keyOf = [](const std::pair<TreeNode*, std::string>& e) {
+        std::string name = e.first->tokenData->tokenStr;
+        return e.second.empty() ? name : name + "-" + e.second;
+    };
+    std::stable_sort(entries.begin(), entries.end(), [&](const std::pair<TreeNode*, std::string>& a, const std::pair<TreeNode*, std::string>& b) {
+        return keyOf(a) < keyOf(b);
     });
+    // Two statics with the same name in one function (e.g. in different blocks) collide in that table;
+    // only the first one is initialized.
+    entries.erase(std::unique(entries.begin(), entries.end(), [&](const std::pair<TreeNode*, std::string>& a, const std::pair<TreeNode*, std::string>& b) {
+        return !a.second.empty() && keyOf(a) == keyOf(b);
+    }), entries.end());
 
-    for(auto& entry : arrays) {
+    for(auto& entry : entries) {
         TreeNode* decl = entry.first;
         std::string name = decl->tokenData->tokenStr;
-        std::string label = entry.second.empty() ? name : name + "-" + entry.second;
 
+        if(!decl->isArray) {
+            Emitter::EmitComment("Init global symbol ", name);
+            GenerateNode(decl->leftChild, true);      // evaluates the initializer into R3
+            Emitter::EmitRM("ST", 3, decl->offset, 0, "Store variable", name);
+            continue;
+        }
+
+        std::string label = entry.second.empty() ? name : name + "-" + entry.second;
         Emitter::EmitComment("Init global array symbol ", label);
         Emitter::EmitRM("LDC", 3, decl->indexOrSize - 1, 6, "load size of array", name);
         Emitter::EmitRM("ST", 3, decl->offset + 1, 0, "save size of array", name);
@@ -266,6 +302,11 @@ void CodeGenerator::GenerateInitLocals(TreeNode* declNode)
             Emitter::EmitRM("ST", 3, decl->offset + 1, 1, "save size of array", decl->tokenData->tokenStr);
             if(decl->leftChild != nullptr)
                 GenerateArrInitVal(decl, "local");
+        }
+        else if(!decl->isArray && decl->scopeType == TreeNode::ScopeType::LOCAL && decl->leftChild != nullptr) {
+            Emitter::EmitComment("Init local symbol ", decl->tokenData->tokenStr);
+            GenerateNode(decl->leftChild, true);      // evaluates the initializer into R3
+            Emitter::EmitRM("ST", 3, decl->offset, 1, "Store variable", decl->tokenData->tokenStr);
         }
     }
 }
@@ -689,6 +730,10 @@ void CodeGenerator::GenerateOp(TreeNode* opNode)
             Emitter::EmitRM("LDC", 4, 1, 6, "Load 1");
             Emitter::EmitRO("XOR", 3, 3, 4, "Op XOR to get logical not");
         }
+        else if(opNode->leftChild != nullptr && opNode->tokenData->tokenClass == QUESTION) {
+            GenerateNode(opNode->leftChild, true);
+            Emitter::EmitRO("RND", 3, 3, 6, "Op ?");
+        }
         // todo: other unary operators (not, ?)
         return;
     }
@@ -746,6 +791,12 @@ void CodeGenerator::GenerateOp(TreeNode* opNode)
             break;
         case LEQ:
             Emitter::EmitRO("TLE", 3, 4, 3, "Op <=");
+            break;
+        case GEQ:
+            Emitter::EmitRO("TGE", 3, 4, 3, "Op >=");
+            break;
+        case NEQ:
+            Emitter::EmitRO("TNE", 3, 4, 3, "Op !=");
         default:
             break;
     }

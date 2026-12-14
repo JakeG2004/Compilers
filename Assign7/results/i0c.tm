@@ -2,7 +2,7 @@
 * Built: Dec 13, 2026 
 * Author: Jake Gendreau 
 * File compiled:  i0c.c-
-* Date compiled:  Sun Dec 13 15:38:29 2026
+* Date compiled:  Sun Dec 13 17:06:12 2026
 
 *  
 * ** ** ** ** ** ** ** ** ** ** ** ** 
@@ -80,21 +80,26 @@
 * Compound Body 
 * COMPOUND 
 * TOFF set begin temp space: -3
+* Init local symbol  ss
+ 40:    LDC  3,1(6)	Load Boolean constant 
+ 41:    LDC  4,1(6)	Load 1 
+ 42:    XOR  3,3,4	Op XOR to get logical not 
+ 43:     ST  3,-2(1)	Store variable ss
 * Compound Body 
 * EXPRESSION 
 * CALL outputb
- 40:     ST  1,-3(1)	Store fp in ghost frame for outputb
+ 44:     ST  1,-3(1)	Store fp in ghost frame for outputb
 * TOFF dec room for fp: -4
 * TOFF dec room for return ptr: -5
 * Param 1
- 41:     LD  3,-2(1)	Load variable ss
- 42:     ST  3,-5(1)	Push parameter 
+ 45:     LD  3,-2(1)	Load variable ss
+ 46:     ST  3,-5(1)	Push parameter 
 * TOFF parm dec: -6
 * Param end outputb
- 43:    LDA  1,-3(1)	Ghost frame becomes new active frame 
- 44:    LDA  3,1(7)	Return address in ac 
- 45:    JMP  7,-29(7)	CALL outputb
- 46:    LDA  3,0(2)	Save the result in ac 
+ 47:    LDA  1,-3(1)	Ghost frame becomes new active frame 
+ 48:    LDA  3,1(7)	Return address in ac 
+ 49:    JMP  7,-33(7)	CALL outputb
+ 50:    LDA  3,0(2)	Save the result in ac 
 * Call end outputb
 * TOFF set before ghost frame: -3
 * TOFF set recover: -2
@@ -102,18 +107,18 @@
 * TOFF set recover: -2
 * END COMPOUND 
 * Add standard closing in case there is no return statement 
- 47:    LDC  2,0(6)	Set return value to 0 
- 48:     LD  3,-1(1)	Load return address 
- 49:     LD  1,0(1)	Adjust fp 
- 50:    JMP  7,0(3)	Return 
+ 51:    LDC  2,0(6)	Set return value to 0 
+ 52:     LD  3,-1(1)	Load return address 
+ 53:     LD  1,0(1)	Adjust fp 
+ 54:    JMP  7,0(3)	Return 
 * END FUNCTION main
-  0:    JMP  7,50(7)	Jump to init [backpatch] 
+  0:    JMP  7,54(7)	Jump to init [backpatch] 
 * INIT 
- 51:    LDA  1,0(0)	set first frame at end of globals 
- 52:     ST  1,0(1)	store old fp (point to self) 
+ 55:    LDA  1,0(0)	set first frame at end of globals 
+ 56:     ST  1,0(1)	store old fp (point to self) 
 * INIT GLOBALS AND STATICS 
 * END INIT GLOBALS AND STATICS 
- 53:    LDA  3,1(7)	Return address in ac 
- 54:    JMP  7,-16(7)	Jump to main 
- 55:   HALT  0,0,0	DONE! 
+ 57:    LDA  3,1(7)	Return address in ac 
+ 58:    JMP  7,-20(7)	Jump to main 
+ 59:   HALT  0,0,0	DONE! 
 * END INIT 

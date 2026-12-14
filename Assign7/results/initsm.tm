@@ -2,7 +2,7 @@
 * Built: Dec 13, 2026 
 * Author: Jake Gendreau 
 * File compiled:  initsm.c-
-* Date compiled:  Sun Dec 13 15:38:29 2026
+* Date compiled:  Sun Dec 13 17:06:12 2026
 
 *  
 * ** ** ** ** ** ** ** ** ** ** ** ** 
@@ -77,38 +77,56 @@
  39:     ST  3,-1(1)	Store return address 
 * COMPOUND 
 * TOFF set begin temp space: -3
+* Init local symbol  y
+ 40:    LDC  3,222(6)	Load integer constant 
+ 41:     ST  3,-2(1)	Store variable y
 * Compound Body 
 * TOFF set recover: -2
 * END COMPOUND 
 * Add standard closing in case there is no return statement 
- 40:    LDC  2,0(6)	Set return value to 0 
- 41:     LD  3,-1(1)	Load return address 
- 42:     LD  1,0(1)	Adjust fp 
- 43:    JMP  7,0(3)	Return 
+ 42:    LDC  2,0(6)	Set return value to 0 
+ 43:     LD  3,-1(1)	Load return address 
+ 44:     LD  1,0(1)	Adjust fp 
+ 45:    JMP  7,0(3)	Return 
 * END FUNCTION main
 *  
 * ** ** ** ** ** ** ** ** ** ** ** ** 
 * FUNCTION fred
 * TOFF set beginning of frame: -2
- 44:     ST  3,-1(1)	Store return address 
+ 46:     ST  3,-1(1)	Store return address 
 * COMPOUND 
 * TOFF set begin temp space: -2
 * Compound Body 
 * TOFF set recover: -2
 * END COMPOUND 
 * Add standard closing in case there is no return statement 
- 45:    LDC  2,0(6)	Set return value to 0 
- 46:     LD  3,-1(1)	Load return address 
- 47:     LD  1,0(1)	Adjust fp 
- 48:    JMP  7,0(3)	Return 
+ 47:    LDC  2,0(6)	Set return value to 0 
+ 48:     LD  3,-1(1)	Load return address 
+ 49:     LD  1,0(1)	Adjust fp 
+ 50:    JMP  7,0(3)	Return 
 * END FUNCTION fred
-  0:    JMP  7,48(7)	Jump to init [backpatch] 
+  0:    JMP  7,50(7)	Jump to init [backpatch] 
 * INIT 
- 49:    LDA  1,-5(0)	set first frame at end of globals 
- 50:     ST  1,0(1)	store old fp (point to self) 
+ 51:    LDA  1,-5(0)	set first frame at end of globals 
+ 52:     ST  1,0(1)	store old fp (point to self) 
 * INIT GLOBALS AND STATICS 
+* Init global symbol  b
+ 53:    LDC  3,1(6)	Load Boolean constant 
+ 54:     ST  3,-2(0)	Store variable b
+* Init global symbol  c
+ 55:    LDC  3,90(6)	Load char constant 
+ 56:     ST  3,-3(0)	Store variable c
+* Init global symbol  x
+ 57:    LDC  3,111(6)	Load integer constant 
+ 58:     ST  3,0(0)	Store variable x
+* Init global symbol  z
+ 59:    LDC  3,999(6)	Load integer constant 
+ 60:     ST  3,-4(0)	Store variable z
+* Init global symbol  z
+ 61:    LDC  3,333(6)	Load integer constant 
+ 62:     ST  3,-1(0)	Store variable z
 * END INIT GLOBALS AND STATICS 
- 51:    LDA  3,1(7)	Return address in ac 
- 52:    JMP  7,-14(7)	Jump to main 
- 53:   HALT  0,0,0	DONE! 
+ 63:    LDA  3,1(7)	Return address in ac 
+ 64:    JMP  7,-26(7)	Jump to main 
+ 65:   HALT  0,0,0	DONE! 
 * END INIT 

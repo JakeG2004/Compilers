@@ -2,7 +2,7 @@
 * Built: Dec 13, 2026 
 * Author: Jake Gendreau 
 * File compiled:  s05.c-
-* Date compiled:  Sun Dec 13 15:38:30 2026
+* Date compiled:  Sun Dec 13 17:06:13 2026
 
 *  
 * ** ** ** ** ** ** ** ** ** ** ** ** 
@@ -359,17 +359,14 @@
 * Init global array symbol  ds-cat
 162:    LDC  3,34(6)	load size of array ds
 163:     ST  3,-39(0)	save size of array ds
-* Init global array symbol  ds-cat
-164:    LDC  3,45(6)	load size of array ds
-165:     ST  3,-75(0)	save size of array ds
 * Init global array symbol  h
-166:    LDC  3,11(6)	load size of array h
-167:     ST  3,-1(0)	save size of array h
+164:    LDC  3,11(6)	load size of array h
+165:     ST  3,-1(0)	save size of array h
 * Init global array symbol  j
-168:    LDC  3,55(6)	load size of array j
-169:     ST  3,-122(0)	save size of array j
+166:    LDC  3,55(6)	load size of array j
+167:     ST  3,-122(0)	save size of array j
 * END INIT GLOBALS AND STATICS 
-170:    LDA  3,1(7)	Return address in ac 
-171:    JMP  7,-29(7)	Jump to main 
-172:   HALT  0,0,0	DONE! 
+168:    LDA  3,1(7)	Return address in ac 
+169:    JMP  7,-27(7)	Jump to main 
+170:   HALT  0,0,0	DONE! 
 * END INIT 

@@ -2,7 +2,7 @@
 * Built: Dec 13, 2026 
 * Author: Jake Gendreau 
 * File compiled:  s06.c-
-* Date compiled:  Sun Dec 13 15:38:30 2026
+* Date compiled:  Sun Dec 13 17:06:13 2026
 
 *  
 * ** ** ** ** ** ** ** ** ** ** ** ** 
@@ -219,8 +219,17 @@
 100:    LDA  1,-1(0)	set first frame at end of globals 
 101:     ST  1,0(1)	store old fp (point to self) 
 * INIT GLOBALS AND STATICS 
+* Init global symbol  x
+102:    LDC  3,8(6)	Load integer constant 
+103:     ST  3,-2(1)	Push left side 
+* TOFF dec: -3
+104:    LDC  3,8(6)	Load integer constant 
+* TOFF inc: -2
+105:     LD  4,-2(1)	Pop left into ac1 
+106:    MUL  3,4,3	Op * 
+107:     ST  3,0(0)	Store variable x
 * END INIT GLOBALS AND STATICS 
-102:    LDA  3,1(7)	Return address in ac 
-103:    JMP  7,-53(7)	Jump to main 
-104:   HALT  0,0,0	DONE! 
+108:    LDA  3,1(7)	Return address in ac 
+109:    JMP  7,-59(7)	Jump to main 
+110:   HALT  0,0,0	DONE! 
 * END INIT 

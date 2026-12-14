@@ -2,7 +2,7 @@
 * Built: Dec 13, 2026 
 * Author: Jake Gendreau 
 * File compiled:  i09.c-
-* Date compiled:  Sun Dec 13 15:38:29 2026
+* Date compiled:  Sun Dec 13 17:06:12 2026
 
 *  
 * ** ** ** ** ** ** ** ** ** ** ** ** 
@@ -77,21 +77,46 @@
  39:     ST  3,-1(1)	Store return address 
 * COMPOUND 
 * TOFF set begin temp space: -4
+* Init local symbol  kk
+ 40:    LDC  3,4(6)	Load integer constant 
+ 41:     ST  3,-4(1)	Push left side 
+* TOFF dec: -5
+ 42:    LDC  3,5(6)	Load integer constant 
+* TOFF inc: -4
+ 43:     LD  4,-4(1)	Pop left into ac1 
+ 44:    MUL  3,4,3	Op * 
+ 45:     ST  3,-4(1)	Push left side 
+* TOFF dec: -5
+ 46:    LDC  3,3(6)	Load integer constant 
+ 47:     ST  3,-5(1)	Push left side 
+* TOFF dec: -6
+ 48:    LDC  3,2(6)	Load integer constant 
+* TOFF inc: -5
+ 49:     LD  4,-5(1)	Pop left into ac1 
+ 50:    MUL  3,4,3	Op * 
+* TOFF inc: -4
+ 51:     LD  4,-4(1)	Pop left into ac1 
+ 52:    ADD  3,4,3	Op + 
+ 53:     ST  3,-2(1)	Store variable kk
+* Init local symbol  ll
+ 54:    LDC  3,46(6)	Load integer constant 
+ 55:    NEG  3,3,3	Op unary - 
+ 56:     ST  3,-3(1)	Store variable ll
 * Compound Body 
 * EXPRESSION 
 * CALL output
- 40:     ST  1,-4(1)	Store fp in ghost frame for output
+ 57:     ST  1,-4(1)	Store fp in ghost frame for output
 * TOFF dec room for fp: -5
 * TOFF dec room for return ptr: -6
 * Param 1
- 41:     LD  3,-2(1)	Load variable kk
- 42:     ST  3,-6(1)	Push parameter 
+ 58:     LD  3,-2(1)	Load variable kk
+ 59:     ST  3,-6(1)	Push parameter 
 * TOFF parm dec: -7
 * Param end output
- 43:    LDA  1,-4(1)	Ghost frame becomes new active frame 
- 44:    LDA  3,1(7)	Return address in ac 
- 45:    JMP  7,-40(7)	CALL output
- 46:    LDA  3,0(2)	Save the result in ac 
+ 60:    LDA  1,-4(1)	Ghost frame becomes new active frame 
+ 61:    LDA  3,1(7)	Return address in ac 
+ 62:    JMP  7,-57(7)	CALL output
+ 63:    LDA  3,0(2)	Save the result in ac 
 * Call end output
 * TOFF set before ghost frame: -4
 * COMPOUND 
@@ -102,18 +127,18 @@
 * TOFF set recover: -2
 * END COMPOUND 
 * Add standard closing in case there is no return statement 
- 47:    LDC  2,0(6)	Set return value to 0 
- 48:     LD  3,-1(1)	Load return address 
- 49:     LD  1,0(1)	Adjust fp 
- 50:    JMP  7,0(3)	Return 
+ 64:    LDC  2,0(6)	Set return value to 0 
+ 65:     LD  3,-1(1)	Load return address 
+ 66:     LD  1,0(1)	Adjust fp 
+ 67:    JMP  7,0(3)	Return 
 * END FUNCTION main
-  0:    JMP  7,50(7)	Jump to init [backpatch] 
+  0:    JMP  7,67(7)	Jump to init [backpatch] 
 * INIT 
- 51:    LDA  1,0(0)	set first frame at end of globals 
- 52:     ST  1,0(1)	store old fp (point to self) 
+ 68:    LDA  1,0(0)	set first frame at end of globals 
+ 69:     ST  1,0(1)	store old fp (point to self) 
 * INIT GLOBALS AND STATICS 
 * END INIT GLOBALS AND STATICS 
- 53:    LDA  3,1(7)	Return address in ac 
- 54:    JMP  7,-16(7)	Jump to main 
- 55:   HALT  0,0,0	DONE! 
+ 70:    LDA  3,1(7)	Return address in ac 
+ 71:    JMP  7,-33(7)	Jump to main 
+ 72:   HALT  0,0,0	DONE! 
 * END INIT 
